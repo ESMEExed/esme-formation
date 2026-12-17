@@ -306,6 +306,8 @@ dialog::backdrop { background: rgba(22, 34, 89, .55); }
 .piste { border: 1px solid var(--gris-bleu); border-left: 5px solid var(--bleu); border-radius: var(--rayon-s); padding: 1rem 1.25rem; margin-bottom: .75rem; }
 .piste h4 { margin: 0 0 .3rem; }
 .piste--non { border-left-color: var(--mauve); }
+.alerte { background: #fdf0f5; border: 1px solid var(--framboise); border-radius: var(--rayon-s); padding: 1rem 1.25rem; margin: 1.25rem 0; }
+.alerte h3 { margin-top: 0; }
 .mention-legale { font-size: .92rem; background: var(--nuit); color: #fff; border-radius: var(--rayon-s); padding: 1rem 1.25rem; margin-top: 1.5rem; }
 
 /* Article */

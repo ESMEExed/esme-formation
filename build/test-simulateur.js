@@ -35,6 +35,17 @@ const dbTest = JSON.parse(JSON.stringify(DB));
 Object.assign(dbTest.opco.find(o => o.id === 'atlas'), { verifie: true, plafondHoraireHT: 500, plafondActionHT: null, dateVerification: 'TEST', cumulAutorise: [] });
 CAS.push({ nom: '12. Barème FICTIF vérifié (500 €/h) > coût : prise en charge plafonnée au coût réel', e: { profil: 'entreprise', effectif: 'moins-11', opco: 'atlas', recrutement: 'oui', recruteDE: 'non', ref: 'IA 200', format: 'inter', participants: '1' },
   data: { ...data, baremes: dbTest }, attendu: r => r.priseEnCharge === 990 && r.resteACharge === 0, montantAttendu: true });
+
+CAS.push({ nom: '13. Entreprise 11-49 chez AKTO : alerte sur la suspension 2027', e: { profil: 'entreprise', effectif: '11-49', opco: 'akto', recrutement: 'non', ref: 'IA 200', format: 'inter', participants: '1' },
+  attendu: r => r.alertes.some(a => /AKTO/.test(a) && /2027/.test(a)) && /confirmer/i.test(r.priseEnChargeTexte) });
+CAS.push({ nom: '14. Entreprise < 11 chez OPCO Santé : barème 2026 non appliqué aux sessions 2027', e: { profil: 'entreprise', effectif: 'moins-11', opco: 'sante', recrutement: 'non', ref: 'IA 200', format: 'inter', participants: '1' },
+  attendu: r => r.priseEnCharge === null && r.alertes.some(a => /2026/.test(a) && /2027/.test(a)) });
+const dbBudget = JSON.parse(JSON.stringify(DB));
+Object.assign(dbBudget.opco.find(o => o.id === 'afdas'), { verifie: true, anneeValidite: null, plafondHoraireHT: null, budgetAnnuelParTailleHT: { 'moins-11': 1100, '11-49': 1800 }, dateVerification: 'TEST' });
+CAS.push({ nom: '15. Barème FICTIF « budget par taille » (11-49 : 1 800 €), PROJ 100 × 3', e: { profil: 'entreprise', effectif: '11-49', opco: 'afdas', recrutement: 'non', ref: 'PROJ 100', format: 'inter', participants: '3' },
+  data: { ...data, baremes: dbBudget }, attendu: r => r.priseEnCharge === Math.min(1800, r.coutHT) && /Jusqu’à/.test(r.priseEnChargeTexte) && /budget annuel encore disponible/.test(r.priseEnChargeTexte), montantAttendu: true });
+CAS.push({ nom: '16. Artisan (FAFCEA), IA 300 de 3 h 30 : action de moins de 4 h exclue', e: { profil: 'independant', fonds: 'fafcea', ref: 'IA 300', format: 'inter', participants: '1' },
+  attendu: r => r.alertes.some(a => /moins de 4 heures/.test(a) && /3 h 30/.test(a)) && r.priseEnCharge === 0 && r.resteACharge === r.coutHT });
 let ko = 0;
 for (const c of CAS) {
   const r = calculer(c.e, c.data || data);
@@ -52,6 +63,7 @@ for (const c of CAS) {
   console.log(`\n${echecs.length ? '✗' : '✓'} ${c.nom}`);
   console.log(`   Coût : ${sansHtml(r.coutHTTexte)} (${sansHtml(r.coutTTCTexte)})`);
   console.log(`   Prise en charge : ${sansHtml(r.priseEnChargeTexte)} | Reste à charge : ${sansHtml(r.resteAChargeTexte)}`);
+  if (r.alertes && r.alertes.length) console.log(`   Alertes : ${r.alertes.join(' | ')}`);
   console.log(`   Pistes : ${r.pistes.map(p => `${sansHtml(p.titre)} [${p.statut}]`).join(' ; ')}`);
   if (echecs.length) console.log('   ÉCHECS : ' + echecs.join(', '));
 }

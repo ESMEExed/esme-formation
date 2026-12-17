@@ -649,7 +649,7 @@ function pageSimulateur() {
   <button class="btn btn--bleu" type="submit">Recevoir par e-mail</button><div class="message-envoi" role="status" hidden></div>
 </form></div></dialog>
 <section class="section section--creme"><div class="conteneur"><h2>Questions sur le simulateur</h2>${faqHtml(faq)}</div></section>`;
-  const simForm = DF.formations.map(f => ({ ref: f.ref, titre: f.titre, tarifInterHT: f.tarifInterHT, intraSeulement: !!f.intraSeulement, dureeHeures: f.dureeHeures, dureeJours: f.dureeJours, dureeTexte: `${joursTxt(f.dureeJours)} (${heuresTxt(f.dureeHeures)})` }));
+  const simForm = DF.formations.map(f => ({ ref: f.ref, titre: f.titre, tarifInterHT: f.tarifInterHT, intraSeulement: !!f.intraSeulement, dureeHeures: f.dureeHeures, anneeSessions: [...new Set((f.sessions || []).map(s => +s.debut.slice(0, 4)))], dureeJours: f.dureeJours, dureeTexte: `${joursTxt(f.dureeJours)} (${heuresTxt(f.dureeHeures)})` }));
   page({ chemin, titre: 'Simulateur de financement de formation | ESME Executive Education',
     description: 'Estimez en 2 minutes les financements possibles (OPCO, plan de développement des compétences, POEI, France Travail) et le reste à charge de votre formation.',
     section: 'financement', corps, jsonld: [ldAriane(ar), ldFaq(faq)], scripts: ['assets/js/simulateur.js'],

@@ -1,6 +1,6 @@
 # [À COMPLÉTER] : synthèse
 
-Généré par build/build.js le 2026-12-17. 76 données manquantes distinctes (527 occurrences). Détail page par page : a-completer-pages.md.
+Généré par build/build.js le 2026-12-17. 75 données manquantes distinctes (526 occurrences). Détail page par page : a-completer-pages.md.
 
 | Donnée manquante | Formations concernées | Nombre de pages |
 |---|---|---|
@@ -45,7 +45,6 @@ Généré par build/build.js le 2026-12-17. 76 données manquantes distinctes (5
 | adresses des salles | — | 1 |
 | catalogue PDF corrigé | — | 1 |
 | modèle et nommage des fiches PDF | — | 1 |
-| conditions POEI vérifiées sur francetravail.fr | — | 1 |
 | délai minimal de mise en place d’une session intra | — | 1 |
 | branche à vérifier | — | 1 |
 | programme des webinaires (titres, dates, intervenants, lien d’inscription) | — | 1 |

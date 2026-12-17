@@ -124,6 +124,14 @@ ${faq ? `<section class="section section--creme" aria-labelledby="titre-faq-page
       { n: 'projet', l: 'Votre projet (métier visé, expérience, promesse d’embauche éventuelle)', t: 'textarea', req: 1 }])}
     <p class="aide">Nous ne sommes pas une agence de placement : nous ne pouvons pas vous garantir un emploi. Nous vous indiquons les formations utiles à votre projet et, si une entreprise partenaire recrute sur un profil proche, nous pouvons lui transmettre votre demande avec votre accord.</p>
     ${finFormulaire('can')}<button class="btn btn--bleu" type="submit">Envoyer ma demande</button><div class="message-envoi" role="status" hidden></div></form>`;
+  const conditionsPOEI = () => poeiFT.conditionsVerifiees ? `<ul>
+    <li><strong>L’entreprise</strong> a déposé une offre d’emploi auprès de France Travail, est à jour de ses cotisations et n’a pas procédé à un licenciement économique sur le poste dans les 12 mois précédents (sauf dérogation).</li>
+    <li><strong>Le candidat</strong> est demandeur d’emploi inscrit à France Travail, indemnisé ou non.</li>
+    <li><strong>Le contrat proposé</strong> après la formation : ${poeiFT.contratsVises.map(c => esc(c.replace(/ \(«.*?»[^)]*\)/, '').replace(/'/g, '’').replace(/^(Contrat|Un)/, m => m.toLowerCase()))).join(' ; ')}.</li>
+    <li><strong>La formation</strong>, assurée par un organisme certifié Qualiopi, dure au plus ${poeiFT.dureeMaxHeures} heures (${poeiFT.dureeMaxHeuresPublicsPrioritaires} heures pour certains publics prioritaires). Il n’y a pas de durée minimale.</li>
+    <li><strong>Le financement</strong> par France Travail est décidé sur dossier, à partir du plan de formation et du devis : aucun montant n’est fixé à l’avance. L’OPCO de l’entreprise peut cofinancer selon la branche.</li>
+  </ul>
+  <p class="aide">Conditions relevées sur francetravail.fr le ${poeiFT.dateVerification.split('-').reverse().join('/')}. Seule la décision de France Travail fait foi.</p>` : '';
   simple({ chemin: 'formation-et-recrutement/', h1: 'Formation et recrutement : la POEI', titre: 'Former avant d’embaucher avec la POEI',
     chapo: 'Vous recrutez et ne trouvez pas le profil exact ? La préparation opérationnelle à l’emploi individuelle (POEI) permet de former un demandeur d’emploi aux compétences du poste avant son embauche, avec France Travail.',
     description: 'POEI : former un demandeur d’emploi avant son embauche. Principe, étapes, avantages pour l’entreprise et le candidat, financement par France Travail et l’OPCO.',
@@ -139,7 +147,8 @@ ${faq ? `<section class="section section--creme" aria-labelledby="titre-faq-page
   <h2>Le principe</h2>
   <p>La POEI s’adresse à une entreprise qui a un poste à pourvoir et à un demandeur d’emploi dont le profil est proche, mais pas encore complet. Avant l’embauche, le candidat suit une formation qui comble l’écart entre ses compétences et celles du poste. À l’issue, l’entreprise l’embauche dans les conditions convenues avec France Travail.</p>
   <p>ESME Executive Education intervient comme organisme de formation : nous construisons le parcours à partir des formations du catalogue ou sur-mesure, en lien avec l’entreprise et le conseiller France Travail.</p>
-  <p>${C.preview ? `Conditions officielles (contrat, durées, aide de France Travail) : ${poeiFT.verifie ? 'vérifiées, voir la source.' : tbc('conditions POEI vérifiées sur francetravail.fr')}` : ''} ${ext(sourceFT(poeiFT), 'La POEI sur francetravail.fr')}</p>
+  ${conditionsPOEI()}
+  <p>${ext(sourceFT(poeiFT), 'La POEI sur francetravail.fr')}</p>
   <h2>Les étapes</h2>
   <ol class="etapes-numerotees">
     <li><strong>Définir le poste et les compétences attendues.</strong> Vous décrivez le poste, nous identifions avec vous les compétences à acquérir.</li>

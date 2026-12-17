@@ -78,16 +78,33 @@ module.exports = function (X, Y) {
   <p>À lire : ${lienArticle('construire-son-plan-de-developpement-des-competences-2027')}</p>
   ${ctaStandard}` });
 
+  const conditionsPOEI = () => poeiFT.conditionsVerifiees ? `<ul>
+    <li><strong>L’entreprise</strong> a déposé une offre d’emploi auprès de France Travail, est à jour de ses cotisations et n’a pas procédé à un licenciement économique sur le poste dans les 12 mois précédents (sauf dérogation).</li>
+    <li><strong>Le candidat</strong> est demandeur d’emploi inscrit à France Travail, indemnisé ou non.</li>
+    <li><strong>Le contrat proposé</strong> après la formation : ${poeiFT.contratsVises.map(c => esc(c.replace(/ \(«.*?»[^)]*\)/, '').replace(/'/g, '’').replace(/^(Contrat|Un)/, m => m.toLowerCase()))).join(' ; ')}.</li>
+    <li><strong>La formation</strong>, assurée par un organisme certifié Qualiopi, dure au plus ${poeiFT.dureeMaxHeures} heures (${poeiFT.dureeMaxHeuresPublicsPrioritaires} heures pour certains publics prioritaires). Il n’y a pas de durée minimale.</li>
+    <li><strong>Le financement</strong> par France Travail est décidé sur dossier, à partir du plan de formation et du devis : aucun montant n’est fixé à l’avance. L’OPCO de l’entreprise peut cofinancer selon la branche.</li>
+  </ul>
+  <p class="aide">Conditions relevées sur francetravail.fr le ${poeiFT.dateVerification.split('-').reverse().join('/')}. Seule la décision de France Travail fait foi.</p>` : '';
+  const conditionsAIF = () => aifFT.conditionsVerifiees ? `<ul>
+    <li>Vous êtes demandeur d’emploi inscrit à France Travail, indemnisé ou non.</li>
+    <li>La formation est validée par votre conseiller et cohérente avec votre projet personnalisé d’accès à l’emploi.</li>
+    <li>Elle ne peut pas être financée entièrement par un autre dispositif.</li>
+    <li>Nous établissons un devis en ligne ; vous le validez, puis France Travail l’accepte ou le refuse. Aucun montant ni plafond n’est publié.</li>
+  </ul>
+  <p class="aide">Conditions relevées sur francetravail.fr le ${aifFT.dateVerification.split('-').reverse().join('/')}.</p>` : '';
   simple({ chemin: 'financement/france-travail/', h1: 'Financement par France Travail', titre: 'France Travail : POEI et aide individuelle à la formation',
     chapo: 'Pour les demandeurs d’emploi inscrits : la POEI si une entreprise recrute, l’aide individuelle à la formation à étudier avec le conseiller.',
     description: 'France Travail : POEI pour former un demandeur d’emploi avant son embauche, aide individuelle à la formation (AIF). Conditions et démarches.',
     section: 'financement', ar: [['Accueil', ''], ['Financement', 'financement/'], ['France Travail', 'financement/france-travail/']],
     corps: () => `
   <h2>La POEI, quand une entreprise recrute</h2>
-  <p>La préparation opérationnelle à l’emploi individuelle finance une formation avant l’embauche d’un demandeur d’emploi sur un poste identifié. Elle se monte entre l’entreprise, le candidat et France Travail ; l’OPCO de l’entreprise peut cofinancer. ${poeiFT.conditions && poeiFT.verifie ? esc(poeiFT.conditions) : ''}</p>
+  <p>La préparation opérationnelle à l’emploi individuelle finance une formation avant l’embauche d’un demandeur d’emploi sur un poste identifié. Elle se monte entre l’entreprise, le candidat et France Travail ; l’OPCO de l’entreprise peut cofinancer.</p>
+  ${conditionsPOEI()}
   <p>${lien('formation-et-recrutement/', 'Tout savoir sur la POEI')} · ${ext(sourceFT(poeiFT), 'Conditions sur francetravail.fr')}</p>
   <h2>L’aide individuelle à la formation (AIF)</h2>
-  <p>L’AIF peut être étudiée avec votre conseiller France Travail lorsque la formation sert votre projet de retour à l’emploi. Elle n’est pas automatique : elle dépend de l’analyse de votre projet par France Travail. ${aifFT.conditions && aifFT.verifie ? esc(aifFT.conditions) : ''}</p>
+  <p>L’AIF peut être étudiée avec votre conseiller France Travail lorsque la formation sert votre projet de retour à l’emploi. Elle n’est pas automatique : elle dépend de l’analyse de votre projet par France Travail.</p>
+  ${conditionsAIF()}
   <p>${ext(sourceFT(aifFT), 'L’AIF sur francetravail.fr')}</p>
   <h2>Les démarches</h2>
   <ol><li>Inscrivez-vous à France Travail si ce n’est pas fait.</li><li>Demandez-nous le programme et un devis.</li><li>Présentez votre projet à votre conseiller, avant le début de la formation.</li><li>Attendez la validation de France Travail avant d’entrer en formation.</li></ol>

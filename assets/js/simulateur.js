@@ -5,20 +5,50 @@
 (function (racine) {
   'use strict';
 
-  const euros = n => n == null ? null : new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n);
+  const euros = n => n == null ? null : new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n).replace(/\u202f/g, '\u00a0');
   const MENTION = 'Simulation indicative et non contractuelle. Seul l’accord de l’organisme financeur fait foi. La demande doit être faite avant le début de la formation.';
 
-  function baremeUtilisable(b) {
-    return !!(b && b.verifie === true && b.source && b.dateVerification && (b.plafondHoraireHT != null || b.plafondActionHT != null));
+  // Budget annuel applicable : budget unique ou budget selon la taille de l'entreprise
+  function budgetAnnuel(b, effectif) {
+    if (!b) return null;
+    if (b.budgetAnnuelParTailleHT && effectif && b.budgetAnnuelParTailleHT[effectif] != null) return b.budgetAnnuelParTailleHT[effectif];
+    return b.budgetAnnuelHT != null ? b.budgetAnnuelHT : null;
   }
-  // Prise en charge plafonnée au coût réel ; null si barème non vérifié
-  function priseEnCharge(b, coutHT, heures, participants) {
-    if (!baremeUtilisable(b) || coutHT == null) return null;
+  // Un barème n'est utilisé que s'il est vérifié, sourcé, daté, chiffré, et valable pour l'année des sessions
+  function baremeUtilisable(b, ctx) {
+    ctx = ctx || {};
+    if (!(b && b.verifie === true && b.source && b.dateVerification)) return false;
+    if (b.plafondHoraireHT == null && b.plafondActionHT == null && budgetAnnuel(b, ctx.effectif) == null) return false;
+    if (b.anneeValidite != null) {
+      const annees = ctx.anneeSessions || [];
+      if (!annees.length || annees.some(a => a !== b.anneeValidite)) return false;
+    }
+    if (b.dureeMinimaleHeures != null && ctx.heures != null && ctx.heures < b.dureeMinimaleHeures) return false;
+    return true;
+  }
+  // Prise en charge plafonnée au coût réel ; null si barème non utilisable
+  function priseEnCharge(b, coutHT, heures, participants, ctx) {
+    ctx = Object.assign({ heures }, ctx || {});
+    if (!baremeUtilisable(b, ctx) || coutHT == null) return null;
     const plafonds = [coutHT];
     if (b.plafondHoraireHT != null) plafonds.push(b.plafondHoraireHT * heures * participants);
     if (b.plafondActionHT != null) plafonds.push(b.plafondActionHT * participants);
-    if (b.budgetAnnuelHT != null) plafonds.push(b.budgetAnnuelHT);
+    const budget = budgetAnnuel(b, ctx.effectif);
+    if (budget != null) plafonds.push(budget);
     return Math.max(0, Math.min(...plafonds));
+  }
+  const hTxt = h => { const e = Math.floor(h), m = Math.round((h - e) * 60); return e + ' h' + (m ? ' ' + String(m).padStart(2, '0') : ''); };
+  const exclueParDuree = (b, ctx) => !!(b && b.dureeMinimaleHeures != null && ctx.heures != null && ctx.heures < b.dureeMinimaleHeures);
+  // Alertes publiées par le financeur, ou raisons pour lesquelles le barème n'est pas appliqué
+  function alertes(b, ctx) {
+    const out = [];
+    if (!b) return out;
+    if (b.alerte) out.push(b.alerte);
+    if (exclueParDuree(b, ctx))
+      out.push(b.nom + ' ne finance pas les actions de moins de ' + b.dureeMinimaleHeures + ' heures : cette formation dure ' + hTxt(ctx.heures) + '.');
+    if (b.verifie === true && b.anneeValidite != null && (ctx.anneeSessions || []).some(a => a !== b.anneeValidite))
+      out.push('Le barème publié par ' + b.nom + ' concerne ' + b.anneeValidite + ' ; celui de ' + ctx.anneeSessions.filter(a => a !== b.anneeValidite).join(', ') + ' n’est pas encore publié. Aucun montant n’est donc calculé.');
+    return out;
   }
 
   const PIECES_FORMATION = ['Devis', 'Programme détaillé de la formation', 'Convention de formation signée'];
@@ -29,6 +59,7 @@
     const f = formations.find(x => x.ref === e.ref) || null;
     const participants = Math.max(1, parseInt(e.participants, 10) || 1);
     const heures = f ? f.dureeHeures : null;
+    const ctxB = { effectif: e.effectif, heures, anneeSessions: !f ? [] : f.anneeSessions || [...new Set((f.sessions || []).map(s => +String(s.debut).slice(0, 4)))] };
     let coutHT = null, coutNote = null;
     if (!f) coutNote = 'Choisissez une formation pour afficher son coût.';
     else if (f.intraSeulement) coutNote = 'Formation proposée uniquement en intra-entreprise : coût sur devis.';
@@ -123,26 +154,30 @@
 
     // Estimation : seule la piste principale est chiffrée (pas de cumul sans règle officielle)
     const principale = pistes.find(p => p.statut === 'principale') || pistes[0];
-    let pec = null, pecTexte;
+    let pec = null, pecTexte, budgetSeul = false;
     if (principale.statut === 'a-etudier') pecTexte = 'À étudier avec ' + principale.financeur + ' : aucun montant n’est garanti.';
     else if (principale.horsAide) { pec = 0; pecTexte = 'Aucune aide extérieure dans ce cas.'; }
     else if (principale.decisionEmployeur) pecTexte = 'Dépend de la décision de votre employeur.';
+    else if (exclueParDuree(principale.bareme, ctxB)) { pec = 0; pecTexte = 'Non prise en charge par ' + principale.bareme.nom + ' : action de moins de ' + principale.bareme.dureeMinimaleHeures + ' heures.'; }
     else {
-      pec = priseEnCharge(principale.bareme, coutHT, heures, participants);
+      pec = priseEnCharge(principale.bareme, coutHT, heures, participants, ctxB);
+      budgetSeul = principale.bareme && principale.bareme.plafondHoraireHT == null && principale.bareme.plafondActionHT == null;
       if (pec == null) {
         const qui = /OPCO|Opcommerce|Constructys|AKTO|AFDAS|Uniformation|OCAPIAT/i.test(principale.financeur) || principale.financeur === 'votre OPCO'
           ? 'votre OPCO' : principale.financeur === 'France Travail' ? 'France Travail' : principale.financeur;
         pecTexte = 'Montant à confirmer avec ' + qui;
-      } else pecTexte = euros(pec) + ' HT (barème ' + principale.bareme.nom + ', vérifié le ' + principale.bareme.dateVerification + ')';
+      } else if (budgetSeul) pecTexte = 'Jusqu’à ' + euros(pec) + ' HT, dans la limite du budget annuel encore disponible (barème ' + principale.bareme.nom + ', vérifié le ' + principale.bareme.dateVerification + ')';
+      else pecTexte = euros(pec) + ' HT (barème ' + principale.bareme.nom + ', vérifié le ' + principale.bareme.dateVerification + ')';
     }
     // Cumul : uniquement si une règle officielle l'autorise (cumulAutorise renseigné et vérifié)
     pistes.filter(p => p !== principale && p.bareme && principale.bareme && (principale.bareme.cumulAutorise || []).includes(p.bareme.id))
-      .forEach(p => { const m = priseEnCharge(p.bareme, coutHT == null ? null : coutHT - (pec || 0), heures, participants); if (m != null && pec != null) pec += m; });
+      .forEach(p => { const m = priseEnCharge(p.bareme, coutHT == null ? null : coutHT - (pec || 0), heures, participants, ctxB); if (m != null && pec != null) pec += m; });
     if (pec != null && coutHT != null) pec = Math.min(pec, coutHT);
 
+    const alertesFinanceur = [...new Set(pistes.flatMap(p => alertes(p.bareme, ctxB)))];
     let reste = null, resteTexte;
     if (coutHT == null) resteTexte = 'À calculer sur devis.';
-    else if (pec != null) { reste = coutHT - pec; resteTexte = euros(reste) + ' HT'; }
+    else if (pec != null) { reste = coutHT - pec; resteTexte = budgetSeul && pec > 0 ? 'Au moins ' + euros(reste) + ' HT, selon le budget annuel déjà consommé.' : euros(reste) + ' HT'; }
     else resteTexte = 'À confirmer. Au plus ' + euros(coutHT) + ' HT si aucune prise en charge n’est accordée.';
 
     return {
@@ -154,6 +189,7 @@
       pistes: pistes.map(({ bareme, ...p }) => p),
       priseEnCharge: pec, priseEnChargeTexte: pecTexte,
       resteACharge: reste, resteAChargeTexte: resteTexte,
+      alertes: alertesFinanceur,
       demarches, delais, pieces: [...new Set([...pieces, ...PIECES_APRES])],
       nonMobilisables: baremes.nonMobilisables.texte,
       mention: MENTION,
@@ -238,6 +274,7 @@
         <div class="montant"><span class="libelle">Prise en charge estimée</span><span class="valeur">${r.priseEnChargeTexte}</span></div>
         <div class="montant"><span class="libelle">Reste à charge estimé</span><span class="valeur">${r.resteAChargeTexte}</span></div>
       </div>
+      ${r.alertes.length ? `<div class="alerte" role="note"><h3>À savoir</h3>${liste(r.alertes)}</div>` : ''}
       <h3>Dispositifs possibles</h3>
       ${r.pistes.map(p => `<div class="piste"><h4>${p.titre} <span class="badge${p.statut === 'principale' ? ' badge--rose' : ''}">${libStatut[p.statut]}</span></h4><p>${p.texte}</p></div>`).join('')}
       <div class="piste piste--non"><h4>CPF, projet de transition professionnelle, VAE</h4><p>${r.nonMobilisables}</p></div>
