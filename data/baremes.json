@@ -1,0 +1,42 @@
+{
+  "_meta": {
+    "description": "Barèmes de prise en charge utilisés par le simulateur. Un montant n'est affiché que si \"verifie\" vaut true ET qu'une source officielle et une date de vérification sont renseignées. Sinon le simulateur affiche « Montant à confirmer avec votre OPCO » (ou avec France Travail / le fonds concerné). Ne jamais saisir un montant estimé.",
+    "champs": {
+      "plafondHoraireHT": "Plafond de prise en charge en euros HT par heure de formation et par stagiaire (null si inconnu)",
+      "plafondActionHT": "Plafond en euros HT par action et par stagiaire (null si inconnu)",
+      "budgetAnnuelHT": "Budget annuel par entreprise, en euros HT (null si inconnu)",
+      "taillesEntreprise": "Tailles d'entreprise concernées : \"moins-11\", \"11-49\", \"50-plus\"",
+      "cumulAutorise": "Liste des identifiants d'aides cumulables avec celle-ci, uniquement si une règle officielle l'autorise"
+    },
+    "derniereRevue": null,
+    "etatDesVerifications": "Aucun barème vérifié : les sites officiels des OPCO, de France Travail et des fonds d'assurance formation n'étaient pas accessibles depuis l'environnement de production du site (décembre 2026). À compléter par l'équipe ESME Executive Education."
+  },
+  "opco": [
+    { "id": "afdas", "nom": "AFDAS", "branche": "Culture, industries créatives, médias, communication, télécommunications, sport, tourisme, loisirs, divertissement (à vérifier)", "taillesEntreprise": ["moins-11", "11-49"], "plafondHoraireHT": null, "plafondActionHT": null, "budgetAnnuelHT": null, "conditions": null, "source": "https://www.afdas.com", "dateVerification": null, "verifie": false, "cumulAutorise": [] },
+    { "id": "akto", "nom": "AKTO", "branche": "Services à forte intensité de main-d'œuvre (propreté, sécurité privée, travail temporaire, hôtellerie-restauration…) (à vérifier)", "taillesEntreprise": ["moins-11", "11-49"], "plafondHoraireHT": null, "plafondActionHT": null, "budgetAnnuelHT": null, "conditions": null, "source": "https://www.akto.fr", "dateVerification": null, "verifie": false, "cumulAutorise": [] },
+    { "id": "atlas", "nom": "OPCO Atlas", "branche": "Services financiers et conseil (dont bureaux d'études, ingénierie, numérique, conseil) (à vérifier)", "taillesEntreprise": ["moins-11", "11-49"], "plafondHoraireHT": null, "plafondActionHT": null, "budgetAnnuelHT": null, "conditions": null, "source": "https://www.opco-atlas.fr", "dateVerification": null, "verifie": false, "cumulAutorise": [] },
+    { "id": "ocapiat", "nom": "OCAPIAT", "branche": "Agriculture, pêche, industrie agroalimentaire et territoires (à vérifier)", "taillesEntreprise": ["moins-11", "11-49"], "plafondHoraireHT": null, "plafondActionHT": null, "budgetAnnuelHT": null, "conditions": null, "source": "https://www.ocapiat.fr", "dateVerification": null, "verifie": false, "cumulAutorise": [] },
+    { "id": "opco2i", "nom": "OPCO 2i", "branche": "Interindustriel (métallurgie, chimie, plasturgie, énergie…) (à vérifier)", "taillesEntreprise": ["moins-11", "11-49"], "plafondHoraireHT": null, "plafondActionHT": null, "budgetAnnuelHT": null, "conditions": null, "source": "https://www.opco2i.fr", "dateVerification": null, "verifie": false, "cumulAutorise": [] },
+    { "id": "construction", "nom": "Constructys (OPCO de la construction)", "branche": "Bâtiment, travaux publics, négoce de matériaux (à vérifier)", "taillesEntreprise": ["moins-11", "11-49"], "plafondHoraireHT": null, "plafondActionHT": null, "budgetAnnuelHT": null, "conditions": null, "source": "https://www.constructys.fr", "dateVerification": null, "verifie": false, "cumulAutorise": [] },
+    { "id": "ep", "nom": "OPCO EP (entreprises de proximité)", "branche": "Artisanat, professions libérales, services de proximité (à vérifier)", "taillesEntreprise": ["moins-11", "11-49"], "plafondHoraireHT": null, "plafondActionHT": null, "budgetAnnuelHT": null, "conditions": null, "source": "https://www.opcoep.fr", "dateVerification": null, "verifie": false, "cumulAutorise": [] },
+    { "id": "mobilites", "nom": "OPCO Mobilités", "branche": "Transports et services de l'automobile (à vérifier)", "taillesEntreprise": ["moins-11", "11-49"], "plafondHoraireHT": null, "plafondActionHT": null, "budgetAnnuelHT": null, "conditions": null, "source": "https://www.opcomobilites.fr", "dateVerification": null, "verifie": false, "cumulAutorise": [] },
+    { "id": "sante", "nom": "OPCO Santé", "branche": "Secteur sanitaire, médico-social et social privé (à vérifier)", "taillesEntreprise": ["moins-11", "11-49"], "plafondHoraireHT": null, "plafondActionHT": null, "budgetAnnuelHT": null, "conditions": null, "source": "https://www.opco-sante.fr", "dateVerification": null, "verifie": false, "cumulAutorise": [] },
+    { "id": "uniformation", "nom": "Uniformation", "branche": "Cohésion sociale (économie sociale et solidaire, habitat social…) (à vérifier)", "taillesEntreprise": ["moins-11", "11-49"], "plafondHoraireHT": null, "plafondActionHT": null, "budgetAnnuelHT": null, "conditions": null, "source": "https://www.uniformation.fr", "dateVerification": null, "verifie": false, "cumulAutorise": [] },
+    { "id": "opcommerce", "nom": "L'Opcommerce", "branche": "Commerce (à vérifier)", "taillesEntreprise": ["moins-11", "11-49"], "plafondHoraireHT": null, "plafondActionHT": null, "budgetAnnuelHT": null, "conditions": null, "source": "https://www.lopcommerce.com", "dateVerification": null, "verifie": false, "cumulAutorise": [] }
+  ],
+  "fondsIndependants": [
+    { "id": "fafcea", "nom": "FAFCEA", "activite": "Chefs d'entreprise artisanale (à vérifier)", "plafondHoraireHT": null, "plafondActionHT": null, "budgetAnnuelHT": null, "conditions": null, "source": "https://www.fafcea.com", "dateVerification": null, "verifie": false },
+    { "id": "fifpl", "nom": "FIF PL", "activite": "Professions libérales (à vérifier)", "plafondHoraireHT": null, "plafondActionHT": null, "budgetAnnuelHT": null, "conditions": null, "source": "https://www.fifpl.fr", "dateVerification": null, "verifie": false },
+    { "id": "agefice", "nom": "AGEFICE", "activite": "Dirigeants non salariés du commerce, de l'industrie et des services (à vérifier)", "plafondHoraireHT": null, "plafondActionHT": null, "budgetAnnuelHT": null, "conditions": null, "source": "https://www.agefice.fr", "dateVerification": null, "verifie": false },
+    { "id": "fafpm", "nom": "FAF PM", "activite": "Médecins libéraux (à vérifier)", "plafondHoraireHT": null, "plafondActionHT": null, "budgetAnnuelHT": null, "conditions": null, "source": "https://www.fafpm.org", "dateVerification": null, "verifie": false },
+    { "id": "vivea", "nom": "VIVEA", "activite": "Exploitants agricoles (à vérifier)", "plafondHoraireHT": null, "plafondActionHT": null, "budgetAnnuelHT": null, "conditions": null, "source": "https://www.vivea.fr", "dateVerification": null, "verifie": false }
+  ],
+  "franceTravail": [
+    { "id": "poei", "nom": "Préparation opérationnelle à l'emploi individuelle (POEI)", "conditions": null, "dureeMaxHeures": null, "plafondHoraireHT": null, "contratsVises": null, "cofinancementOPCO": "Possible selon l'OPCO (règle à vérifier)", "source": "https://www.francetravail.fr", "dateVerification": null, "verifie": false, "cumulAutorise": [] },
+    { "id": "aif", "nom": "Aide individuelle à la formation (AIF)", "conditions": "À étudier avec le conseiller France Travail. Aucune attribution automatique.", "plafondHoraireHT": null, "plafondActionHT": null, "source": "https://www.francetravail.fr", "dateVerification": null, "verifie": false, "cumulAutorise": [] }
+  ],
+  "nonMobilisables": {
+    "texte": "Le CPF, le projet de transition professionnelle et la VAE ne sont pas mobilisables : ils financent des parcours menant à une certification enregistrée auprès de France compétences. Nos formations ne délivrent pas de certification professionnelle.",
+    "source": "Code du travail, article L6323-6 (actions éligibles au CPF)"
+  }
+}
