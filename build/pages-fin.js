@@ -204,7 +204,7 @@ module.exports = function (X, Y, Z) {
     ar: [['Accueil', ''], ['Plan du site', 'plan-du-site/']],
     corps: () => `<ul class="plan-site"><li>${lien('', 'Accueil')}</li>${liensNav}
     <li><strong>Formations par domaine</strong><ul>${DF.domaines.map(d => `<li>${lien(urlDomaine(d.id), esc(d.nom))}<ul>${DF.formations.filter(f => f.domaine === d.id).map(f => `<li>${lien(urlFiche(f), esc(f.ref + ' – ' + f.titre))}</li>`).join('')}</ul></li>`).join('')}</ul></li>
-    <li><strong>Articles</strong><ul>${DA.articles.filter(a => a.corps).map(a => `<li>${lien(urlArticle(a), esc(a.titre))}</li>`).join('')}</ul></li>
+    <li><strong>Articles</strong><ul>${DA.articles.filter(X.articleVisible).map(a => `<li>${lien(urlArticle(a), esc(a.titre))}</li>`).join('')}</ul></li>
     <li><strong>Informations légales</strong><ul>${LEGAL.map(([t, p]) => `<li>${lien(p, t)}</li>`).join('')}</ul></li></ul>` });
 
   /* ===================== 404 ===================== */

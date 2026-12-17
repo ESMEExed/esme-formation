@@ -1,0 +1,11 @@
+/ressources/blog/comment-financer-une-formation-non-certifiante/
+/ressources/blog/opco-qui-peut-en-beneficier-comment-faire-sa-demande/
+/ressources/blog/inter-intra-sur-mesure-quel-format-choisir/
+/ressources/blog/poei-former-un-candidat-avant-de-l-embaucher/
+/ressources/blog/construire-son-plan-de-developpement-des-competences-2027/
+/ressources/blog/ia-en-entreprise-competences-par-metier/
+/ressources/blog/cybersecurite-industrielle-former-equipes-techniques/
+/ressources/blog/data-centers-competences-recherchees/
+/ressources/blog/transition-energetique-metiers-ingenieur/
+/ressources/blog/piloter-un-projet-complexe-competences-cles/
+/404/

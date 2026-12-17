@@ -86,6 +86,7 @@
       case 'entreprise': {
         if (e.effectif === '50-plus') {
           pistes.push({ titre: 'Plan de développement des compétences', statut: 'principale', financeur: 'Entreprise', bareme: null, horsAide: true,
+            textePec: 'Financement par l’entreprise. Une aide spécifique reste à étudier avec ' + nomOpco + '.', resteSuffixe: ', sauf aide spécifique accordée par ' + nomOpco,
             texte: 'À partir de 50 salariés, la formation est financée par l’entreprise sur son plan de développement des compétences.' });
           pistes.push({ titre: 'Aides spécifiques de ' + nomOpco, statut: 'a-etudier', financeur: nomOpco, bareme: opco,
             texte: 'Certains OPCO proposent des aides ciblées (actions collectives, thèmes prioritaires) aux entreprises de 50 salariés et plus. À vérifier auprès de ' + nomOpco + '.' });
@@ -156,7 +157,7 @@
     const principale = pistes.find(p => p.statut === 'principale') || pistes[0];
     let pec = null, pecTexte, budgetSeul = false;
     if (principale.statut === 'a-etudier') pecTexte = 'À étudier avec ' + principale.financeur + ' : aucun montant n’est garanti.';
-    else if (principale.horsAide) { pec = 0; pecTexte = 'Aucune aide extérieure dans ce cas.'; }
+    else if (principale.horsAide) { pec = 0; pecTexte = principale.textePec || 'Aucune aide extérieure dans ce cas.'; }
     else if (principale.decisionEmployeur) pecTexte = 'Dépend de la décision de votre employeur.';
     else if (exclueParDuree(principale.bareme, ctxB)) { pec = 0; pecTexte = 'Non prise en charge par ' + principale.bareme.nom + ' : action de moins de ' + principale.bareme.dureeMinimaleHeures + ' heures.'; }
     else {
@@ -177,12 +178,12 @@
     const alertesFinanceur = [...new Set(pistes.flatMap(p => alertes(p.bareme, ctxB)))];
     let reste = null, resteTexte;
     if (coutHT == null) resteTexte = 'À calculer sur devis.';
-    else if (pec != null) { reste = coutHT - pec; resteTexte = budgetSeul && pec > 0 ? 'Au moins ' + euros(reste) + ' HT, selon le budget annuel déjà consommé.' : euros(reste) + ' HT'; }
+    else if (pec != null) { reste = coutHT - pec; resteTexte = budgetSeul && pec > 0 ? 'Au moins ' + euros(reste) + ' HT, selon le budget annuel déjà consommé.' : euros(reste) + ' HT' + (principale.resteSuffixe || ''); }
     else resteTexte = 'À confirmer. Au plus ' + euros(coutHT) + ' HT si aucune prise en charge n’est accordée.';
 
     return {
       formation: f ? { ref: f.ref, titre: f.titre, heures, jours: f.dureeJours } : null,
-      participants, format: e.format || 'inter',
+      participants, format: f && f.intraSeulement ? 'intra' : e.format || 'inter',
       coutHT, coutTTC, coutNote,
       coutHTTexte: coutHT == null ? coutNote : euros(coutHT) + ' HT',
       coutTTCTexte: coutTTC == null ? '—' : euros(coutTTC) + ' TTC',

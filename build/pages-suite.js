@@ -176,7 +176,7 @@ module.exports = function (X, Y) {
     chapo: 'Des articles pratiques sur le financement, la réglementation de la formation, le recrutement et les compétences techniques et managériales.',
     description: 'Articles sur le financement de la formation, l’OPCO, la POEI, l’IA, la cybersécurité, la transition énergétique, les data centers et le management de projet.',
     section: 'ressources', ar: [['Accueil', ''], ['Ressources', 'ressources/'], ['Blog', 'ressources/blog/']], large: true,
-    corps: () => `
+    corps: () => !articlesVisibles.length ? `<p>Les premiers articles sont en préparation. En attendant, consultez nos ${lien('ressources/guides/', 'guides')} et les ${lien('ressources/faq/', 'questions fréquentes')}.</p>` : `
   <div class="filtres" data-filtres data-unite="article|articles" role="search" aria-label="Rechercher un article">
     ${champs('blog', [{ n: 'q', l: 'Rechercher', t: 'search' }, { n: 'sous', l: 'Catégorie', t: 'select', o: [['', 'Toutes'], ...cats.map(c => [c, c])] }])}
     <button class="btn btn--contour btn--petit" type="button" data-reinitialiser>Réinitialiser</button></div>

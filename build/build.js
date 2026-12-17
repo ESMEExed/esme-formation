@@ -51,6 +51,8 @@ const heuresTxt = h => Number.isInteger(h) ? `${h} h` : `${Math.floor(h)} h ${Ma
 const joursTxt = j => j === 0.5 ? '½ journée' : `${String(j).replace('.', ',')} jour${j > 1 ? 's' : ''}`;
 const domaine = id => DF.domaines.find(d => d.id === id);
 const urlDomaine = id => `formations/${id}/`;
+// Un article n'est publié qu'une fois validé (statut « publie ») ; les brouillons ne sont visibles qu'en mode travail
+const articleVisible = a => !!(a && a.corps && (a.statut === 'publie' || C.preview));
 const urlFiche = f => `formations/${f.domaine}/${f.slug}/`;
 const urlArticle = a => `ressources/blog/${a.slug}/`;
 const prochaines = f => f.sessions.filter(s => s.debut > AUJ).sort((a, b) => a.debut.localeCompare(b.debut));
@@ -367,12 +369,12 @@ function accueil() {
   </div>
 </div></section>
 
-<section class="section" aria-labelledby="titre-blog"><div class="conteneur">
+${articles.length || aParaitre.length ? `<section class="section" aria-labelledby="titre-blog"><div class="conteneur">
   <div class="entete-section"><div><p class="surtitre">Ressources</p><h2 id="titre-blog">Derniers articles</h2></div><a class="btn btn--contour" href="${u('ressources/blog/')}">Tous les articles</a></div>
   <div class="grille grille--3">${articles.slice(0, 3).map(a => `<article class="carte"><p class="badges"><span class="badge">${esc(a.categorie)}</span>${a.statut === 'brouillon' ? '<span class="badge badge--brouillon">Brouillon</span>' : ''}</p>
       <h3><a href="${u(urlArticle(a))}">${esc(a.titre)}</a></h3><p>${esc(a.resume)}</p><p class="aide" style="font-size:.88rem">${a.date ? dLong(a.date) : ''}</p></article>`).join('')}
-    ${aParaitre.map(a => `<article class="carte"><p class="badges"><span class="badge">${esc(a.categorie)}</span><span class="badge badge--brouillon">À rédiger (étape 3)</span></p><h3>${esc(a.titre)}</h3></article>`).join('')}</div>
-</div></section>
+    ${aParaitre.map(a => `<article class="carte"><p class="badges"><span class="badge">${esc(a.categorie)}</span><span class="badge badge--brouillon">À paraître</span></p><h3>${esc(a.titre)}</h3></article>`).join('')}</div>
+</div></section>` : ''}
 
 <section class="section section--creme" aria-labelledby="titre-faq"><div class="conteneur">
   <p class="surtitre">Questions fréquentes</p><h2 id="titre-faq">Vos questions, nos réponses</h2>
@@ -451,7 +453,7 @@ function ficheProgramme(f) {
   const ar = [['Accueil', ''], ['Formations', 'formations/'], [d.nom, urlDomaine(d.id)], [f.ref, chemin]];
   const ttc = f.tarifInterHT != null ? Math.round(f.tarifInterHT * (1 + TVA)) : null;
   const assoc = [...DF.formations.filter(x => x.ref !== f.ref && x.sousDomaine === f.sousDomaine), ...DF.formations.filter(x => x.domaine === f.domaine && x.sousDomaine !== f.sousDomaine)].slice(0, 3);
-  const art = f.articleLie ? DA.articles.find(a => a.slug === f.articleLie) : null;
+  const art = f.articleLie ? DA.articles.find(a => a.slug === f.articleLie && articleVisible(a)) || null : null;
   const objectifs = f.objectifsReformules || f.objectifs;
   const R = [];
   const rub = (id, titre, html) => R.push({ id, titre, html });
@@ -526,6 +528,7 @@ function ficheProgramme(f) {
     <dl>
       <dt>Durée</dt><dd>${heuresTxt(f.dureeHeures)} · ${joursTxt(f.dureeJours)}${f.consecutifs ? ' consécutifs' : ''}</dd>
       <dt>Modalité</dt><dd>${f.modalites.join(' ou ')}</dd>
+      <dt>Niveau</dt><dd>${val(f.niveau, 'niveau ' + f.ref)}</dd>
       <dt>Lieu</dt><dd>${f.intraSeulement ? 'Dans vos locaux ou sur un lieu à convenir' : `${villes(f).join(', ') || 'Sur demande'} · adresse : ${val(DF._meta.lieuxPrecis, 'adresse des salles')}`}</dd>
       <dt>Prochaines dates</dt><dd>${f.intraSeulement ? 'Intra-entreprise uniquement : dates à définir avec vous' : ps.length ? `<ul style="margin:0;padding-left:1rem">${ps.slice(0, 4).map(s => `<li>${periode(s)}, ${esc(s.ville)}</li>`).join('')}</ul>` : 'Sur demande (intra)'}</dd>
       <dt>Tarif</dt><dd><span class="prix">${f.intraSeulement ? 'Sur devis' : f.tarifInterHT != null ? euros(f.tarifInterHT) + ' HT' : tbc('tarif ' + f.ref)}</span>${ttc ? `<br>${euros(ttc)} TTC par participant` : ''}</dd>
@@ -691,7 +694,7 @@ function pageArticle(a) {
 }
 
 /* ---------- Génération ---------- */
-const ctx = { C, O, DF, DA, DB, TVA, AUJ, esc, tbc, val, u, abs, euros, MOIS, dLong, dCourt, periode, heuresTxt, joursTxt, domaine, urlDomaine, urlFiche, urlArticle, prochaines, villes, nomPdf,
+const ctx = { articleVisible, C, O, DF, DA, DB, TVA, AUJ, esc, tbc, val, u, abs, euros, MOIS, dLong, dCourt, periode, heuresTxt, joursTxt, domaine, urlDomaine, urlFiche, urlArticle, prochaines, villes, nomPdf,
   btnRdv, ariane, ldAriane, page, indexRecherche, formRecherche, prixHT, carteFormation, champs, finFormulaire, formulaireContact, faqHtml, ldFaq, OPT_PROFIL, LEGAL, NAV,
   setPage: p => { pageCourante = p; } };
 accueil();
@@ -700,12 +703,15 @@ domainesAConstruire.forEach(pageDomaine);
 const fichesAConstruire = TOUT ? DF.formations : DF.formations.filter(f => f.ref === C.ficheEtape2);
 fichesAConstruire.forEach(ficheProgramme);
 pageSimulateur();
-const articlesAConstruire = DA.articles.filter(a => a.corps && (TOUT || a.slug === C.articleEtape2));
+// Supprime les pages d'articles non publiés laissées par une génération précédente
+DA.articles.filter(a => !articleVisible(a)).forEach(a => fs.rmSync(path.join(RACINE, urlArticle(a)), { recursive: true, force: true }));
+const articlesAConstruire = DA.articles.filter(a => articleVisible(a) && (TOUT || a.slug === C.articleEtape2));
 articlesAConstruire.forEach(pageArticle);
 if (TOUT) require('./pages')(ctx);
 
 // Sitemap et robots (pages indexables uniquement)
 const indexables = generees.filter(g => !g.noindex);
+fs.writeFileSync(path.join(RACINE, 'docs/pages-hors-sitemap.txt'), generees.filter(g => !indexables.includes(g)).map(g => '/' + g.chemin).join('\n') + '\n');
 fs.writeFileSync(path.join(RACINE, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexables.map(g => `  <url><loc>${abs(g.chemin)}</loc><lastmod>${AUJ}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(RACINE, 'robots.txt'), C.preview ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${abs('sitemap.xml')}\n`);
 

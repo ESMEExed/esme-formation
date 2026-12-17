@@ -13,8 +13,8 @@ module.exports = function (X) {
   const lien = (p, t) => `<a href="${u(p)}">${t}</a>`;
   const sansAccent = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const ancre = s => sansAccent(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const articlesVisibles = DA.articles.filter(a => a.corps && (a.statut === 'publie' || C.preview));
-  const lienArticle = slug => { const a = DA.articles.find(x => x.slug === slug); return a && a.corps ? lien(urlArticle(a), esc(a.titre)) : (a ? `« ${esc(a.titre)} » (à paraître)` : ''); };
+  const articlesVisibles = DA.articles.filter(X.articleVisible);
+  const lienArticle = slug => { const a = DA.articles.find(x => x.slug === slug); return X.articleVisible(a) ? lien(urlArticle(a), esc(a.titre)) : (a ? `« ${esc(a.titre)} » (à paraître)` : ''); };
   const poeiFT = (DB.franceTravail || []).find(x => x.id === 'poei') || {};
   const aifFT = (DB.franceTravail || []).find(x => x.id === 'aif') || {};
   const sourceFT = b => (b && b.source && b.verifie !== undefined) ? b.source : FT;

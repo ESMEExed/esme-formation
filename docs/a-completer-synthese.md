@@ -1,6 +1,6 @@
 # [À COMPLÉTER] : synthèse
 
-Généré par build/build.js le 2026-12-17. 75 données manquantes distinctes (526 occurrences). Détail page par page : a-completer-pages.md.
+Généré par build/build.js le 2026-12-17. 76 données manquantes distinctes (573 occurrences). Détail page par page : a-completer-pages.md.
 
 | Donnée manquante | Formations concernées | Nombre de pages |
 |---|---|---|
@@ -23,6 +23,7 @@ Généré par build/build.js le 2026-12-17. 75 données manquantes distinctes (5
 | date de mise à jour de la fiche | toutes (48) | 48 |
 | effectif minimum | toutes (48) | 48 |
 | effectif maximum | toutes (48) | 48 |
+| niveau | ENR 100, PV 100, PV 250, SGRID 100, STK 100, HT 100, HT 200, HT 300, ENRJ 200, ENRJ 210, DATAC 200, FA 400, FA 410, FA 420, DL 100, IA 100, IA 200, IA 300, IA 310, IA 400, IA 410, IA 420, CYB 100, CYB 110, CYB 300, LEAD 100, LEAD 200, LEAD 300, INTR 100, INTR 110, INTR 120, INTR 130, INTR 140, INTR 150, PROJ 100, PROJ 210, PROJ 220, PROJ 230, PROJ 240, PROJ 250, STRA 100, STRA 101, STRA 110, STRA 300, SOFT 100, SOFT 110, SOFT 300 | 47 |
 | adresse des salles | — | 41 |
 | durée séquence 3 | — | 35 |
 | découpage par jour | ENR 100, PV 100, STK 100, HT 100, HT 200, HT 300, ENRJ 200, ENRJ 210, DATAC 200, FA 400, LEAD 100, LEAD 200, LEAD 300, INTR 100, INTR 110, INTR 120, INTR 130, INTR 140, INTR 150, PROJ 100, PROJ 220, PROJ 230, PROJ 250, STRA 100, STRA 101, STRA 110, STRA 300, SOFT 110, SOFT 300 | 29 |
