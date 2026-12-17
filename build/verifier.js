@@ -7,7 +7,7 @@ const pages = [];
 (function parcourir(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (['node_modules', '.git', 'assets', 'docs', 'build', 'data', 'sources'].includes(f)) continue;
   if (fs.statSync(p).isDirectory()) parcourir(p); else if (f === 'index.html') pages.push(p); } })(RACINE);
 const INTERDIT = /\b(certifiante?s?|diplômante?s?|éligibles? (au )?CPF|RNCP|digital)\b/gi;
-const TOLERES = /non certifiante|non éligible au CPF|sont-elles certifiantes|parcours certifiants|Formation certifiante ou non|formations certifiantes|certifiante ou non/i;
+const TOLERES = /non certifiante|ne sont pas certifiantes|non éligible au CPF|sont-elles certifiantes|parcours certifiants|Formation certifiante ou non|formations certifiantes|certifiante ou non/i;
 let problemes = 0;
 for (const p of pages) {
   const h = fs.readFileSync(p, 'utf8'), rel = '/' + path.relative(RACINE, path.dirname(p)) + '/';

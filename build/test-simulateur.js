@@ -26,8 +26,8 @@ const CAS = [
     attendu: r => r.pistes[0].titre.includes('FIF') },
   { nom: '10. Salarié seul', e: { profil: 'salarie', ref: 'LEAD 200', format: 'inter', participants: '1' },
     attendu: r => /employeur/i.test(sansHtml(JSON.stringify(r.pistes))) },
-  { nom: '11. Particulier, formation sans tarif connu (PV 250)', e: { profil: 'particulier', ref: 'PV 250', format: 'inter', participants: '1' },
-    attendu: r => /confirmer|À COMPLÉTER/i.test(r.coutHTTexte) },
+  { nom: '11. Particulier, formation uniquement en intra (PV 250) : coût sur devis', e: { profil: 'particulier', ref: 'PV 250', format: 'inter', participants: '1' },
+    attendu: r => /devis/i.test(r.coutHTTexte) && r.coutHT === null },
 ];
 const INTERDITS = /\b(certifiant|diplômant|éligible (au )?CPF|RNCP)\b/i;
 // Cas 12 : barème fictif « vérifié » pour contrôler le plafonnement au coût réel et l'absence de cumul

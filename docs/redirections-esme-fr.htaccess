@@ -1,0 +1,15 @@
+# Redirections 301 de l’ancienne section vers le nouveau site (à installer sur www.esme.fr)
+Redirect 301 /executive-education/ https://executive-education.esme.fr/
+Redirect 301 /executive-education/programmes-executive-education/ https://executive-education.esme.fr/formations/
+Redirect 301 /executive-education/formation-transition-energetique/ https://executive-education.esme.fr/formations/energies-services/
+Redirect 301 /executive-education/formation-industrie-du-futur-4-0/ https://executive-education.esme.fr/formations/industrie/
+Redirect 301 /executive-education/formation-numerique-ia-cybersecurite/ https://executive-education.esme.fr/formations/numerique/
+Redirect 301 /executive-education/formation-management-transformation-digitale/ https://executive-education.esme.fr/formations/management-transformation/
+Redirect 301 /executive-education/formation-intra-entreprise-sur-mesure/ https://executive-education.esme.fr/dispositifs/comparateur/
+Redirect 301 /executive-education/organisme-formation-certifie-qualiopi/ https://executive-education.esme.fr/a-propos/qualite-qualiopi/
+Redirect 301 /executive-education/observatoire-des-metiers/ https://executive-education.esme.fr/ressources/observatoire-ingenieur/
+Redirect 301 /executive-education/demande-de-brochure/ https://executive-education.esme.fr/formations/catalogue-pdf/
+Redirect 301 /executive-education/demande-de-devis/ https://executive-education.esme.fr/contact/
+Redirect 301 /executive-education/demande-devis/ https://executive-education.esme.fr/contact/
+Redirect 301 /executive-education/contact/ https://executive-education.esme.fr/contact/
+RedirectMatch 301 ^/executive-education/(.*)$ https://executive-education.esme.fr/

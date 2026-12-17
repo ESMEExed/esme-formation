@@ -148,6 +148,7 @@
       cartes.forEach(c => {
         const d = c.dataset;
         const ok = (!v.q || v.q.split(/\s+/).every(m => normaliser(d.cle).includes(m)))
+          && (!v.domaine || d.domaine === v.domaine)
           && (!v.sous || normaliser(d.sous) === v.sous)
           && (!v.modalite || normaliser(d.modalites).includes(v.modalite))
           && (!v.ville || normaliser(d.villes).includes(v.ville))
@@ -157,10 +158,13 @@
           && (!v.dispositif || d.dispositifs.split(' ').includes(v.dispositif));
         c.hidden = !ok; if (ok) n++;
       });
-      compte.textContent = n + (n > 1 ? ' formations' : ' formation') + ' sur ' + cartes.length;
+      const [un, plusieurs] = (zone.dataset.unite || 'formation|formations').split('|');
+      compte.textContent = n + ' ' + (n > 1 ? plusieurs : un) + ' sur ' + cartes.length;
       vide.hidden = n !== 0;
       $$('[data-groupe-sous]').forEach(g => { g.hidden = !$$('[data-formation]', g).some(c => !c.hidden); });
     };
+    // Préremplissage depuis l'URL (?q=, ?domaine=, ?ville=…)
+    new URLSearchParams(location.search).forEach((val, cle) => { const c = $(`[name="${cle}"]`, zone); if (c) c.value = val; });
     $$('select, input', zone).forEach(c => c.addEventListener('input', appliquer));
     const reinit = $('[data-reinitialiser]', zone);
     if (reinit) reinit.addEventListener('click', () => { $$('select, input', zone).forEach(c => c.value = ''); appliquer(); });

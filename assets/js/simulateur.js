@@ -31,6 +31,7 @@
     const heures = f ? f.dureeHeures : null;
     let coutHT = null, coutNote = null;
     if (!f) coutNote = 'Choisissez une formation pour afficher son coût.';
+    else if (f.intraSeulement) coutNote = 'Formation proposée uniquement en intra-entreprise : coût sur devis.';
     else if (e.format === 'intra') coutNote = 'Formation intra-entreprise : coût sur devis.';
     else if (f.tarifInterHT == null) coutNote = 'Tarif à confirmer : demandez un devis.';
     else coutHT = f.tarifInterHT * participants;

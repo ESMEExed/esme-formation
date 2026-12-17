@@ -7,7 +7,7 @@ module.exports = {
   // true : affiche les brouillons, le bandeau de travail et surligne les [À COMPLÉTER]
   preview: true,
   // Pages générées. 'etape2' : accueil, domaine Numérique, fiche IA 200, simulateur, article 1. 'tout' : tout le site.
-  perimetre: 'etape2',
+  perimetre: 'tout',
   ficheEtape2: 'IA 200',
   domaineEtape2: 'numerique',
   articleEtape2: 'comment-financer-une-formation-non-certifiante',

@@ -10,6 +10,16 @@ const C = require('./config');
 const RACINE = path.join(__dirname, '..');
 const lire = f => JSON.parse(fs.readFileSync(path.join(RACINE, 'data', f), 'utf8'));
 const DF = lire('formations.json'), DA = lire('articles.json'), DB = lire('baremes.json');
+// Brouillons rédigés séparément (data/articles-brouillons/<slug>.json) : ils complètent l'article de même slug
+const dossierBrouillons = path.join(RACINE, 'data', 'articles-brouillons');
+if (fs.existsSync(dossierBrouillons)) for (const f of fs.readdirSync(dossierBrouillons).filter(x => x.endsWith('.json'))) {
+  const b = JSON.parse(fs.readFileSync(path.join(dossierBrouillons, f), 'utf8'));
+  const i = DA.articles.findIndex(a => a.slug === b.slug);
+  if (i >= 0) DA.articles[i] = { ...DA.articles[i], ...b }; else DA.articles.push(b);
+}
+// Article lié par sous-domaine (à défaut d'un choix propre à la formation)
+const ARTICLE_PAR_SOUS = { 'Smart grids - ENR': 'transition-energetique-metiers-ingenieur', 'Réseaux et infrastructures': 'transition-energetique-metiers-ingenieur', 'Efficacité énergétique': 'transition-energetique-metiers-ingenieur', 'Datacenter': 'data-centers-competences-recherchees', 'Fabrication additive': 'construire-son-plan-de-developpement-des-competences-2027', 'Intelligence artificielle': 'ia-en-entreprise-competences-par-metier', 'Cybersécurité': 'cybersecurite-industrielle-former-equipes-techniques', 'Management de projets complexes': 'piloter-un-projet-complexe-competences-cles', 'Leadership': 'construire-son-plan-de-developpement-des-competences-2027', 'Intrapreneuriat': 'inter-intra-sur-mesure-quel-format-choisir', 'Stratégie': 'construire-son-plan-de-developpement-des-competences-2027', 'Soft skills': 'inter-intra-sur-mesure-quel-format-choisir' };
+DF.formations.forEach(f => { if (!f.articleLie) f.articleLie = ARTICLE_PAR_SOUS[f.sousDomaine] || null; });
 const O = C.organisation;
 const TVA = DF._meta.tauxTVA;
 const AUJ = C.dateGeneration;
@@ -73,7 +83,7 @@ const NAV = [
     { libelle: 'Qui sommes-nous', url: 'a-propos/qui-sommes-nous/' }, { libelle: 'Notre pédagogie', url: 'a-propos/pedagogie/' }, { libelle: 'Nos formateurs', url: 'a-propos/formateurs/' }, { libelle: 'Qualité et Qualiopi', url: 'a-propos/qualite-qualiopi/' }, { libelle: 'Handicap et accessibilité', url: 'a-propos/handicap/' }, { libelle: 'Partenaires', url: 'a-propos/partenaires/' }] },
   { libelle: 'Contact', id: 'contact', url: 'contact/' },
 ];
-const LEGAL = [['Mentions légales', 'mentions-legales/'], ['Confidentialité', 'confidentialite/'], ['Cookies', 'cookies/'], ['CGV', 'cgv/'], ['Règlement intérieur', 'reglement-interieur/'], ['Handicap', 'a-propos/handicap/'], ['Réclamations', 'reclamations/'], ['Qualité', 'a-propos/qualite-qualiopi/'], ['Accessibilité : partiellement conforme', 'accessibilite/'], ['Plan du site', 'plan-du-site/']];
+const LEGAL = [['Mentions légales', 'mentions-legales/'], ['Confidentialité', 'confidentialite/'], ['Cookies', 'cookies/'], ['CGV', 'cgv/'], ['Règlement intérieur', 'reglement-interieur/'], ['Handicap', 'a-propos/handicap/'], ['Réclamations', 'reclamations/'], ['Qualité', 'a-propos/qualite-qualiopi/'], ['Accessibilité : non conforme', 'accessibilite/'], ['Plan du site', 'plan-du-site/']];
 
 /* ---------- Gabarit ---------- */
 const btnRdv = (cls = 'btn btn--framboise', texte = 'Réserver un temps d’échange') =>
@@ -196,6 +206,7 @@ function formRecherche(id) {
 }
 
 function prixHT(f) {
+  if (f.intraSeulement) return 'Sur devis (intra-entreprise)';
   if (f.tarifInterHT == null) return tbc('tarif ' + f.ref);
   return `${euros(f.tarifInterHT)} HT${C.preview && DF._meta.tarifsAConfirmer ? ' <span class="badge badge--brouillon">à confirmer</span>' : ''}`;
 }
@@ -204,14 +215,14 @@ function carteFormation(f, niveauTitre = 3) {
   const dom = domaine(f.domaine);
   const mois = [...new Set(prochaines(f).map(s => s.debut.slice(0, 7)))].join(' ');
   const classeDuree = f.dureeHeures <= 7 ? 'courte' : f.dureeHeures <= 21 ? 'moyenne' : 'longue';
-  return `<article class="carte carte--formation" data-formation data-cle="${esc(f.ref + ' ' + f.titre + ' ' + f.public + ' ' + f.sousDomaine)}" data-sous="${esc(f.sousDomaine)}" data-modalites="${esc(f.modalites.join(' '))}" data-villes="${esc(villes(f).join(' '))}" data-mois="${mois}" data-duree="${classeDuree}" data-niveau="${esc(f.niveau || '')}" data-dispositifs="${f.dispositifs.join(' ')}">
+  return `<article class="carte carte--formation" data-formation data-domaine="${f.domaine}" data-cle="${esc(f.ref + ' ' + f.titre + ' ' + f.public + ' ' + f.sousDomaine)}" data-sous="${esc(f.sousDomaine)}" data-modalites="${esc(f.modalites.join(' '))}" data-villes="${esc(villes(f).join(' '))}" data-mois="${mois}" data-duree="${classeDuree}" data-niveau="${esc(f.niveau || '')}" data-dispositifs="${f.dispositifs.join(' ')}">
     <span class="ref">${esc(f.ref)} · ${esc(dom.nom)}</span>
     <h${niveauTitre}><a href="${u(urlFiche(f))}">${esc(f.titre)}</a></h${niveauTitre}>
     <dl class="meta-formation">
       <dt>Durée</dt><dd>${joursTxt(f.dureeJours)} (${heuresTxt(f.dureeHeures)})</dd>
       <dt>Modalité</dt><dd>${f.modalites.join(' ou ').toLowerCase().replace(/^./, c => c.toUpperCase())}</dd>
       <dt>Tarif</dt><dd>${prixHT(f)}</dd>
-      <dt>Prochaine date</dt><dd>${p ? `${periode(p)}, ${esc(p.ville)}` : 'Sur demande (intra)'}</dd>
+      <dt>${f.intraSeulement ? 'Format' : 'Prochaine date'}</dt><dd>${f.intraSeulement ? 'Intra-entreprise uniquement' : p ? `${periode(p)}, ${esc(p.ville)}` : 'Sur demande (intra)'}</dd>
     </dl>
     <a class="btn btn--bleu btn--petit" href="${u(urlFiche(f))}" aria-hidden="true" tabindex="-1">Voir le programme</a>
   </article>`;
@@ -439,7 +450,7 @@ function ficheProgramme(f) {
   const ps = prochaines(f);
   const ar = [['Accueil', ''], ['Formations', 'formations/'], [d.nom, urlDomaine(d.id)], [f.ref, chemin]];
   const ttc = f.tarifInterHT != null ? Math.round(f.tarifInterHT * (1 + TVA)) : null;
-  const assoc = DF.formations.filter(x => x.ref !== f.ref && x.sousDomaine === f.sousDomaine).slice(0, 3);
+  const assoc = [...DF.formations.filter(x => x.ref !== f.ref && x.sousDomaine === f.sousDomaine), ...DF.formations.filter(x => x.domaine === f.domaine && x.sousDomaine !== f.sousDomaine)].slice(0, 3);
   const art = f.articleLie ? DA.articles.find(a => a.slug === f.articleLie) : null;
   const objectifs = f.objectifsReformules || f.objectifs;
   const R = [];
@@ -452,7 +463,7 @@ function ficheProgramme(f) {
   const jours = f.dureeJours <= 1 ? [{ titre: f.dureeJours < 1 ? `Demi-journée (${heuresTxt(f.dureeHeures)})` : `Jour 1 (${heuresTxt(f.dureeHeures)})`, seq: f.programme }] : [{ titre: `${joursTxt(f.dureeJours)} (${heuresTxt(f.dureeHeures)}) : répartition par jour ${tbc('découpage par jour ' + f.ref)}`, seq: f.programme }];
   rub('programme', 'Programme détaillé', jours.map(j => `<div class="programme-jour"><h3>${j.titre}</h3>${j.seq.map((s, i) => `<div class="sequence"><h4><span>Séquence ${i + 1} · ${esc(casse(s.titre))}</span><span>${s.duree ? esc(s.duree) : tbc('durée séquence ' + (i + 1))}</span></h4>${s.intro ? `<p>${esc(s.intro)}</p>` : ''}<ul>${s.items.map(it => `<li>${esc(it)}</li>`).join('')}</ul></div>`).join('')}
     <div class="sequence"><h4><span>Évaluation individuelle finale des acquis</span></h4></div></div>`).join(''));
-  rub('methodes', 'Méthodes, moyens et supports pédagogiques', `<p>${esc(f.methodes.intro)}</p><ul>${f.methodes.items.map(m => `<li>${esc(m)}</li>`).join('')}</ul>
+  rub('methodes', 'Méthodes, moyens et supports pédagogiques', `<p>${esc(f.methodes.intro)}</p>${f.methodes.items.length ? `<ul>${f.methodes.items.map(m => `<li>${esc(m)}</li>`).join('')}</ul>` : ''}
     <p><strong>Les plus de la formation :</strong> ${esc(f.lesPlus)}</p>
     <p><strong>Moyens techniques :</strong> ${f.moyensTechniques ? esc(f.moyensTechniques) : tbc('salle, matériel et outils fournis ' + f.ref)}</p>
     <p><strong>Supports remis :</strong> ${f.supports ? esc(f.supports) : tbc('supports remis aux participants ' + f.ref)}</p>`);
@@ -478,7 +489,7 @@ function ficheProgramme(f) {
     <li>Une convocation précisant les dates, horaires et lieu est envoyée avant la formation.</li>
     <li>Horaires : ${tbc('horaires des journées ' + f.ref)}</li></ul>`);
   rub('tarifs', 'Tarifs et modalités de financement', `<ul>
-    <li>Inter-entreprises : ${f.tarifInterHT != null ? `${euros(f.tarifInterHT)} HT, soit ${euros(ttc)} TTC par participant (TVA ${Math.round(TVA * 100)} %)` : tbc('tarif ' + f.ref)}${C.preview && DF._meta.tarifsAConfirmer && f.tarifInterHT != null ? ' <span class="badge badge--brouillon">tarif repris du Catalogue Inter 2027, à confirmer</span>' : ''}.</li>
+    ${f.intraSeulement ? '<li>Cette formation est proposée uniquement au format intra-entreprise : tarif sur devis, selon le nombre de participants et l’adaptation du programme.</li>' : `<li>Inter-entreprises : ${f.tarifInterHT != null ? `${euros(f.tarifInterHT)} HT, soit ${euros(ttc)} TTC par participant (TVA ${Math.round(TVA * 100)} %)` : tbc('tarif ' + f.ref)}${C.preview && DF._meta.tarifsAConfirmer && f.tarifInterHT != null ? ' <span class="badge badge--brouillon">tarif repris du Catalogue Inter 2027, à confirmer</span>' : ''}.</li>`}
     <li>Intra-entreprise et sur-mesure : sur devis.</li>
     <li>Financements possibles selon votre situation : plan de développement des compétences de l’entreprise, OPCO (entreprises de moins de 50 salariés, selon ses critères), POEI avec France Travail en cas de recrutement, fonds d’assurance formation des indépendants. Aucune prise en charge n’est automatique.</li></ul>
     <p><strong>Formation non éligible au CPF.</strong></p>
@@ -493,7 +504,7 @@ function ficheProgramme(f) {
     <a href="mailto:${O.email}">${O.email}</a> · <a href="tel:${O.telephoneIntl}">${O.telephone}</a></p>`);
   rub('version', 'Version et date de mise à jour', `<p>${esc(f.version)} · Mise à jour : ${f.miseAJour ? dLong(f.miseAJour) : tbc('date de mise à jour de la fiche ' + f.ref)} · Contenu établi d’après le catalogue Formations 2027 (septembre 2026).</p>`);
   rub('associees', 'Formations associées et article lié', `<div class="grille grille--3">${assoc.map(x => carteFormation(x, 3)).join('')}</div>
-    <p style="margin-top:1rem"><strong>À lire :</strong> ${art ? (art.statut === 'a-rediger' ? `« ${esc(art.titre)} » (article à paraître)` : `<a href="${u(urlArticle(art))}">${esc(art.titre)}</a>`) : tbc('article de blog lié ' + f.ref)}</p>`);
+    <p style="margin-top:1rem"><strong>À lire :</strong> ${art ? (!art.corps ? `« ${esc(art.titre)} » (article à paraître)` : `<a href="${u(urlArticle(art))}">${esc(art.titre)}</a>`) : tbc('article de blog lié ' + f.ref)}</p>`);
 
   const optsSessions = [['', ps.length ? 'Choisir une session' : 'Aucune session programmée'], ...ps.map(s => [s.debut + '|' + s.ville, `${periode(s)} – ${s.ville}`])];
   const corps = `
@@ -515,13 +526,13 @@ function ficheProgramme(f) {
     <dl>
       <dt>Durée</dt><dd>${heuresTxt(f.dureeHeures)} · ${joursTxt(f.dureeJours)}${f.consecutifs ? ' consécutifs' : ''}</dd>
       <dt>Modalité</dt><dd>${f.modalites.join(' ou ')}</dd>
-      <dt>Lieu</dt><dd>${villes(f).join(', ') || 'Sur demande'} · adresse : ${val(DF._meta.lieuxPrecis, 'adresse des salles')}</dd>
-      <dt>Prochaines dates</dt><dd>${ps.length ? `<ul style="margin:0;padding-left:1rem">${ps.slice(0, 4).map(s => `<li>${periode(s)}, ${esc(s.ville)}</li>`).join('')}</ul>` : 'Sur demande (intra)'}</dd>
-      <dt>Tarif</dt><dd><span class="prix">${f.tarifInterHT != null ? euros(f.tarifInterHT) + ' HT' : tbc('tarif ' + f.ref)}</span>${ttc ? `<br>${euros(ttc)} TTC par participant` : ''}</dd>
+      <dt>Lieu</dt><dd>${f.intraSeulement ? 'Dans vos locaux ou sur un lieu à convenir' : `${villes(f).join(', ') || 'Sur demande'} · adresse : ${val(DF._meta.lieuxPrecis, 'adresse des salles')}`}</dd>
+      <dt>Prochaines dates</dt><dd>${f.intraSeulement ? 'Intra-entreprise uniquement : dates à définir avec vous' : ps.length ? `<ul style="margin:0;padding-left:1rem">${ps.slice(0, 4).map(s => `<li>${periode(s)}, ${esc(s.ville)}</li>`).join('')}</ul>` : 'Sur demande (intra)'}</dd>
+      <dt>Tarif</dt><dd><span class="prix">${f.intraSeulement ? 'Sur devis' : f.tarifInterHT != null ? euros(f.tarifInterHT) + ' HT' : tbc('tarif ' + f.ref)}</span>${ttc ? `<br>${euros(ttc)} TTC par participant` : ''}</dd>
       <dt>Effectif</dt><dd>Minimum ${val(f.effectifMin, 'effectif minimum ' + f.ref)} · maximum ${val(f.effectifMax, 'effectif maximum ' + f.ref)}</dd>
     </dl>
     <div class="groupe-btn">
-      <button class="btn btn--framboise" type="button" data-ouvrir="dlg-inscription">S’inscrire</button>
+      ${f.intraSeulement ? '' : '<button class="btn btn--framboise" type="button" data-ouvrir="dlg-inscription">S’inscrire</button>'}
       <button class="btn btn--bleu" type="button" data-ouvrir="dlg-devis">Demander un devis</button>
       <a class="btn btn--contour" href="${u('financement/simulateur/')}?ref=${encodeURIComponent(f.ref)}">Simuler mon financement</a>
       <a class="btn btn--contour" href="${u('assets/pdf/' + nomPdf(f))}" download>Télécharger le programme PDF<span class="sr-only"> (PDF)</span></a>
@@ -638,7 +649,7 @@ function pageSimulateur() {
   <button class="btn btn--bleu" type="submit">Recevoir par e-mail</button><div class="message-envoi" role="status" hidden></div>
 </form></div></dialog>
 <section class="section section--creme"><div class="conteneur"><h2>Questions sur le simulateur</h2>${faqHtml(faq)}</div></section>`;
-  const simForm = DF.formations.map(f => ({ ref: f.ref, titre: f.titre, tarifInterHT: f.tarifInterHT, dureeHeures: f.dureeHeures, dureeJours: f.dureeJours, dureeTexte: `${joursTxt(f.dureeJours)} (${heuresTxt(f.dureeHeures)})` }));
+  const simForm = DF.formations.map(f => ({ ref: f.ref, titre: f.titre, tarifInterHT: f.tarifInterHT, intraSeulement: !!f.intraSeulement, dureeHeures: f.dureeHeures, dureeJours: f.dureeJours, dureeTexte: `${joursTxt(f.dureeJours)} (${heuresTxt(f.dureeHeures)})` }));
   page({ chemin, titre: 'Simulateur de financement de formation | ESME Executive Education',
     description: 'Estimez en 2 minutes les financements possibles (OPCO, plan de développement des compétences, POEI, France Travail) et le reste à charge de votre formation.',
     section: 'financement', corps, jsonld: [ldAriane(ar), ldFaq(faq)], scripts: ['assets/js/simulateur.js'],
@@ -680,6 +691,9 @@ function pageArticle(a) {
 }
 
 /* ---------- Génération ---------- */
+const ctx = { C, O, DF, DA, DB, TVA, AUJ, esc, tbc, val, u, abs, euros, MOIS, dLong, dCourt, periode, heuresTxt, joursTxt, domaine, urlDomaine, urlFiche, urlArticle, prochaines, villes, nomPdf,
+  btnRdv, ariane, ldAriane, page, indexRecherche, formRecherche, prixHT, carteFormation, champs, finFormulaire, formulaireContact, faqHtml, ldFaq, OPT_PROFIL, LEGAL, NAV,
+  setPage: p => { pageCourante = p; } };
 accueil();
 const domainesAConstruire = TOUT ? DF.domaines : DF.domaines.filter(d => d.id === C.domaineEtape2);
 domainesAConstruire.forEach(pageDomaine);
@@ -688,6 +702,7 @@ fichesAConstruire.forEach(ficheProgramme);
 pageSimulateur();
 const articlesAConstruire = DA.articles.filter(a => a.corps && (TOUT || a.slug === C.articleEtape2));
 articlesAConstruire.forEach(pageArticle);
+if (TOUT) require('./pages')(ctx);
 
 // Sitemap et robots (pages indexables uniquement)
 const indexables = generees.filter(g => !g.noindex);
@@ -699,6 +714,18 @@ const lignes = [...aCompleter.entries()].sort((a, b) => a[0].localeCompare(b[0],
 fs.mkdirSync(path.join(RACINE, 'docs'), { recursive: true });
 fs.writeFileSync(path.join(RACINE, 'docs', 'a-completer-pages.md'), `# [À COMPLÉTER] relevés dans les pages générées\n\nGénéré automatiquement par build/build.js le ${AUJ}. ${aCompleter.size} éléments.\n\n| Donnée manquante | Pages |\n|---|---|\n${lignes.join('\n')}\n`);
 
+// Synthèse : libellés regroupés sans la référence de formation
+const refs = DF.formations.map(f => f.ref).sort((a, b) => b.length - a.length);
+const groupes = new Map();
+for (const [l, pages] of aCompleter) {
+  const ref = refs.find(r => l.endsWith(' ' + r));
+  const cle = ref ? l.slice(0, -ref.length - 1) : l;
+  if (!groupes.has(cle)) groupes.set(cle, { refs: new Set(), pages: new Set() });
+  if (ref) groupes.get(cle).refs.add(ref);
+  pages.forEach(p => groupes.get(cle).pages.add(p));
+}
+fs.writeFileSync(path.join(RACINE, 'docs', 'a-completer-synthese.md'), `# [À COMPLÉTER] : synthèse\n\nGénéré par build/build.js le ${AUJ}. ${groupes.size} données manquantes distinctes (${aCompleter.size} occurrences). Détail page par page : a-completer-pages.md.\n\n| Donnée manquante | Formations concernées | Nombre de pages |\n|---|---|---|\n` +
+  [...groupes.entries()].sort((a, b) => b[1].pages.size - a[1].pages.size).map(([l, g]) => `| ${l} | ${g.refs.size ? (g.refs.size === DF.formations.length ? 'toutes (' + g.refs.size + ')' : [...g.refs].join(', ')) : '—'} | ${g.pages.size} |`).join('\n') + '\n');
 // Liens internes vers des pages non encore générées
 const liensAbsents = new Set();
 generees.forEach(g => {

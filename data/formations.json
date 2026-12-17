@@ -627,7 +627,18 @@
       "tarifIntra": null,
       "effectifMin": null,
       "effectifMax": null,
-      "sessions": [
+      "sessions": [],
+      "dispositifs": [
+        "intra",
+        "sur-mesure"
+      ],
+      "indicateurs": null,
+      "version": "Version 1",
+      "miseAJour": null,
+      "articleLie": null,
+      "aLaUne": false,
+      "intraSeulement": true,
+      "sessionsExempleNonRetenues": [
         {
           "debut": "2027-04-01",
           "fin": "2027-04-01",
@@ -647,16 +658,7 @@
           "demiJournee": null
         }
       ],
-      "dispositifs": [
-        "inter",
-        "intra",
-        "sur-mesure"
-      ],
-      "indicateurs": null,
-      "version": "Version 1",
-      "miseAJour": null,
-      "articleLie": null,
-      "aLaUne": false
+      "sourceFormat": "https://www.esme.fr/executive-education/ : « Cette formation est proposée uniquement au format intra-entreprise. »"
     },
     {
       "ref": "SGRID 100",
@@ -3082,7 +3084,18 @@
       "tarifIntra": null,
       "effectifMin": null,
       "effectifMax": null,
-      "sessions": [
+      "sessions": [],
+      "dispositifs": [
+        "intra",
+        "sur-mesure"
+      ],
+      "indicateurs": null,
+      "version": "Version 1",
+      "miseAJour": null,
+      "articleLie": null,
+      "aLaUne": false,
+      "intraSeulement": true,
+      "sessionsExempleNonRetenues": [
         {
           "debut": "2027-03-16",
           "fin": "2027-03-17",
@@ -3096,16 +3109,7 @@
           "demiJournee": null
         }
       ],
-      "dispositifs": [
-        "inter",
-        "intra",
-        "sur-mesure"
-      ],
-      "indicateurs": null,
-      "version": "Version 1",
-      "miseAJour": null,
-      "articleLie": null,
-      "aLaUne": false
+      "sourceFormat": "https://www.esme.fr/executive-education/ : « Cette formation est proposée uniquement au format intra-entreprise. »"
     },
     {
       "ref": "LEAD 200",
@@ -4493,7 +4497,18 @@
       "tarifIntra": null,
       "effectifMin": null,
       "effectifMax": null,
-      "sessions": [
+      "sessions": [],
+      "dispositifs": [
+        "intra",
+        "sur-mesure"
+      ],
+      "indicateurs": null,
+      "version": "Version 1",
+      "miseAJour": null,
+      "articleLie": null,
+      "aLaUne": false,
+      "intraSeulement": true,
+      "sessionsExempleNonRetenues": [
         {
           "debut": "2027-01-05",
           "fin": "2027-01-06",
@@ -4513,16 +4528,7 @@
           "demiJournee": null
         }
       ],
-      "dispositifs": [
-        "inter",
-        "intra",
-        "sur-mesure"
-      ],
-      "indicateurs": null,
-      "version": "Version 1",
-      "miseAJour": null,
-      "articleLie": null,
-      "aLaUne": false
+      "sourceFormat": "https://www.esme.fr/executive-education/ : « Cette formation est proposée uniquement au format intra-entreprise. »"
     },
     {
       "ref": "STRA 101",
@@ -4604,16 +4610,8 @@
       "tarifIntra": null,
       "effectifMin": null,
       "effectifMax": null,
-      "sessions": [
-        {
-          "debut": "2027-02-23",
-          "fin": "2027-02-26",
-          "ville": "Paris",
-          "demiJournee": null
-        }
-      ],
+      "sessions": [],
       "dispositifs": [
-        "inter",
         "intra",
         "sur-mesure"
       ],
@@ -4621,7 +4619,17 @@
       "version": "Version 1",
       "miseAJour": null,
       "articleLie": null,
-      "aLaUne": false
+      "aLaUne": false,
+      "intraSeulement": true,
+      "sessionsExempleNonRetenues": [
+        {
+          "debut": "2027-02-23",
+          "fin": "2027-02-26",
+          "ville": "Paris",
+          "demiJournee": null
+        }
+      ],
+      "sourceFormat": "https://www.esme.fr/executive-education/ : « Cette formation est proposée uniquement au format intra-entreprise. »"
     },
     {
       "ref": "STRA 110",
@@ -4704,16 +4712,8 @@
       "tarifIntra": null,
       "effectifMin": null,
       "effectifMax": null,
-      "sessions": [
-        {
-          "debut": "2027-06-29",
-          "fin": "2027-07-02",
-          "ville": "Paris",
-          "demiJournee": null
-        }
-      ],
+      "sessions": [],
       "dispositifs": [
-        "inter",
         "intra",
         "sur-mesure"
       ],
@@ -4721,7 +4721,17 @@
       "version": "Version 1",
       "miseAJour": null,
       "articleLie": null,
-      "aLaUne": false
+      "aLaUne": false,
+      "intraSeulement": true,
+      "sessionsExempleNonRetenues": [
+        {
+          "debut": "2027-06-29",
+          "fin": "2027-07-02",
+          "ville": "Paris",
+          "demiJournee": null
+        }
+      ],
+      "sourceFormat": "https://www.esme.fr/executive-education/ : « Cette formation est proposée uniquement au format intra-entreprise. »"
     },
     {
       "ref": "STRA 300",
@@ -4907,7 +4917,18 @@
       "tarifIntra": null,
       "effectifMin": null,
       "effectifMax": null,
-      "sessions": [
+      "sessions": [],
+      "dispositifs": [
+        "intra",
+        "sur-mesure"
+      ],
+      "indicateurs": null,
+      "version": "Version 1",
+      "miseAJour": null,
+      "articleLie": null,
+      "aLaUne": false,
+      "intraSeulement": true,
+      "sessionsExempleNonRetenues": [
         {
           "debut": "2027-04-07",
           "fin": "2027-04-07",
@@ -4927,16 +4948,7 @@
           "demiJournee": null
         }
       ],
-      "dispositifs": [
-        "inter",
-        "intra",
-        "sur-mesure"
-      ],
-      "indicateurs": null,
-      "version": "Version 1",
-      "miseAJour": null,
-      "articleLie": null,
-      "aLaUne": false
+      "sourceFormat": "https://www.esme.fr/executive-education/ : « Cette formation est proposée uniquement au format intra-entreprise. »"
     },
     {
       "ref": "SOFT 110",
@@ -5123,7 +5135,18 @@
       "tarifIntra": null,
       "effectifMin": null,
       "effectifMax": null,
-      "sessions": [
+      "sessions": [],
+      "dispositifs": [
+        "intra",
+        "sur-mesure"
+      ],
+      "indicateurs": null,
+      "version": "Version 1",
+      "miseAJour": null,
+      "articleLie": null,
+      "aLaUne": false,
+      "intraSeulement": true,
+      "sessionsExempleNonRetenues": [
         {
           "debut": "2027-01-05",
           "fin": "2027-01-06",
@@ -5143,16 +5166,7 @@
           "demiJournee": null
         }
       ],
-      "dispositifs": [
-        "inter",
-        "intra",
-        "sur-mesure"
-      ],
-      "indicateurs": null,
-      "version": "Version 1",
-      "miseAJour": null,
-      "articleLie": null,
-      "aLaUne": false
+      "sourceFormat": "https://www.esme.fr/executive-education/ : « Cette formation est proposée uniquement au format intra-entreprise. »"
     }
   ]
 }
