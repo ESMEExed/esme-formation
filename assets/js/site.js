@@ -60,7 +60,7 @@
       const mots = q.split(/\s+/);
       const res = index.filter(f => mots.every(m => f.cle.includes(m))).slice(0, 8);
       liste.innerHTML = res.length
-        ? res.map((f, i) => `<li role="option" id="sugg-${i}"><a href="${f.url}"><span class="ref">${f.ref}</span>${f.titre}</a></li>`).join('')
+        ? res.map((f, i) => `<li role="option" id="${input.id}-s${i}"><a href="${f.url}"><span class="ref">${f.ref}</span>${f.titre}</a></li>`).join('')
         : '<li role="option" aria-disabled="true" style="padding:.6rem .7rem">Aucune formation ne correspond. Essayez un autre mot ou <a href="' + form.dataset.contact + '">contactez-nous</a>.</li>';
       liste.hidden = false; input.setAttribute('aria-expanded', 'true');
       const statut = $('.statut-recherche', form); if (statut) statut.textContent = res.length + ' formation(s) proposée(s)';
@@ -73,7 +73,7 @@
         e.preventDefault();
         actif = (actif + (e.key === 'ArrowDown' ? 1 : -1) + liens.length) % liens.length;
         liens.forEach((a, i) => a.classList.toggle('actif', i === actif));
-        input.setAttribute('aria-activedescendant', 'sugg-' + actif);
+        input.setAttribute('aria-activedescendant', input.id + '-s' + actif);
       } else if (e.key === 'Enter' && actif >= 0) { e.preventDefault(); location.href = liens[actif].href; }
       else if (e.key === 'Escape') { liste.hidden = true; input.setAttribute('aria-expanded', 'false'); }
     });

@@ -50,6 +50,10 @@ function periode(s) {
 const heuresTxt = h => Number.isInteger(h) ? `${h} h` : `${Math.floor(h)} h ${Math.round((h % 1) * 60)}`;
 const joursTxt = j => j === 0.5 ? '½ journée' : `${String(j).replace('.', ',')} jour${j > 1 ? 's' : ''}`;
 const domaine = id => DF.domaines.find(d => d.id === id);
+/* Photos fournies par ESME Executive Education (dossier sources/photos) */
+const PHOTO_DOMAINE = { 'energies-services': 'eoliennes-solaire', industrie: 'ingenieur-drone', numerique: 'main-ordinateur', 'management-transformation': 'engrenages-equipe' };
+const photo = nom => u('assets/img/photos/' + nom + '.webp');
+const stylePhoto = id => ` style="--photo:url('${photo(PHOTO_DOMAINE[id])}')"`;
 const urlDomaine = id => `formations/${id}/`;
 // Un article n'est publié qu'une fois validé (statut « publie ») ; les brouillons ne sont visibles qu'en mode travail
 const articleVisible = a => !!(a && a.corps && (a.statut === 'publie' || C.preview));
@@ -100,19 +104,22 @@ function entete(section) {
   return `<a class="lien-evitement" href="#contenu">Aller au contenu</a>
 ${C.preview ? `<div class="bandeau-preview" role="note"><strong>Version de travail, non publiée.</strong> Les données manquantes sont surlignées en jaune [À COMPLÉTER].</div>` : ''}
 <div class="barre-outils"><div class="conteneur">
-  <a href="${u('formations/')}">Trouver ma formation</a>
-  <a href="${u('financement/simulateur/')}">Simuler mon financement</a>
-  ${btnRdv('rdv', 'Réserver un temps d’échange')}
+  <ul><li class="libelle">Vous êtes :</li>${NAV.find(n => n.id === 'profils').items.map(i => `<li><a href="${u(i.url)}">${i.libelle}</a></li>`).join('')}</ul>
+  <ul><li><a href="tel:${O.telephoneIntl}">${O.telephone}</a></li><li><a href="${u('financement/simulateur/')}">Simuler mon financement</a></li><li>${btnRdv('rdv', 'Réserver un temps d’échange')}</li></ul>
 </div></div>
-<header class="entete"><div class="conteneur">
-  <a class="logo" href="${u('')}"><img src="${u('assets/img/logo-blanc.svg')}" alt="ESME Executive Education, retour à l’accueil" width="104" height="142"></a>
-  <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
-  <nav class="nav-principale" id="navigation" aria-label="Navigation principale">
+<header class="entete">
+  <div class="conteneur entete-haut">
+    <a class="logo" href="${u('')}"><img src="${u('assets/img/logo-bleu.svg')}" alt="ESME Executive Education, retour à l’accueil" width="104" height="142"></a>
+    ${formRecherche('recherche-entete')}
+    <div class="entete-actions"><a class="btn btn--bleu btn--petit" href="${u('contact/')}">Nous contacter</a></div>
+    <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+  </div>
+  <nav class="nav-principale" id="navigation" aria-label="Navigation principale"><div class="conteneur">
     <button class="bouton-menu fermer-menu" type="button">Fermer</button>
     <ul>${items}</ul>
-  </nav>
+  </div></nav>
   <div class="voile" hidden></div>
-</div></header>`;
+</header>`;
 }
 
 function pied() {
@@ -172,13 +179,13 @@ ${noindex || C.preview ? '<meta name="robots" content="noindex, nofollow">' : ''
 <link rel="icon" href="${u('assets/img/logo-bleu.svg')}" type="image/svg+xml">
 ${[ldOrganisation(), ...jsonld].map(j => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join('\n')}
 </head>
-<body>
+<body${chemin === '' ? ' class="accueil"' : ''}>
 ${entete(section)}
 <main id="contenu" tabindex="-1">
 ${corps}
 </main>
 ${pied()}
-${donnees}
+${donnees}${donnees.includes('index-formations') ? '' : indexRecherche()}
 <script src="${u('assets/js/config.js')}"></script>
 <script src="${u('assets/js/site.js')}" defer></script>
 ${scripts.map(s => `<script src="${u(s)}" defer></script>`).join('\n')}
@@ -198,7 +205,7 @@ const indexRecherche = () => `<script type="application/json" id="index-formatio
   cle: (f.ref + ' ' + f.titre + ' ' + domaine(f.domaine).nom + ' ' + f.sousDomaine + ' ' + f.public).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase() })))}</script>`;
 
 function formRecherche(id) {
-  return `<form class="recherche" role="search" action="${u('formations/')}" data-contact="${u('contact/')}">
+  return `<form class="recherche" role="search" aria-label="${id === 'recherche-entete' ? 'Recherche rapide' : 'Rechercher dans le catalogue'}" action="${u('formations/')}" data-contact="${u('contact/')}">
     <label for="${id}">Rechercher une formation</label>
     <input id="${id}" name="q" type="search" autocomplete="off" placeholder="Rechercher : IA, photovoltaïque, projet, HTA…" role="combobox" aria-expanded="false" aria-controls="${id}-liste" aria-autocomplete="list">
     <button class="btn btn--framboise" type="submit">Rechercher</button>
@@ -286,22 +293,22 @@ function accueil() {
     { q: 'Je suis en situation de handicap : qui contacter ?', r: `Notre référente handicap, ${O.referenteHandicap}, étudie avec vous les adaptations possibles avant votre inscription : <a href="mailto:${O.emailHandicap}">${O.emailHandicap}</a>.` },
   ];
   const corps = `
-<section class="hero trame" aria-labelledby="titre-accueil"><div class="conteneur hero-grille">
+<section class="hero hero--accueil" aria-labelledby="titre-accueil"><div class="conteneur hero-grille">
   <div>
-    <p class="surtitre">Formation professionnelle continue · Groupe IONIS</p>
+    <p class="surtitre">Formation continue · Groupe IONIS</p>
     <h1 id="titre-accueil">Les compétences pour piloter <em>les transformations techniques</em></h1>
     <p class="chapo">Énergie, industrie, numérique, management : des formations courtes, en inter-entreprises, en intra-entreprise ou sur-mesure, conçues par une école d’ingénieurs fondée en 1905.</p>
     ${formRecherche('recherche-accueil')}
-    <p class="mots-cles"><span>Recherches fréquentes :</span> ${[['IA 200', 'IA et appels d’offres'], ['CYB 300', 'Cybersécurité'], ['PROJ 100', 'Projets complexes'], ['PV 100', 'Photovoltaïque']].map(([r, l]) => { const f = DF.formations.find(x => x.ref === r); return `<a href="${u(urlFiche(f))}">${l}</a>`; }).join(' · ')}</p>
+    <p class="mots-cles"><span>Recherches fréquentes :</span> ${[['IA 200', 'IA et appels d’offres'], ['CYB 300', 'Cybersécurité'], ['PROJ 100', 'Projets complexes'], ['PV 100', 'Photovoltaïque']].map(([r, l]) => { const f = DF.formations.find(x => x.ref === r); return `<a href="${u(urlFiche(f))}">${l}</a>`; }).join(' ')}</p>
     <div class="groupe-btn">
-      <a class="btn btn--framboise" href="${u('vous-etes/salarie/')}">Me former</a>
-      <a class="btn btn--contour-blanc" href="${u('vous-etes/entreprise-rh/')}">Former mes équipes</a>
+      <a class="btn btn--bleu" href="${u('vous-etes/salarie/')}">Me former</a>
+      <a class="btn btn--contour" href="${u('vous-etes/entreprise-rh/')}">Former mes équipes</a>
     </div>
   </div>
-  <div class="hero-deco" aria-hidden="true">
-    <span class="disque"></span><span class="rond"></span>
-    <svg class="chevron" viewBox="0 0 100 120"><path d="M0 0 L100 45 L100 75 L0 120 L0 92 L62 60 L0 28 Z" fill="#F4ABBF"/></svg>
-    <svg class="triangle" viewBox="0 0 100 110"><path d="M100 0 L100 110 L0 55 Z" fill="#EB63A0"/></svg>
+  <div class="hero-visuel">
+    <img class="photo" src="${photo('main-robot')}" srcset="${photo('main-robot-800')} 800w, ${photo('main-robot')} 1600w" sizes="(max-width: 900px) 92vw, 46vw" alt="" width="1600" height="1066">
+    <img class="atome" src="${photo('atome')}" alt="" width="800" height="800" aria-hidden="true">
+    <p class="vignette"><span><strong>${DF.formations.length}</strong> formations courtes, ${[...new Set(DF.formations.flatMap(villes))].length} villes : ${[...new Set(DF.formations.flatMap(villes))].join(', ')}</span></p>
   </div>
 </div></section>
 
@@ -309,18 +316,19 @@ function accueil() {
   <div class="entete-section"><div><p class="surtitre">Nos formations</p><h2 id="titre-domaines">4 domaines, ${DF.formations.length} formations</h2></div><a class="btn btn--contour" href="${u('formations/')}">Toutes les formations</a></div>
   <div class="grille grille--4">${DF.domaines.map(d => {
     const n = DF.formations.filter(f => f.domaine === d.id).length;
-    return `<article class="carte carte--domaine"><img src="${u('assets/img/picto-' + d.picto + '.svg')}" alt="" width="72" height="72" loading="lazy">
+    return `<article class="carte carte--domaine"><img class="photo" src="${photo(PHOTO_DOMAINE[d.id])}" alt="" width="1400" height="860" loading="lazy">
+      <div class="contenu"><img class="picto" src="${u('assets/img/picto-' + d.picto + '.svg')}" alt="" width="52" height="52" loading="lazy">
       <h3><a href="${u(urlDomaine(d.id))}">${d.nom}</a></h3><p class="compte">${n} formations</p>
-      <ul>${d.sous.map(s => `<li>${esc(s)} (${DF.formations.filter(f => f.domaine === d.id && f.sousDomaine === s).length})</li>`).join('')}</ul></article>`;
+      <ul>${d.sous.map(s => `<li>${esc(s)} (${DF.formations.filter(f => f.domaine === d.id && f.sousDomaine === s).length})</li>`).join('')}</ul></div></article>`;
   }).join('')}</div>
 </div></section>
 
 <section class="section section--creme" aria-labelledby="titre-entrees"><div class="conteneur">
   <p class="surtitre">Trois façons de travailler avec nous</p><h2 id="titre-entrees">Former, recruter, choisir le bon format</h2>
   <div class="grille grille--3">
-    <article class="carte carte--entree"><img src="${u('assets/img/picto-ampoule-plante.svg')}" alt="" width="64" height="64" loading="lazy"><h3><a href="${u('formations/')}">Formation</a></h3><p>Des sessions inter-entreprises à dates fixes, à Paris, Lyon et Lille, pour développer les compétences de vos équipes ou les vôtres.</p></article>
-    <article class="carte carte--entree"><img src="${u('assets/img/picto-echange.svg')}" alt="" width="64" height="64" loading="lazy"><h3><a href="${u('formation-et-recrutement/')}">Formation et recrutement</a></h3><p>Vous recrutez ? Formez votre futur collaborateur avant son embauche grâce à la préparation opérationnelle à l’emploi individuelle (POEI), avec France Travail.</p></article>
-    <article class="carte carte--entree"><img src="${u('assets/img/picto-energie.svg')}" alt="" width="64" height="64" loading="lazy"><h3><a href="${u('dispositifs/comparateur/')}">Dispositifs</a></h3><p>Inter-entreprises, intra-entreprise, sur-mesure ou POEI : comparez les formats et trouvez celui qui convient à votre projet.</p></article>
+    <article class="carte carte--entree"><img class="photo" src="${photo('robot-laboratoire')}" alt="" width="1400" height="957" loading="lazy"><div class="contenu"><h3><a href="${u('formations/')}">Formation</a></h3><p>Des sessions inter-entreprises à dates fixes, à Paris, Lyon et Lille, pour développer les compétences de vos équipes ou les vôtres.</p><span class="lien-fleche" aria-hidden="true">Voir les formations</span></div></article>
+    <article class="carte carte--entree"><img class="photo" src="${photo('reseau')}" alt="" width="1400" height="933" loading="lazy"><div class="contenu"><h3><a href="${u('formation-et-recrutement/')}">Formation et recrutement</a></h3><p>Vous recrutez ? Formez votre futur collaborateur avant son embauche grâce à la préparation opérationnelle à l’emploi individuelle (POEI), avec France Travail.</p><span class="lien-fleche" aria-hidden="true">Découvrir la POEI</span></div></article>
+    <article class="carte carte--entree"><img class="photo" src="${photo('centrale-energie')}" alt="" width="1400" height="933" loading="lazy"><div class="contenu"><h3><a href="${u('dispositifs/comparateur/')}">Dispositifs</a></h3><p>Inter-entreprises, intra-entreprise, sur-mesure ou POEI : comparez les formats et trouvez celui qui convient à votre projet.</p><span class="lien-fleche" aria-hidden="true">Comparer les formats</span></div></article>
   </div>
 </div></section>
 
@@ -337,10 +345,10 @@ function accueil() {
   <div class="grille grille--4">${une.map(f => carteFormation(f)).join('')}</div>
 </div></section>
 
-<section class="section section--bleu trame" aria-labelledby="titre-sim"><div class="conteneur bloc-simulateur">
+<section class="section section--vague" aria-labelledby="titre-sim"><div class="conteneur bloc-simulateur">
   <div><p class="surtitre">Financement</p><h2 id="titre-sim">Simulez votre financement en moins de 2 minutes</h2>
     <p class="chapo">Indiquez votre situation et la formation choisie : le simulateur affiche le coût, les dispositifs possibles, les démarches et les pièces à prévoir. Sans laisser vos coordonnées.</p>
-    <div class="groupe-btn"><a class="btn btn--framboise" href="${u('financement/simulateur/')}">Simuler mon financement</a>${btnRdv('btn btn--contour-blanc')}</div></div>
+    <div class="groupe-btn"><a class="btn btn--framboise" href="${u('financement/simulateur/')}">Simuler mon financement</a>${btnRdv('btn btn--contour')}</div></div>
   <ol class="etapes-courtes"><li>Votre profil</li><li>Votre situation</li><li>La formation</li><li>Le résultat</li></ol>
 </div></section>
 
@@ -403,7 +411,7 @@ function pageDomaine(d) {
   const niveaux = [...new Set(fs_.map(f => f.niveau).filter(Boolean))];
   const ar = [['Accueil', ''], ['Formations', 'formations/'], [d.nom, chemin]];
   const corps = `
-<section class="hero hero--page trame"><div class="conteneur">
+<section class="hero hero--page hero--photo"${stylePhoto(d.id)}><div class="conteneur">
   ${ariane(ar)}
   <img class="picto-domaine" src="${u('assets/img/picto-' + d.picto + '.svg')}" alt="" width="96" height="96">
   <h1>${esc(d.nom)}</h1>
@@ -510,10 +518,10 @@ function ficheProgramme(f) {
 
   const optsSessions = [['', ps.length ? 'Choisir une session' : 'Aucune session programmée'], ...ps.map(s => [s.debut + '|' + s.ville, `${periode(s)} – ${s.ville}`])];
   const corps = `
-<div class="fiche-entete hero trame"><div class="conteneur">
-  <img class="logo-imprime" src="${u('assets/img/logo-blanc.svg')}" alt="ESME Executive Education" width="104" height="142">
+<div class="fiche-entete hero hero--photo"${stylePhoto(d.id)}><div class="conteneur">
+  <img class="logo-imprime" src="${u('assets/img/logo-bleu.svg')}" alt="ESME Executive Education" width="104" height="142">
   ${ariane(ar)}
-  <p><span class="ref">Réf. ${esc(f.ref)}</span><a href="${u(urlDomaine(d.id))}" style="color:#fff">${esc(d.nom)}</a> · ${esc(f.sousDomaine)}</p>
+  <p><span class="ref">Réf. ${esc(f.ref)}</span><a href="${u(urlDomaine(d.id))}">${esc(d.nom)}</a> · ${esc(f.sousDomaine)}</p>
   <h1>${esc(f.titre)}</h1>
   <p class="chapo">${esc(f.accroche)}.</p>
   <p class="imprime-seul">${O.nom} · ${O.email} · ${O.telephone}</p>

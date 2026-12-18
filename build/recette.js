@@ -123,7 +123,7 @@ sortie.push('', 'Domaines externes cités (nombre de liens) : ' + Object.entries
     }
   }
   // Mot-clé, combinaison, réinitialisation, URL, message « aucun résultat »
-  const motCle = async (q) => { await p.click('[data-reinitialiser]'); await p.fill('input[name="q"]', q); return compte(); };
+  const motCle = async (q) => { await p.click('[data-reinitialiser]'); await p.fill('[data-filtres] input[name="q"]', q); return compte(); };
   const qPV = await motCle('photovolta'), attPV = F.filter(f => norm(f.ref + ' ' + f.titre + ' ' + f.public + ' ' + f.sousDomaine).includes('photovolta')).length;
   nTests++; if (qPV !== attPV) nKo++; tableau.push(`| mot-clé | photovolta | ${qPV} | ${attPV} | ${qPV === attPV ? '✅' : '❌'} |`);
   const qCyb = await motCle('CYB'), attCyb = F.filter(f => norm(f.ref + ' ' + f.titre + ' ' + f.public + ' ' + f.sousDomaine).includes('cyb')).length;
@@ -131,7 +131,7 @@ sortie.push('', 'Domaines externes cités (nombre de liens) : ' + Object.entries
   await p.click('[data-reinitialiser]'); await p.selectOption('select[name="domaine"]', 'numerique'); await p.selectOption('select[name="ville"]', 'Lyon');
   const comb = await compte(), attComb = F.filter(f => f.domaine === 'numerique' && villes(f).includes('Lyon')).length;
   nTests++; if (comb !== attComb) nKo++; tableau.push(`| combinaison | numérique + Lyon | ${comb} | ${attComb} | ${comb === attComb ? '✅' : '❌'} |`);
-  await p.fill('input[name="q"]', 'zzzz'); const vide = await p.locator('.aucun-resultat').isVisible();
+  await p.fill('[data-filtres] input[name="q"]', 'zzzz'); const vide = await p.locator('.aucun-resultat').isVisible();
   nTests++; if (!vide) nKo++; tableau.push(`| aucun résultat | zzzz | message ${vide ? 'affiché' : 'absent'} | message affiché | ${vide ? '✅' : '❌'} |`);
   await p.click('[data-reinitialiser]'); const tout = await compte();
   nTests++; if (tout !== 48) nKo++; tableau.push(`| réinitialiser | — | ${tout} | 48 | ${tout === 48 ? '✅' : '❌'} |`);

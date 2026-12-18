@@ -16,18 +16,27 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"ESME Executive Education","url":"https://executive-education.esme.fr","logo":"https://executive-education.esme.fr/assets/img/logo-bleu.svg","parentOrganization":{"@type":"Organization","name":"Groupe IONIS"},"email":"executive-education@esme.fr","telephone":"+33156206204","address":{"@type":"PostalAddress","streetAddress":"38 rue Molière","postalCode":"94200","addressLocality":"Ivry-sur-Seine","addressCountry":"FR"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Vos formations sont-elles certifiantes ?","acceptedAnswer":{"@type":"Answer","text":"Non. Nos formations ne délivrent ni diplôme ni certification professionnelle. À l’issue de chaque formation, vous recevez une attestation de fin de formation et un certificat de réalisation."}},{"@type":"Question","name":"Puis-je utiliser mon CPF ?","acceptedAnswer":{"@type":"Answer","text":"Non. Le CPF finance des formations menant à une certification professionnelle enregistrée, ce qui n’est pas le cas de nos formations. D’autres financements existent : plan de développement des compétences de l’entreprise, OPCO, France Travail, fonds d’assurance formation des indépendants."}},{"@type":"Question","name":"Mon entreprise peut-elle être aidée par son OPCO ?","acceptedAnswer":{"@type":"Answer","text":"Si elle compte moins de 50 salariés, son OPCO peut prendre en charge tout ou partie de la formation, selon ses critères et ses fonds disponibles. La demande se fait avant le début de la formation. Simulez votre financement."}},{"@type":"Question","name":"Pouvez-vous organiser une formation dans nos locaux ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Les formations du catalogue peuvent être organisées en intra-entreprise, pour vos seuls collaborateurs, et adaptées à votre contexte. Nous concevons aussi des parcours sur-mesure. Le tarif est établi sur devis."}},{"@type":"Question","name":"Quel est le délai pour s’inscrire ?","acceptedAnswer":{"@type":"Answer","text":"L’inscription devient définitive à la réception de la convention de formation signée. Délai d’accès avant le début d’une session : à préciser."}},{"@type":"Question","name":"Je suis en situation de handicap : qui contacter ?","acceptedAnswer":{"@type":"Answer","text":"Notre référente handicap, Aude Bosvieux, étudie avec vous les adaptations possibles avant votre inscription : executive-education@esme.fr."}}]}</script>
 </head>
-<body>
+<body class="accueil">
 <a class="lien-evitement" href="#contenu">Aller au contenu</a>
 <div class="bandeau-preview" role="note"><strong>Version de travail, non publiée.</strong> Les données manquantes sont surlignées en jaune [À COMPLÉTER].</div>
 <div class="barre-outils"><div class="conteneur">
-  <a href="/formations/">Trouver ma formation</a>
-  <a href="/financement/simulateur/">Simuler mon financement</a>
-  <a class="rdv" href="https://outlook.office.com/bookwithme/user/559d5cd59236414bb052943de7a1533a@esme.fr?anonymous" target="_blank" rel="noopener">Réserver un temps d’échange<span class="sr-only"> (ouvre l’agenda en ligne dans un nouvel onglet)</span></a>
+  <ul><li class="libelle">Vous êtes :</li><li><a href="/vous-etes/entreprise-rh/">Entreprise ou RH</a></li><li><a href="/vous-etes/manager/">Manager</a></li><li><a href="/vous-etes/salarie/">Salarié</a></li><li><a href="/vous-etes/demandeur-emploi/">Demandeur d’emploi</a></li><li><a href="/vous-etes/independant-particulier/">Indépendant ou particulier</a></li></ul>
+  <ul><li><a href="tel:+33156206204">01 56 20 62 04</a></li><li><a href="/financement/simulateur/">Simuler mon financement</a></li><li><a class="rdv" href="https://outlook.office.com/bookwithme/user/559d5cd59236414bb052943de7a1533a@esme.fr?anonymous" target="_blank" rel="noopener">Réserver un temps d’échange<span class="sr-only"> (ouvre l’agenda en ligne dans un nouvel onglet)</span></a></li></ul>
 </div></div>
-<header class="entete"><div class="conteneur">
-  <a class="logo" href="/"><img src="/assets/img/logo-blanc.svg" alt="ESME Executive Education, retour à l’accueil" width="104" height="142"></a>
-  <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
-  <nav class="nav-principale" id="navigation" aria-label="Navigation principale">
+<header class="entete">
+  <div class="conteneur entete-haut">
+    <a class="logo" href="/"><img src="/assets/img/logo-bleu.svg" alt="ESME Executive Education, retour à l’accueil" width="104" height="142"></a>
+    <form class="recherche" role="search" aria-label="Recherche rapide" action="/formations/" data-contact="/contact/">
+    <label for="recherche-entete">Rechercher une formation</label>
+    <input id="recherche-entete" name="q" type="search" autocomplete="off" placeholder="Rechercher : IA, photovoltaïque, projet, HTA…" role="combobox" aria-expanded="false" aria-controls="recherche-entete-liste" aria-autocomplete="list">
+    <button class="btn btn--framboise" type="submit">Rechercher</button>
+    <ul class="suggestions" id="recherche-entete-liste" role="listbox" hidden></ul>
+    <p class="sr-only statut-recherche" role="status" aria-live="polite"></p>
+  </form>
+    <div class="entete-actions"><a class="btn btn--bleu btn--petit" href="/contact/">Nous contacter</a></div>
+    <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+  </div>
+  <nav class="nav-principale" id="navigation" aria-label="Navigation principale"><div class="conteneur">
     <button class="bouton-menu fermer-menu" type="button">Fermer</button>
     <ul><li><button class="nav-lien" type="button" aria-expanded="false" aria-controls="menu-formations">Formations</button>
       <ul class="sous-menu" id="menu-formations" hidden><li><a href="/formations/energies-services/">Énergies & services</a></li><li><a href="/formations/industrie/">Industrie</a></li><li><a href="/formations/numerique/">Numérique</a></li><li><a href="/formations/management-transformation/">Management de la transformation</a></li><li><a href="/formations/">Toutes les formations</a></li><li><a href="/formations/calendrier/">Calendrier des sessions</a></li><li><a href="/formations/catalogue-pdf/">Catalogue PDF</a></li></ul></li><li><button class="nav-lien" type="button" aria-expanded="false" aria-controls="menu-recrutement">Formation et recrutement</button>
@@ -37,55 +46,59 @@
       <ul class="sous-menu" id="menu-profils" hidden><li><a href="/vous-etes/entreprise-rh/">Entreprise ou RH</a></li><li><a href="/vous-etes/manager/">Manager</a></li><li><a href="/vous-etes/salarie/">Salarié</a></li><li><a href="/vous-etes/demandeur-emploi/">Demandeur d’emploi</a></li><li><a href="/vous-etes/independant-particulier/">Indépendant ou particulier</a></li></ul></li><li><button class="nav-lien" type="button" aria-expanded="false" aria-controls="menu-ressources">Ressources</button>
       <ul class="sous-menu" id="menu-ressources" hidden><li><a href="/ressources/blog/">Blog</a></li><li><a href="/ressources/webinaires/">Webinaires</a></li><li><a href="/ressources/observatoire-ingenieur/">Observatoire de l’ingénieur</a></li><li><a href="/ressources/guides/">Guides</a></li><li><a href="/ressources/faq/">FAQ</a></li></ul></li><li><button class="nav-lien" type="button" aria-expanded="false" aria-controls="menu-apropos">À propos</button>
       <ul class="sous-menu" id="menu-apropos" hidden><li><a href="/a-propos/qui-sommes-nous/">Qui sommes-nous</a></li><li><a href="/a-propos/pedagogie/">Notre pédagogie</a></li><li><a href="/a-propos/formateurs/">Nos formateurs</a></li><li><a href="/a-propos/qualite-qualiopi/">Qualité et Qualiopi</a></li><li><a href="/a-propos/handicap/">Handicap et accessibilité</a></li><li><a href="/a-propos/partenaires/">Partenaires</a></li></ul></li><li><a class="nav-lien" href="/contact/">Contact</a></li></ul>
-  </nav>
+  </div></nav>
   <div class="voile" hidden></div>
-</div></header>
+</header>
 <main id="contenu" tabindex="-1">
 
-<section class="hero trame" aria-labelledby="titre-accueil"><div class="conteneur hero-grille">
+<section class="hero hero--accueil" aria-labelledby="titre-accueil"><div class="conteneur hero-grille">
   <div>
-    <p class="surtitre">Formation professionnelle continue · Groupe IONIS</p>
+    <p class="surtitre">Formation continue · Groupe IONIS</p>
     <h1 id="titre-accueil">Les compétences pour piloter <em>les transformations techniques</em></h1>
     <p class="chapo">Énergie, industrie, numérique, management : des formations courtes, en inter-entreprises, en intra-entreprise ou sur-mesure, conçues par une école d’ingénieurs fondée en 1905.</p>
-    <form class="recherche" role="search" action="/formations/" data-contact="/contact/">
+    <form class="recherche" role="search" aria-label="Rechercher dans le catalogue" action="/formations/" data-contact="/contact/">
     <label for="recherche-accueil">Rechercher une formation</label>
     <input id="recherche-accueil" name="q" type="search" autocomplete="off" placeholder="Rechercher : IA, photovoltaïque, projet, HTA…" role="combobox" aria-expanded="false" aria-controls="recherche-accueil-liste" aria-autocomplete="list">
     <button class="btn btn--framboise" type="submit">Rechercher</button>
     <ul class="suggestions" id="recherche-accueil-liste" role="listbox" hidden></ul>
     <p class="sr-only statut-recherche" role="status" aria-live="polite"></p>
   </form>
-    <p class="mots-cles"><span>Recherches fréquentes :</span> <a href="/formations/numerique/ia-200-appels-offres-analysez-efficacement-dce-ia/">IA et appels d’offres</a> · <a href="/formations/numerique/cyb-300-sensibilisation-cybersecurite-entreprise/">Cybersécurité</a> · <a href="/formations/management-transformation/proj-100-fondamentaux-management-projets-complexes/">Projets complexes</a> · <a href="/formations/energies-services/pv-100-etude-dimensionnement-conception-installations-photovoltaiques/">Photovoltaïque</a></p>
+    <p class="mots-cles"><span>Recherches fréquentes :</span> <a href="/formations/numerique/ia-200-appels-offres-analysez-efficacement-dce-ia/">IA et appels d’offres</a> <a href="/formations/numerique/cyb-300-sensibilisation-cybersecurite-entreprise/">Cybersécurité</a> <a href="/formations/management-transformation/proj-100-fondamentaux-management-projets-complexes/">Projets complexes</a> <a href="/formations/energies-services/pv-100-etude-dimensionnement-conception-installations-photovoltaiques/">Photovoltaïque</a></p>
     <div class="groupe-btn">
-      <a class="btn btn--framboise" href="/vous-etes/salarie/">Me former</a>
-      <a class="btn btn--contour-blanc" href="/vous-etes/entreprise-rh/">Former mes équipes</a>
+      <a class="btn btn--bleu" href="/vous-etes/salarie/">Me former</a>
+      <a class="btn btn--contour" href="/vous-etes/entreprise-rh/">Former mes équipes</a>
     </div>
   </div>
-  <div class="hero-deco" aria-hidden="true">
-    <span class="disque"></span><span class="rond"></span>
-    <svg class="chevron" viewBox="0 0 100 120"><path d="M0 0 L100 45 L100 75 L0 120 L0 92 L62 60 L0 28 Z" fill="#F4ABBF"/></svg>
-    <svg class="triangle" viewBox="0 0 100 110"><path d="M100 0 L100 110 L0 55 Z" fill="#EB63A0"/></svg>
+  <div class="hero-visuel">
+    <img class="photo" src="/assets/img/photos/main-robot.webp" srcset="/assets/img/photos/main-robot-800.webp 800w, /assets/img/photos/main-robot.webp 1600w" sizes="(max-width: 900px) 92vw, 46vw" alt="" width="1600" height="1066">
+    <img class="atome" src="/assets/img/photos/atome.webp" alt="" width="800" height="800" aria-hidden="true">
+    <p class="vignette"><span><strong>48</strong> formations courtes, 3 villes : Paris, Lyon, Lille</span></p>
   </div>
 </div></section>
 
 <section class="section" aria-labelledby="titre-domaines"><div class="conteneur">
   <div class="entete-section"><div><p class="surtitre">Nos formations</p><h2 id="titre-domaines">4 domaines, 48 formations</h2></div><a class="btn btn--contour" href="/formations/">Toutes les formations</a></div>
-  <div class="grille grille--4"><article class="carte carte--domaine"><img src="/assets/img/picto-eolienne.svg" alt="" width="72" height="72" loading="lazy">
+  <div class="grille grille--4"><article class="carte carte--domaine"><img class="photo" src="/assets/img/photos/eoliennes-solaire.webp" alt="" width="1400" height="860" loading="lazy">
+      <div class="contenu"><img class="picto" src="/assets/img/picto-eolienne.svg" alt="" width="52" height="52" loading="lazy">
       <h3><a href="/formations/energies-services/">Énergies & services</a></h3><p class="compte">12 formations</p>
-      <ul><li>Smart grids - ENR (6)</li><li>Réseaux et infrastructures (3)</li><li>Efficacité énergétique (2)</li><li>Datacenter (1)</li></ul></article><article class="carte carte--domaine"><img src="/assets/img/picto-bras-robot.svg" alt="" width="72" height="72" loading="lazy">
+      <ul><li>Smart grids - ENR (6)</li><li>Réseaux et infrastructures (3)</li><li>Efficacité énergétique (2)</li><li>Datacenter (1)</li></ul></div></article><article class="carte carte--domaine"><img class="photo" src="/assets/img/photos/ingenieur-drone.webp" alt="" width="1400" height="860" loading="lazy">
+      <div class="contenu"><img class="picto" src="/assets/img/picto-bras-robot.svg" alt="" width="52" height="52" loading="lazy">
       <h3><a href="/formations/industrie/">Industrie</a></h3><p class="compte">4 formations</p>
-      <ul><li>Fabrication additive (4)</li></ul></article><article class="carte carte--domaine"><img src="/assets/img/picto-ia.svg" alt="" width="72" height="72" loading="lazy">
+      <ul><li>Fabrication additive (4)</li></ul></div></article><article class="carte carte--domaine"><img class="photo" src="/assets/img/photos/main-ordinateur.webp" alt="" width="1400" height="860" loading="lazy">
+      <div class="contenu"><img class="picto" src="/assets/img/picto-ia.svg" alt="" width="52" height="52" loading="lazy">
       <h3><a href="/formations/numerique/">Numérique</a></h3><p class="compte">10 formations</p>
-      <ul><li>Intelligence artificielle (7)</li><li>Cybersécurité (3)</li></ul></article><article class="carte carte--domaine"><img src="/assets/img/picto-cerveau.svg" alt="" width="72" height="72" loading="lazy">
+      <ul><li>Intelligence artificielle (7)</li><li>Cybersécurité (3)</li></ul></div></article><article class="carte carte--domaine"><img class="photo" src="/assets/img/photos/engrenages-equipe.webp" alt="" width="1400" height="860" loading="lazy">
+      <div class="contenu"><img class="picto" src="/assets/img/picto-cerveau.svg" alt="" width="52" height="52" loading="lazy">
       <h3><a href="/formations/management-transformation/">Management de la transformation</a></h3><p class="compte">22 formations</p>
-      <ul><li>Leadership (3)</li><li>Intrapreneuriat (6)</li><li>Management de projets complexes (6)</li><li>Stratégie (4)</li><li>Soft skills (3)</li></ul></article></div>
+      <ul><li>Leadership (3)</li><li>Intrapreneuriat (6)</li><li>Management de projets complexes (6)</li><li>Stratégie (4)</li><li>Soft skills (3)</li></ul></div></article></div>
 </div></section>
 
 <section class="section section--creme" aria-labelledby="titre-entrees"><div class="conteneur">
   <p class="surtitre">Trois façons de travailler avec nous</p><h2 id="titre-entrees">Former, recruter, choisir le bon format</h2>
   <div class="grille grille--3">
-    <article class="carte carte--entree"><img src="/assets/img/picto-ampoule-plante.svg" alt="" width="64" height="64" loading="lazy"><h3><a href="/formations/">Formation</a></h3><p>Des sessions inter-entreprises à dates fixes, à Paris, Lyon et Lille, pour développer les compétences de vos équipes ou les vôtres.</p></article>
-    <article class="carte carte--entree"><img src="/assets/img/picto-echange.svg" alt="" width="64" height="64" loading="lazy"><h3><a href="/formation-et-recrutement/">Formation et recrutement</a></h3><p>Vous recrutez ? Formez votre futur collaborateur avant son embauche grâce à la préparation opérationnelle à l’emploi individuelle (POEI), avec France Travail.</p></article>
-    <article class="carte carte--entree"><img src="/assets/img/picto-energie.svg" alt="" width="64" height="64" loading="lazy"><h3><a href="/dispositifs/comparateur/">Dispositifs</a></h3><p>Inter-entreprises, intra-entreprise, sur-mesure ou POEI : comparez les formats et trouvez celui qui convient à votre projet.</p></article>
+    <article class="carte carte--entree"><img class="photo" src="/assets/img/photos/robot-laboratoire.webp" alt="" width="1400" height="957" loading="lazy"><div class="contenu"><h3><a href="/formations/">Formation</a></h3><p>Des sessions inter-entreprises à dates fixes, à Paris, Lyon et Lille, pour développer les compétences de vos équipes ou les vôtres.</p><span class="lien-fleche" aria-hidden="true">Voir les formations</span></div></article>
+    <article class="carte carte--entree"><img class="photo" src="/assets/img/photos/reseau.webp" alt="" width="1400" height="933" loading="lazy"><div class="contenu"><h3><a href="/formation-et-recrutement/">Formation et recrutement</a></h3><p>Vous recrutez ? Formez votre futur collaborateur avant son embauche grâce à la préparation opérationnelle à l’emploi individuelle (POEI), avec France Travail.</p><span class="lien-fleche" aria-hidden="true">Découvrir la POEI</span></div></article>
+    <article class="carte carte--entree"><img class="photo" src="/assets/img/photos/centrale-energie.webp" alt="" width="1400" height="933" loading="lazy"><div class="contenu"><h3><a href="/dispositifs/comparateur/">Dispositifs</a></h3><p>Inter-entreprises, intra-entreprise, sur-mesure ou POEI : comparez les formats et trouvez celui qui convient à votre projet.</p><span class="lien-fleche" aria-hidden="true">Comparer les formats</span></div></article>
   </div>
 </div></section>
 
@@ -157,10 +170,10 @@
   </article></div>
 </div></section>
 
-<section class="section section--bleu trame" aria-labelledby="titre-sim"><div class="conteneur bloc-simulateur">
+<section class="section section--vague" aria-labelledby="titre-sim"><div class="conteneur bloc-simulateur">
   <div><p class="surtitre">Financement</p><h2 id="titre-sim">Simulez votre financement en moins de 2 minutes</h2>
     <p class="chapo">Indiquez votre situation et la formation choisie : le simulateur affiche le coût, les dispositifs possibles, les démarches et les pièces à prévoir. Sans laisser vos coordonnées.</p>
-    <div class="groupe-btn"><a class="btn btn--framboise" href="/financement/simulateur/">Simuler mon financement</a><a class="btn btn--contour-blanc" href="https://outlook.office.com/bookwithme/user/559d5cd59236414bb052943de7a1533a@esme.fr?anonymous" target="_blank" rel="noopener">Réserver un temps d’échange<span class="sr-only"> (ouvre l’agenda en ligne dans un nouvel onglet)</span></a></div></div>
+    <div class="groupe-btn"><a class="btn btn--framboise" href="/financement/simulateur/">Simuler mon financement</a><a class="btn btn--contour" href="https://outlook.office.com/bookwithme/user/559d5cd59236414bb052943de7a1533a@esme.fr?anonymous" target="_blank" rel="noopener">Réserver un temps d’échange<span class="sr-only"> (ouvre l’agenda en ligne dans un nouvel onglet)</span></a></div></div>
   <ol class="etapes-courtes"><li>Votre profil</li><li>Votre situation</li><li>La formation</li><li>Le résultat</li></ol>
 </div></section>
 

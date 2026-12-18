@@ -1,6 +1,6 @@
 # Contrôle Qualiopi par formation
 
-Généré le 2026-12-17 par build/controle-qualiopi.js. 48 fiches.
+Généré le 2026-12-18 par build/controle-qualiopi.js. 48 fiches.
 
 Référentiel national qualité, indicateur 1 (information du public sur les prestations, délais d’accès, résultats) et indicateur 2 (indicateurs de résultats). Indicateur 3 non applicable (formations non certifiantes). Organisme non CFA : pas d’exigence CFA.
 

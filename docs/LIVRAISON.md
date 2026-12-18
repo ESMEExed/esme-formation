@@ -53,11 +53,12 @@ La recette complète (`node build/recette.js`) demande le serveur ci-dessus et P
 3. Valider les pages légales, toutes marquées « Modèle à valider » (mentions légales, confidentialité, cookies, CGV, règlement intérieur, réclamations, accessibilité).
 4. Confirmer le domaine (`siteUrl` dans `build/config.js`, aujourd’hui `https://executive-education.esme.fr`).
 5. Relier les formulaires au CRM : renseigner `window.ESME_CRM_ENDPOINT` dans `assets/js/config.js`. Tant qu’il est vide, les formulaires affichent qu’ils ne sont pas reliés.
-6. Passer `preview: false` dans `build/config.js` : le bandeau « Version de travail », les surlignages et le blocage des robots disparaissent, le `robots.txt` publie le sitemap, et seuls les articles au statut `publie` sont générés (les pages des brouillons sont supprimées et aucun lien n’y mène). Testé le 17/12/2026 : 98 pages, 0 problème au vérificateur.
+6. Passer `preview: false` dans `build/config.js` : le bandeau « Version de travail », les surlignages et le blocage des robots disparaissent, le `robots.txt` publie le sitemap, et seuls les articles au statut `publie` sont générés (les pages des brouillons sont supprimées et aucun lien n’y mène). Testé le 18/12/2026 après la refonte graphique : 98 pages, 0 problème au vérificateur.
 7. Remplacer les fiches PDF provisoires par le modèle de fiche ESME (non reçu) et le catalogue PDF par sa version corrigée.
 8. Mettre en place les redirections depuis esme.fr.
 9. Faire réaliser un audit RGAA manuel : la déclaration d’accessibilité indique « non conforme » tant qu’aucun audit n’a eu lieu.
-10. Relancer la génération et les contrôles.
+10. Vérifier les licences des photos fournies le 18/12/2026 (visuels de banque d’images : éoliennes, ingénieur et drone, main sur ordinateur, engrenages, main robotique, robot en laboratoire, centrale, réseau, atome, vagues) : droit d’usage sur un site web, mention de l’auteur si la licence l’exige. [À COMPLÉTER]. Les originaux restent dans `sources/photos/`, exclu du dépôt public ; les versions web sont dans `assets/img/photos/`.
+11. Relancer la génération et les contrôles.
 
 ## 5. Ce que les contrôles ne remplacent pas
 
