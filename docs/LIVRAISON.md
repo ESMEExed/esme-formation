@@ -83,3 +83,13 @@ Cartes Formation, Recrutement et Dispositifs de l’accueil : sans image, à la 
 - Page Financement : aiguillage par situation, puis une fiche par financement (plan de développement des compétences, OPCO, POEI, AIF, fonds des indépendants, financement personnel, CPF). Chaque fiche dit ce que c'est, pour qui, qui paie, combien et les étapes.
 - Nouvelle page `financement/independants-et-particuliers/`. La page OPCO cite les extraits relevés sur le site de chaque OPCO, avec leur date.
 - Sources ajoutées : Code du travail, articles L6353-5 et L6353-6 (rétractation de 10 jours, 30 % au plus), vérifiés sur Légifrance le 18/12/2026.
+
+## 9. Outil « Construire votre plan de développement des compétences » (18/12/2026)
+
+- Page `plan-de-developpement-des-competences/`, dans le menu « Vous êtes » et liée depuis les pages Entreprise et Plan de développement des compétences.
+- Modèle téléchargeable (`assets/modeles/`, Excel et CSV, généré par `build/modele-plan.py`) : intitulé du poste, service, nombre de salariés, ancienneté, diplôme (liste), besoins. Pas de nom de salarié.
+- Le fichier est lu dans le navigateur (bibliothèque SheetJS 0.18.5, licence Apache 2.0, dans `assets/js/vendor/`) : rien n'est envoyé sans action de l'utilisateur.
+- Pour chaque poste : jusqu'à 3 formations du catalogue (rapprochement des mots du poste, du service et des besoins avec les fiches, pondéré par le secteur), sinon « Hors catalogue : ESME peut le faire » (sur-mesure). Rappels légaux selon l'ancienneté et la taille.
+- Rappels légaux vérifiés le 18/12/2026 : entretien de parcours professionnel (première année, puis tous les 4 ans, état des lieux à 8 ans, art. L6315-1 modifié par la loi du 24 octobre 2025), abondement correctif de 3 000 € à partir de 50 salariés (L6323-13, R6323-3), contribution formation 0,55 % / 1 % (L6331-1, L6331-3), CSE.
+- Export Excel du plan avec les propositions, et envoi à ESME par le formulaire de devis pré-rempli.
+- Le rapprochement est indicatif : les propositions sont à valider avec le client (public, prérequis).

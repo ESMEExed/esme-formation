@@ -1,6 +1,6 @@
 # Étape 4 : recette
 
-Générée le 2026-12-18 par `node build/recette.js` sur 109 pages. Contrôles en échec : 0. Points d’attention : 1.
+Générée le 2026-12-18 par `node build/recette.js` sur 110 pages. Contrôles en échec : 0. Points d’attention : 1.
 
 ## 1. Fiches formation
 
@@ -20,11 +20,11 @@ Générée le 2026-12-18 par `node build/recette.js` sur 109 pages. Contrôles e
 
 ## 2. Liens internes, ancres et ressources
 
-- ✅ 10921 liens et ressources internes vérifiés sur 109 pages : 0 cassé(s)
+- ✅ 11227 liens et ressources internes vérifiés sur 110 pages : 0 cassé(s)
 - ✅ Ancres (#…) : 0 cible(s) introuvable(s)
-- ✅ Sitemap : 98 URL ; 11 pages volontairement exclues (404 et articles en brouillon) ; 0 page indexable absente 
+- ✅ Sitemap : 99 URL ; 11 pages volontairement exclues (404 et articles en brouillon) ; 0 page indexable absente 
 
-Domaines externes cités (nombre de liens) : outlook.office.com (357), www.esme.fr (117), executive-education.esme.fr (109), www.francetravail.fr (11), code.travail.gouv.fr (8), www.akto.fr (7), www.legifrance.gouv.fr (7), www.fafcea.com (3), www.opco2i.fr (3), www.constructys.fr (3), www.francecompetences.fr (3), www.afdas.com (2), www.opco-atlas.fr (2), www.ocapiat.fr (2), www.opcoep.fr (2), www.opcomobilites.fr (2), www.opco-sante.fr (2), www.uniformation.fr (2), www.lopcommerce.com (2), travail-emploi.gouv.fr (2), eur-lex.europa.eu (2), www.ademe.fr (2), www.fifpl.fr (1), www.agefice.fr (1), www.fafpm.org (1), www.vivea.fr (1), www.moncompteformation.gouv.fr (1), cyber.gouv.fr (1), digital-strategy.ec.europa.eu (1), www.cnil.fr (1), www.economie.gouv.fr (1), www.ecologie.gouv.fr (1), www.rte-france.com (1)
+Domaines externes cités (nombre de liens) : outlook.office.com (361), www.esme.fr (118), executive-education.esme.fr (110), code.travail.gouv.fr (14), www.francetravail.fr (11), www.akto.fr (7), www.legifrance.gouv.fr (7), www.fafcea.com (3), www.opco2i.fr (3), www.constructys.fr (3), www.francecompetences.fr (3), www.afdas.com (2), www.opco-atlas.fr (2), www.ocapiat.fr (2), www.opcoep.fr (2), www.opcomobilites.fr (2), www.opco-sante.fr (2), www.uniformation.fr (2), www.lopcommerce.com (2), travail-emploi.gouv.fr (2), eur-lex.europa.eu (2), www.ademe.fr (2), www.fifpl.fr (1), www.agefice.fr (1), www.fafpm.org (1), www.vivea.fr (1), www.moncompteformation.gouv.fr (1), cyber.gouv.fr (1), digital-strategy.ec.europa.eu (1), www.cnil.fr (1), www.economie.gouv.fr (1), www.ecologie.gouv.fr (1), www.rte-france.com (1)
 
 ## 3. Filtres du catalogue (/formations/)
 
@@ -86,7 +86,7 @@ Domaines externes cités (nombre de liens) : outlook.office.com (357), www.esme.
 
 ## 4. Affichage mobile (375 px) et tablette (768 px)
 
-- ✅ 109 pages × 2 largeurs chargées en HTTP 200
+- ✅ 110 pages × 2 largeurs chargées en HTTP 200
 - ✅ Débordement horizontal : 0 
 - ✅ Erreurs JavaScript : 0 
 - ✅ Images non chargées : 0
@@ -97,7 +97,7 @@ Captures : docs/captures/mobile-accueil.png, mobile-fiche-ia200.png, mobile-cata
 
 ## 5. Accessibilité : audit automatique axe-core (WCAG 2.1/2.2 A et AA)
 
-- ✅ 109 pages auditées : 0 règle(s) en échec
+- ✅ 110 pages auditées : 0 règle(s) en échec
 
 Un audit automatique ne détecte qu’une partie des critères RGAA : un audit manuel reste nécessaire avant toute déclaration de conformité.
 

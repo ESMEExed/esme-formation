@@ -90,7 +90,7 @@ const NAV = [
   { libelle: 'Financement', id: 'financement', items: [
     { libelle: 'Simulateur de financement', url: 'financement/simulateur/' }, { libelle: 'OPCO', url: 'financement/opco/' }, { libelle: 'Plan de développement des compétences', url: 'financement/plan-de-developpement-des-competences/' }, { libelle: 'France Travail', url: 'financement/france-travail/' }, { libelle: 'Indépendants et particuliers', url: 'financement/independants-et-particuliers/' }, { libelle: 'Questions fréquentes', url: 'financement/questions-frequentes/' }] },
   { libelle: 'Vous êtes', id: 'profils', items: [
-    { libelle: 'Entreprise ou RH', url: 'vous-etes/entreprise-rh/' }, { libelle: 'Manager', url: 'vous-etes/manager/' }, { libelle: 'Salarié', url: 'vous-etes/salarie/' }, { libelle: 'Demandeur d’emploi', url: 'vous-etes/demandeur-emploi/' }, { libelle: 'Indépendant ou particulier', url: 'vous-etes/independant-particulier/' }] },
+    { libelle: 'Entreprise ou RH', url: 'vous-etes/entreprise-rh/' }, { libelle: 'Construire mon plan de compétences', url: 'plan-de-developpement-des-competences/' }, { libelle: 'Manager', url: 'vous-etes/manager/' }, { libelle: 'Salarié', url: 'vous-etes/salarie/' }, { libelle: 'Demandeur d’emploi', url: 'vous-etes/demandeur-emploi/' }, { libelle: 'Indépendant ou particulier', url: 'vous-etes/independant-particulier/' }] },
   { libelle: 'Ressources', id: 'ressources', items: [
     { libelle: 'Blog', url: 'ressources/blog/' }, { libelle: 'Webinaires', url: 'ressources/webinaires/' }, { libelle: 'Observatoire de l’ingénieur', url: 'ressources/observatoire-ingenieur/' }, { libelle: 'Guides', url: 'ressources/guides/' }, { libelle: 'FAQ', url: 'ressources/faq/' }] },
   { libelle: 'À propos', id: 'apropos', items: [

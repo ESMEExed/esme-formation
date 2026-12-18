@@ -219,6 +219,7 @@ ${K.bande('creme', `
     <div class="carte"><h3>Vous êtes salarié</h3><p>Présentez la formation à votre manager ou au service RH : objectifs, lien avec votre poste, dates, coût. Le programme détaillé et un devis facilitent la décision. L’entretien professionnel est un bon moment pour en parler.</p><p>Si votre employeur ne finance pas, vous pouvez vous inscrire à vos frais : ${lien('financement/independants-et-particuliers/', 'le financement personnel')}.</p></div>
     <div class="carte"><h3>Vous êtes employeur</h3><p>Recensez les besoins, priorisez-les, choisissez le format (inter, intra, sur-mesure), puis déposez les demandes de prise en charge avant le début des formations. Si l’entreprise a un comité social et économique, il est consulté sur les orientations de la formation selon les règles applicables.</p><p>Moins de 50 salariés : ${lien('financement/opco/', 'votre OPCO peut participer')}.</p></div>
   </div>
+  <p style="margin-top:1.5rem"><a class="btn btn--bleu" href="${u('plan-de-developpement-des-competences/')}">Construire mon plan avec l’outil ESME</a></p>
   <p style="margin-top:1.5rem">À lire : ${lienArticle('construire-son-plan-de-developpement-des-competences-2027')}</p>`)}
 ${regles}` });
 
@@ -253,12 +254,107 @@ ${regles}` });
     section: 'financement', ar: [['Accueil', ''], ['Financement', 'financement/'], ['Questions fréquentes', 'financement/questions-frequentes/']],
     corps: () => `${faqHtml(faqFin)}<p class="mention-legale" style="margin-top:2rem">${MENTION}</p>${ctaStandard}`, jsonld: [ldFaq(faqFin)] });
 
+  /* ===================== OUTIL : PLAN DE DÉVELOPPEMENT DES COMPÉTENCES ===================== */
+  const eur = n => new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }).format(n).replace(/\u202f/g, '\u00a0') + '\u00a0€';
+  const liste = v => Array.isArray(v) ? v.map(x => typeof x === 'string' ? x : (x.titre || '') + ' ' + (x.items || []).join(' ')).join(' ') : String(v || '');
+  const CT = a => ext(`https://code.travail.gouv.fr/code-du-travail/${a.toLowerCase()}`, `article ${a}`);
+  const SECTEURS = [
+    { id: 'energie', nom: 'Énergie, réseaux et environnement', domaines: ['energies-services'] },
+    { id: 'btp', nom: 'Bâtiment, travaux publics et construction', domaines: ['energies-services', 'numerique'] },
+    { id: 'industrie', nom: 'Industrie et production', domaines: ['industrie'] },
+    { id: 'numerique', nom: 'Numérique, informatique et télécoms', domaines: ['numerique'] },
+    { id: 'ingenierie', nom: 'Ingénierie, bureau d’études et conseil', domaines: ['energies-services', 'industrie', 'management-transformation'] },
+    { id: 'finance', nom: 'Banque, assurance et finance', domaines: ['management-transformation'] },
+    { id: 'commerce', nom: 'Commerce et services', domaines: ['management-transformation', 'numerique'] },
+    { id: 'public', nom: 'Secteur public et collectivités', domaines: ['management-transformation', 'energies-services'] },
+    { id: 'autre', nom: 'Autre secteur', domaines: [] },
+  ];
+  const ENTRETIEN = 'Entretien de parcours professionnel pour chaque salarié : dans la première année après l’embauche, puis tous les 4 ans, avec un état des lieux tous les 8 ans.';
+  const TAILLES = [
+    { id: 'moins-11', libelle: 'moins de 11 salariés', points: ['Contribution à la formation professionnelle : 0,55 % de la masse salariale.', 'Votre OPCO peut financer tout ou partie des formations de votre plan, selon ses critères et ses fonds disponibles.', ENTRETIEN, 'Pas de comité social et économique (CSE) en dessous de 11 salariés.'] },
+    { id: '11-49', libelle: 'de 11 à 49 salariés', points: ['Contribution à la formation professionnelle : 1 % de la masse salariale.', 'Votre OPCO peut financer tout ou partie des formations de votre plan, selon ses critères et ses fonds disponibles.', ENTRETIEN, 'Un CSE doit être mis en place ; il peut faire des propositions sur la formation professionnelle.'] },
+    { id: '50-299', libelle: 'de 50 à 299 salariés', points: ['Contribution à la formation professionnelle : 1 % de la masse salariale.', 'Le plan est financé par l’entreprise : les fonds mutualisés des OPCO sont réservés aux entreprises de moins de 50 salariés. Certains OPCO proposent des aides spécifiques.', ENTRETIEN, 'Si un salarié n’a eu ni les entretiens prévus ni au moins une formation non obligatoire en 8 ans, l’employeur doit verser 3 000 € sur son CPF.', 'Le CSE est consulté chaque année, notamment sur la politique sociale, qui inclut la formation.'] },
+    { id: '300+', libelle: '300 salariés et plus', points: ['Contribution à la formation professionnelle : 1 % de la masse salariale.', 'Le plan est financé par l’entreprise : les fonds mutualisés des OPCO sont réservés aux entreprises de moins de 50 salariés. Certains OPCO proposent des aides spécifiques.', ENTRETIEN, 'Si un salarié n’a eu ni les entretiens prévus ni au moins une formation non obligatoire en 8 ans, l’employeur doit verser 3 000 € sur son CPF.', 'Le CSE est consulté chaque année, notamment sur la politique sociale, qui inclut la formation.'] },
+  ];
+  const donneesPlan = {
+    secteurs: SECTEURS.map(({ id, domaines }) => ({ id, domaines })), tailles: TAILLES, urlSurMesure: u('dispositifs/sur-mesure/'),
+    formations: DF.formations.map(f => ({ ref: f.ref, titre: f.titre, url: u(urlFiche(f)), domaine: f.domaine, sousDomaine: f.sousDomaine || '', public: f.public || '',
+      duree: f.dureeTexte || '', prix: f.tarifInterHT != null ? eur(f.tarifInterHT) + ' HT par participant en inter' : '',
+      texte: [f.accroche, f.objectifGeneral, liste(f.objectifs), f.lesPlus, liste(f.programme)].join(' ') })),
+    exemple: [
+      { poste: 'Chargé d’affaires', service: 'Bureau d’études', nombre: '3', anciennete: '4', diplome: 'Bac+5 / ingénieur', besoins: 'Répondre plus vite aux appels d’offres avec l’IA' },
+      { poste: 'Chef d’équipe', service: 'Travaux', nombre: '5', anciennete: '9', diplome: 'Bac+2', besoins: 'Animer son équipe sur les chantiers' },
+      { poste: 'Directeur d’agence', service: 'Direction', nombre: '1', anciennete: '0,5', diplome: 'Bac+5 / ingénieur', besoins: 'Stratégie et cybersécurité' },
+      { poste: 'Technicien de maintenance photovoltaïque', service: 'Exploitation', nombre: '4', anciennete: '2', diplome: 'Bac', besoins: '' },
+      { poste: 'Assistant comptable', service: 'Finance', nombre: '2', anciennete: '3', diplome: 'Bac+2', besoins: 'Clôture des comptes' },
+    ],
+  };
+  const MODELE = 'assets/modeles/ESME-EE_modele-plan-developpement-competences';
+  simple({ chemin: 'plan-de-developpement-des-competences/', h1: 'Construire votre plan de développement des compétences', titre: 'Construire votre plan de développement des compétences : outil pour les entreprises',
+    chapo: 'Listez vos postes dans notre modèle, choisissez votre secteur et la taille de votre entreprise : nous vous proposons, poste par poste, les formations adaptées. Si rien ne correspond dans le catalogue, ESME peut construire la formation sur-mesure.',
+    description: 'Outil gratuit : déposez la liste de vos postes, recevez des propositions de formation par poste et les obligations légales selon la taille de votre entreprise.',
+    section: 'profils', ar: [['Accueil', ''], ['Plan de développement des compétences', 'plan-de-developpement-des-competences/']], brut: true,
+    donnees: dlgDevisGeneral + `<script type="application/json" id="plan-donnees">${JSON.stringify(donneesPlan).replace(/</g, '\\u003c')}</script>`,
+    scripts: ['assets/js/vendor/xlsx.mini.min.js', 'assets/js/plan.js'],
+    faq: [
+      { q: 'Mon fichier est-il envoyé à ESME ?', r: 'Non. Le fichier est lu dans votre navigateur et n’est transmis à personne. Il n’est envoyé que si vous cliquez sur « Envoyer ma demande à ESME » et validez le formulaire. N’y mettez pas de noms de salariés : l’intitulé du poste suffit.' },
+      { q: 'Les propositions sont-elles définitives ?', r: 'Non, elles sont indicatives. Elles rapprochent vos intitulés de poste et vos besoins du contenu de nos fiches. Nous les affinons avec vous lors d’un échange : public, prérequis, format et calendrier.' },
+      { q: 'Et si aucune formation du catalogue ne correspond ?', r: 'Nous pouvons construire une formation sur-mesure, y compris sur un sujet absent de notre catalogue, à partir de vos besoins et de vos cas réels.' },
+      { q: 'Nos formations sont-elles certifiantes ?', r: 'Non. Elles ne délivrent ni diplôme ni certification et ne sont pas finançables par le CPF. Elles relèvent du plan de développement des compétences de l’entreprise. Chaque participant reçoit une attestation de fin de formation et un certificat de réalisation.' },
+    ],
+    corps: () => `
+${K.bande('blanc', `
+  ${K.surTitre('Votre plan en 3 étapes')}
+  <h2>Déposez vos postes, recevez nos propositions</h2>
+  ${K.etapes([
+    { titre: 'Téléchargez le modèle', texte: 'Un tableau Excel : intitulé du poste, nombre de salariés, ancienneté, diplôme, besoins.' },
+    { titre: 'Remplissez vos postes', texte: 'Une ligne par poste. Pas de nom de salarié : l’intitulé suffit.' },
+    { titre: 'Déposez le fichier', texte: 'Avec votre secteur et votre taille : les propositions s’affichent aussitôt.' },
+  ], { titre: 'Les 3 étapes de l’outil' })}
+  <div class="groupe-btn" style="margin-top:1.5rem"><a class="btn btn--bleu" href="${u(MODELE + '.xlsx')}" download>Télécharger le modèle Excel</a><a class="btn btn--contour" href="${u(MODELE + '.csv')}" download>Modèle au format CSV</a></div>
+  <div id="outil-plan" class="outil-plan">
+    <form id="plan-form" class="formulaire" aria-labelledby="t-plan-form" novalidate>
+      <h3 id="t-plan-form">Déposer mon tableau</h3>
+      <div class="ligne">${champs('plan', [
+        { n: 'taille', l: 'Taille de l’entreprise', t: 'select', req: 1, o: [['', 'Choisir…'], ['moins-11', 'Moins de 11 salariés'], ['11-49', 'De 11 à 49 salariés'], ['50-299', 'De 50 à 299 salariés'], ['300+', '300 salariés et plus']] },
+        { n: 'secteur', l: 'Secteur d’activité', t: 'select', req: 1, o: [['', 'Choisir…'], ...SECTEURS.map(s => [s.id, s.nom])] }])}</div>
+      <div class="champ"><label for="plan-fichier">Votre tableau des postes <span class="obligatoire" aria-hidden="true">*</span></label><span class="aide" id="plan-fichier-aide">Excel (.xlsx) ou CSV. Le fichier est lu dans votre navigateur : il n’est envoyé à personne.</span><input id="plan-fichier" name="fichier" type="file" accept=".xlsx,.xls,.csv" aria-describedby="plan-fichier-aide" required></div>
+      <p id="plan-erreur" class="message-erreur" role="alert" hidden></p>
+      <div class="groupe-btn"><button class="btn btn--bleu" type="submit">Voir mes propositions</button><button class="btn btn--contour" type="button" id="plan-exemple">Essayer avec un exemple</button></div>
+    </form>
+    <section id="plan-resultat" class="plan-resultat" aria-labelledby="plan-titre-resultat" hidden></section>
+  </div>`)}
+${K.bande('nuit', `
+  ${K.surTitre('Toujours une réponse')}
+  <h2>Catalogue, intra ou sur-mesure : nous trouvons la formation</h2>
+  <div class="grille grille--3" style="margin-top:1.5rem">${K.avantages([
+    ['Dans notre catalogue', `${DF.formations.length} formations courtes en ${DF.domaines.length} domaines : énergies et services, industrie, numérique, management de la transformation.`],
+    ['Adaptée à votre entreprise', 'Une formation du catalogue organisée pour vos seuls salariés, avec vos exemples, aux dates et au lieu de votre choix.'],
+    ['Hors catalogue : ESME peut le faire', 'Un besoin absent du catalogue ? Nous construisons une formation sur-mesure avec vous, à partir de vos cas réels.'],
+  ]).replace('<div class="avantages">', '').replace(/<\/div>$/, '')}</div>
+  <div class="pied-bande"><p class="note">Les propositions de l’outil sont indicatives et ne valent pas inscription. Nos formations ne sont pas certifiantes.</p>${btnRdv('btn btn--framboise')}</div>`)}
+${K.bande('creme', `
+  ${K.surTitre('Ce que dit la loi')}
+  <h2>Vos obligations selon la taille de l’entreprise</h2>
+  <p class="chapeau">Tout employeur doit adapter ses salariés à leur poste et veiller à leur capacité à occuper un emploi (${CT('L6321-1')} du Code du travail). Le reste dépend de votre effectif.</p>
+  <div class="tableau-defilant"><table class="tableau-loi"><caption class="sr-only">Obligations de formation selon l’effectif de l’entreprise</caption>
+    <thead><tr><th scope="col">Obligation</th><th scope="col">Moins de 11 salariés</th><th scope="col">11 à 49 salariés</th><th scope="col">50 salariés et plus</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Contribution à la formation professionnelle</th><td>0,55 % de la masse salariale (${CT('L6331-1')})</td><td colspan="2">1 % de la masse salariale (${CT('L6331-3')})</td></tr>
+      <tr><th scope="row">Financement du plan par l’OPCO</th><td colspan="2">Possible, selon les critères et les fonds disponibles de l’OPCO</td><td>En règle générale, non : l’entreprise finance. Aides spécifiques possibles selon l’OPCO.</td></tr>
+      <tr><th scope="row">Entretien de parcours professionnel</th><td colspan="3">Dans la première année après l’embauche, puis tous les 4 ans ; état des lieux tous les 8 ans (${CT('L6315-1')}, modifié par la loi du 24 octobre 2025)</td></tr>
+      <tr><th scope="row">Abondement correctif du CPF</th><td colspan="2">Non applicable</td><td>3 000 € si, en 8 ans, le salarié n’a eu ni les entretiens prévus ni au moins une formation non obligatoire (${CT('L6323-13')} et ${CT('R6323-3')})</td></tr>
+      <tr><th scope="row">Comité social et économique (CSE)</th><td>Pas de CSE</td><td>CSE obligatoire ; il peut faire des propositions sur la formation</td><td>CSE consulté chaque année, notamment sur la politique sociale, qui inclut la formation</td></tr>
+    </tbody></table></div>
+  <p class="aide">Règles relevées le 18/12/2026 sur Légifrance, code.travail.gouv.fr, travail-emploi.gouv.fr, service-public.gouv.fr et le BOSS. Les formations obligatoires liées au poste (sécurité, habilitations) restent à prévoir dans votre plan. Un accord de branche ou d’entreprise peut prévoir des règles plus favorables.</p>
+  <p>Pour aller plus loin : ${lien('financement/plan-de-developpement-des-competences/', 'le plan de développement des compétences et son financement')} · ${lien('financement/opco/', 'l’OPCO')}</p>`)}` });
+
   /* ===================== VOUS ÊTES ===================== */
   const une = refs => `<div class="grille grille--3">${refs.map(r => DF.formations.find(f => f.ref === r)).filter(Boolean).map(f => carteFormation(f)).join('')}</div>`;
   const PROFILS = [
     { id: 'entreprise-rh', nom: 'Entreprise ou RH', h1: 'Vous êtes une entreprise ou un service RH',
       chapo: 'Former vos équipes aux compétences techniques et managériales de vos projets : en inter-entreprises, en intra-entreprise ou sur-mesure.',
-      blocs: [['Construire votre plan de formation', `Nous vous aidons à traduire vos projets (nouvelle technologie, réorganisation, nouveaux marchés) en besoins de compétences, puis en parcours. ${lienArticle('construire-son-plan-de-developpement-des-competences-2027')}.`],
+      blocs: [['Construire votre plan de formation', `${lien('plan-de-developpement-des-competences/', 'Déposez la liste de vos postes')} : notre outil vous propose des formations poste par poste. Nous vous aidons à traduire vos projets (nouvelle technologie, réorganisation, nouveaux marchés) en besoins de compétences, puis en parcours. ${lienArticle('construire-son-plan-de-developpement-des-competences-2027')}.`],
         ['Choisir le bon format', `Inter-entreprises pour quelques personnes, intra-entreprise pour un groupe, sur-mesure pour un projet spécifique. ${lien('dispositifs/comparateur/', 'Comparer les dispositifs')}.`],
         ['Recruter et former', `Vous ne trouvez pas le profil exact ? La POEI permet de former un demandeur d’emploi avant son embauche. ${lien('recrutement/', 'Recrutement')}.`],
         ['Financer', `Moins de 50 salariés : votre OPCO peut participer, selon ses critères. ${lien('financement/simulateur/', 'Simuler mon financement')}.`],

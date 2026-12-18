@@ -874,3 +874,34 @@ dialog::backdrop { background: rgba(22, 34, 89, .55); }
 .avantages > div { align-items: center; }
 .etapes .qui { color: var(--creme); display: flex; align-items: center; gap: .4rem; }
 .etapes .qui::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--rose); }
+
+/* Outil : plan de développement des compétences */
+.outil-plan { margin-top: 2.5rem; }
+.outil-plan #plan-form { background: var(--creme); border-radius: var(--rayon); padding: clamp(1.2rem, 3vw, 2rem); }
+.outil-plan #plan-form h3 { margin-top: 0; }
+.outil-plan input[type="file"] { padding: .7rem; background: #fff; border: 2px dashed var(--bleu); border-radius: 14px; width: 100%; }
+.message-erreur { color: #a1123f; font-weight: 700; }
+.plan-resultat { margin-top: 2.5rem; }
+.plan-resultat > h2:focus { outline: none; }
+.encadre-taille { background: var(--trame) 0 0 / 22px 22px, var(--nuit); color: #fff; border-radius: var(--rayon); padding: 1.3rem 1.5rem; margin: 1.5rem 0; }
+.encadre-taille h3 { color: #fff; margin-top: 0; }
+.encadre-taille li { color: #e3e9f7; margin-bottom: .35rem; }
+.plan-postes { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.plan-poste { background: #fff; border: 1px solid var(--trait); border-radius: var(--rayon); box-shadow: var(--ombre-s); padding: 1.3rem 1.5rem; }
+.plan-poste-tete h3 { margin: 0; font-size: 1.2rem; }
+.plan-poste-tete p { margin: .2rem 0 0; color: var(--texte-doux); font-size: .95rem; }
+.plan-poste-tete .besoins { font-style: italic; }
+.plan-etiquette { display: inline-flex; align-items: center; gap: .45rem; font-weight: 700; font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; margin: 1rem 0 .5rem; padding: .3rem .8rem; border-radius: 999px; }
+.plan-etiquette--catalogue { background: #e6ecf6; color: var(--bleu); }
+.plan-etiquette--mesure { background: #fdf0f5; color: var(--prune); }
+.plan-formations { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.plan-formations li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; background: var(--creme); border-radius: 12px; padding: .7rem 1rem; }
+.plan-formations a { font-weight: 700; color: var(--nuit); }
+.plan-formations .ref { display: inline-block; background: var(--bleu); color: #fff; border-radius: 6px; padding: 0 .45rem; font-size: .8rem; margin-right: .3rem; }
+.plan-formations .infos { color: var(--texte-doux); font-size: .9rem; }
+.plan-rappels { margin: .8rem 0 0; padding: .7rem 1rem .7rem 2rem; border-left: 4px solid var(--framboise); background: #fdf0f5; border-radius: 0 12px 12px 0; font-size: .93rem; }
+.tableau-loi td, .tableau-loi th { vertical-align: top; }
+.bande--nuit .grille > div { border: 1px solid rgba(255, 255, 255, .25); border-radius: var(--rayon); padding: 1.3rem 1.2rem; display: flex; gap: .9rem; align-items: flex-start; }
+.bande--nuit .grille > div svg { flex: none; width: 30px; height: 30px; }
+.bande--nuit .grille h3 { font-size: 1.05rem; margin: 0; }
+.bande--nuit .grille p { font-size: .95rem; margin: .3rem 0 0; }
