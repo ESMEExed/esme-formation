@@ -73,3 +73,5 @@ Les photos du site (éoliennes, ingénieur et drone, main sur ordinateur, engren
 À la demande de la cliente, chaque [À COMPLÉTER] est remplacé soit par une donnée trouvée sur esme.fr, dans le catalogue ou dans les CGV, soit par une formulation neutre. Aucun chiffre, nom, date ou engagement n'a été inventé. La liste complète, avec la source de chaque texte, est dans `docs/formulations-neutres.md`. Pour remplacer une formulation par la donnée réelle, modifier `build/neutre.js`. Données sourcées : certificateur Qualiopi PRONÉO, certificat délivré le 20/08/2026 ; Aude Bosvieux, responsable pédagogique & opérations ; responsable du traitement ESME (SIREN 852 107 648) ; coordonnées du DPO ; directeur de la publication.
 
 Photos validées le 18/12/2026 pour les 4 domaines et les fiches. Les 3 cartes de l’accueil (Formation, Recrutement, Dispositifs) utilisent des schémas dessinés aux couleurs de la charte (build/illustrations.js) à la place de photos, à la demande de la cliente. Ailleurs, fonds aux couleurs de la charte.
+
+Schémas des 3 cartes de l'accueil validés par la cliente le 18/12/2026.
