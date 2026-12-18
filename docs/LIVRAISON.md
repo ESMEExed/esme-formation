@@ -71,3 +71,5 @@ Les photos du site (éoliennes, ingénieur et drone, main sur ordinateur, engren
 ## 7. Données manquantes : formulations neutres (18/12/2026)
 
 À la demande de la cliente, chaque [À COMPLÉTER] est remplacé soit par une donnée trouvée sur esme.fr, dans le catalogue ou dans les CGV, soit par une formulation neutre. Aucun chiffre, nom, date ou engagement n'a été inventé. La liste complète, avec la source de chaque texte, est dans `docs/formulations-neutres.md`. Pour remplacer une formulation par la donnée réelle, modifier `build/neutre.js`. Données sourcées : certificateur Qualiopi PRONÉO, certificat délivré le 20/08/2026 ; Aude Bosvieux, responsable pédagogique & opérations ; responsable du traitement ESME (SIREN 852 107 648) ; coordonnées du DPO ; directeur de la publication.
+
+Photos validées par la cliente le 18/12/2026 : une photo uniquement là où elle correspond au sujet (les 4 domaines, les fiches et les 3 cartes de l'accueil : Formation, Recrutement, Dispositifs). Ailleurs, les fonds utilisent les couleurs de la charte.
