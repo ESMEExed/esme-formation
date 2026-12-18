@@ -622,3 +622,46 @@ dialog::backdrop { background: rgba(22, 34, 89, .55); }
   .carte--domaine, .hero-visuel { transform: none !important; }
 }
 @media print { .anime .revele { opacity: 1 !important; transform: none !important; transition: none !important; } *, *::before, *::after { animation: none !important; } }
+
+/* ------------------------------------------------------------------
+   Dominante bleue (18/12/2026) : le framboise est réservé au contour de focus.
+   ------------------------------------------------------------------ */
+:root { --degrade: linear-gradient(100deg, var(--bleu) 0%, var(--nuit) 60%, var(--violet) 100%); }
+.bandeau-preview { background: var(--gris-bleu); }
+.surtitre::before { background: linear-gradient(90deg, var(--bleu), var(--gris-bleu)); }
+.section--bleu .surtitre, .section--degrade .surtitre { color: var(--gris-bleu); }
+.btn--framboise { background: var(--bleu); color: #fff; }
+.btn--framboise:hover { background: var(--nuit); color: #fff; box-shadow: 0 8px 22px -10px rgba(23, 66, 144, .8); }
+.btn--bleu { background: linear-gradient(100deg, var(--nuit), var(--bleu)); }
+.btn--bleu:hover { background: linear-gradient(100deg, var(--nuit), var(--nuit)); }
+.section--bleu .btn--framboise { background: #fff; color: var(--nuit); }
+.section--bleu .btn--framboise:hover { background: var(--gris-bleu); color: var(--nuit); }
+.barre-outils .rdv { background: #fff; color: var(--nuit); }
+.barre-outils .rdv:hover { background: var(--gris-bleu); color: var(--nuit); }
+.nav-principale .nav-lien::before { background: var(--bleu); }
+.actions-mobile a:last-child { background: var(--bleu); color: #fff; }
+.recherche:focus-within { outline-color: var(--bleu); }
+.carte--domaine .compte { color: var(--gris-bleu); }
+.carte--domaine::after { background: linear-gradient(90deg, #fff, var(--gris-bleu), var(--bleu)); }
+.carte--domaine:hover li { background: rgba(255, 255, 255, .25); }
+.carte--formation[data-domaine="numerique"] { border-top-color: var(--mauve); }
+.grille .carte--entree:nth-child(2) .contenu::before { background: linear-gradient(90deg, var(--bleu), var(--gris-bleu)); }
+.grille .carte--entree:nth-child(3) .contenu::before { background: linear-gradient(90deg, var(--nuit), var(--violet)); }
+.session:hover { border-color: var(--bleu); }
+.fiche-entete .ref { background: var(--bleu); color: #fff; }
+.message-envoi, .encadre, .quiz-resultat { border-left-color: var(--bleu); }
+.alerte { background: var(--fond); border-color: var(--bleu); }
+.progression li[aria-current="step"]::before { background: var(--bleu); border-color: var(--bleu); color: #fff; }
+.hero--accueil::before { background: rgba(23, 66, 144, .2); }
+.hero--accueil::after { background: rgba(209, 217, 232, .9); }
+.hero--accueil h1 em { background-image: linear-gradient(90deg, var(--bleu), var(--violet), var(--bleu), var(--nuit), var(--bleu)); }
+.hero-visuel .vignette { border-left-color: var(--bleu); }
+.section--degrade { background-image: linear-gradient(120deg, var(--nuit) 0%, var(--bleu) 55%, var(--violet) 100%); }
+.section--degrade::before { background: rgba(209, 217, 232, .22); }
+.section--degrade .fait .valeur::after { background: var(--gris-bleu); }
+/* La vague passe du rose au bleu */
+.section--vague { background: #fff; animation: none; overflow: hidden; }
+.section--vague::after { content: ""; position: absolute; inset: 0; background: url("../img/photos/vagues.webp") 0% 40% / 160% auto no-repeat; filter: hue-rotate(-95deg) saturate(.85); animation: vague 30s ease-in-out infinite alternate; z-index: 0; }
+.section--vague::before { z-index: 1; }
+.section--vague > .conteneur { z-index: 2; }
+@media (prefers-reduced-motion: reduce) { .section--vague::after { animation: none; } }
