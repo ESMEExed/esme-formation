@@ -771,18 +771,21 @@ dialog::backdrop { background: rgba(22, 34, 89, .55); }
   content: ""; display: block; position: absolute; inset: 0; z-index: -1; width: auto; height: auto; margin: 0; clip-path: none;
   background:
     linear-gradient(100deg, rgba(16, 24, 63, .96) 0%, rgba(22, 34, 89, .9) 38%, rgba(23, 66, 144, .55) 62%, rgba(61, 39, 110, .18) 100%),
-    var(--photo) center / cover no-repeat;
+    var(--photo) var(--photo-pos, center) / cover no-repeat;
   transform-origin: 70% 50%;
-  animation: photo-zoom 26s ease-in-out infinite alternate;
+  animation: photo-apparition 1.4s ease-out both, photo-zoom 26s ease-in-out 1.4s infinite alternate;
 }
+@keyframes photo-apparition { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: scale(1); } }
 @keyframes photo-zoom { from { transform: scale(1); } to { transform: scale(1.08); } }
 @media (max-width: 900px) {
-  .hero--photo::after { background: linear-gradient(180deg, rgba(16, 24, 63, .9) 0%, rgba(22, 34, 89, .82) 100%), var(--photo) center / cover no-repeat; }
+  .hero--photo::after { background: linear-gradient(180deg, rgba(16, 24, 63, .9) 0%, rgba(22, 34, 89, .82) 100%), var(--photo) var(--photo-pos, center) / cover no-repeat; }
 }
 /* Photos des cartes et des bandeaux : léger zoom au survol */
 .carte--illustree { overflow: hidden; }
-.carte--illustree .photo, .sous-entete .photo { transition: transform .5s ease; }
-.carte--illustree:hover .photo { transform: scale(1.05); }
+.carte--illustree .photo, .sous-entete .photo { transition: transform .5s ease, filter .5s ease; }
+.carte--illustree .photo, .sous-entete .photo { filter: saturate(.85) contrast(.97); }
+.carte--illustree:hover .photo { transform: scale(1.05); filter: saturate(1.05) contrast(1); }
+.sous-entete:hover .photo { filter: saturate(1.05) contrast(1); }
 .sous-entete:hover .photo { transform: scale(1.04); }
 @media (prefers-reduced-motion: reduce) {
   .hero--photo::after { animation: none; }

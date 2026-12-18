@@ -71,16 +71,16 @@ const PHOTO_SOUS = {
 /* Une photo par page de contenu, accordée à son sujet (les pages légales et les outils restent sur fond de couleur) */
 const PHOTO_PAGE = {
   'formations/': 'formations-labo', 'recrutement/': 'poei-tutorat',
-  'dispositifs/': 'dispositifs-conseil', 'dispositifs/comparateur/': 'formats-equipe', 'dispositifs/inter-entreprises/': 'soft-skills-echange',
-  'dispositifs/intra-entreprise/': 'intra-equipe', 'dispositifs/sur-mesure/': 'intrapreneuriat-atelier', 'dispositifs/poei/': 'poei-tutorat',
+  'dispositifs/': 'dispositifs-conseil', 'dispositifs/comparateur/': 'formats-equipe', 'dispositifs/inter-entreprises/': 'inter-echanges',
+  'dispositifs/intra-entreprise/': 'intra-presentation', 'dispositifs/sur-mesure/': 'sur-mesure-coconception', 'dispositifs/poei/': 'poei-tutorat',
   'financement/': 'financement-dossier', 'financement/opco/': 'opco-tablette', 'financement/france-travail/': 'projet-echange',
   'financement/plan-de-developpement-des-competences/': 'competences-equipe',
-  'a-propos/': 'engrenages-equipe', 'a-propos/qui-sommes-nous/': 'campus-esme', 'a-propos/pedagogie/': 'pratique-atelier', 'a-propos/formateurs/': 'leadership-groupe',
-  'a-propos/qualite-qualiopi/': 'qualite-validation', 'a-propos/partenaires/': 'partenariat',
+  'a-propos/': 'engrenages-equipe', 'a-propos/qui-sommes-nous/': 'expertise-robotique', 'a-propos/pedagogie/': 'pratique-atelier', 'a-propos/formateurs/': 'formateur-ecrans',
+  'a-propos/qualite-qualiopi/': 'qualite-validation', 'a-propos/partenaires/': 'partenariat-fayat|center 12%',
   'contact/': 'equipe-bureau',
   'ressources/': 'ressources-reseau', 'ressources/guides/': 'guide-plans', 'ressources/observatoire-ingenieur/': 'ingenieur-industrie', 'ressources/webinaires/': 'webinaire-ecrans',
-  'vous-etes/': 'profils-groupe', 'vous-etes/entreprise-rh/': 'dispositifs-conseil', 'vous-etes/manager/': 'strategie-codir', 'vous-etes/salarie/': 'salarie-poste',
-  'vous-etes/demandeur-emploi/': 'poei-binome', 'vous-etes/independant-particulier/': 'independant-industrie',
+  'vous-etes/': 'profils-groupe', 'vous-etes/entreprise-rh/': 'expertise-atelier', 'vous-etes/manager/': 'projet-plans-equipe', 'vous-etes/salarie/': 'salarie-drone',
+  'vous-etes/demandeur-emploi/': 'poei-tutorat', 'vous-etes/independant-particulier/': 'independant-industrie',
 };
 /* Une photo par article, accordée à son sujet */
 const PHOTO_ARTICLE = {
@@ -91,7 +91,8 @@ const PHOTO_ARTICLE = {
   'transition-energetique-metiers-ingenieur': 'transition-plans', 'piloter-un-projet-complexe-competences-cles': 'projet-echange',
 };
 const photo = nom => u('assets/img/photos/' + nom + '.webp');
-const styleNom = nom => nom ? ` style="--photo:url('${photo(nom)}')"` : '';
+// « nom|position » : cadrage facultatif de la photo dans les en-têtes bas (ex. visages en haut de l'image).
+const styleNom = val => { if (!val) return ''; const [nom, pos] = val.split('|'); return ` style="--photo:url('${photo(nom)}')${pos ? `;--photo-pos:${pos}` : ''}"`; };
 const stylePhoto = id => styleNom(PHOTO_DOMAINE[id]);
 const idSous = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
 const urlDomaine = id => `formations/${id}/`;
