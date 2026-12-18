@@ -8,7 +8,7 @@ module.exports = function (X, Y, Z) {
   const { simple, cta, btn, lien, ext, ctaStandard } = Y;
   const q = O.qualiopi;
   const MODELE = C.preview ? '<p class="encadre" role="note"><strong>Modèle à valider :</strong> ce texte est une base de travail. Il doit être relu et validé par le service juridique avant publication.</p>' : '';
-  const logoQualiopi = q.logo && q.certificatUrl ? `<a href="${esc(q.certificatUrl)}"><img src="${u(q.logo)}" alt="Qualiopi, processus certifié, République française : consulter le certificat" width="200"></a>` : `<div class="emplacement-logo">Emplacement du logo Qualiopi<br>${tbc('certificat Qualiopi (logo, numéro, lien)')}</div>`;
+  const logoQualiopi = q.logo && q.certificatUrl ? `<a href="${esc(q.certificatUrl)}"><img src="${u(q.logo)}" alt="Qualiopi, processus certifié, République française : consulter le certificat" width="200"></a>` : '';
   const certifTexte = `La certification qualité a été délivrée au titre de la catégorie d’action suivante : <strong>${q.categorie}</strong>.${q.certificateur ? ` Organisme certificateur : ${esc(q.certificateur)}${q.dateDelivrance ? `, certificat délivré le ${dLong(q.dateDelivrance)}` : ''}.` : ''}`;
 
   /* ===================== À PROPOS ===================== */
@@ -36,7 +36,7 @@ module.exports = function (X, Y, Z) {
   <h2>L’ESME</h2>
   <p>L’ESME est une école d’ingénieurs fondée en 1905. Elle compte plus de 18 000 alumni ${C.preview ? tbc('chiffre à confirmer') : ''}. Pour découvrir l’école et ses programmes pour les étudiants : ${ext(O.siteEcole, 'esme.fr')}.</p>
   <h2>L’équipe</h2>
-  <p>Direction : ${tbc('nom et fonction du directeur à afficher')} ${C.preview ? '(le catalogue 2027 cite Hervé Jacques, directeur d’ESME Executive Education : à confirmer pour publication)' : ''}. Équipe pédagogique et administrative : ${tbc('noms et rôles de l’équipe')}.</p>
+  <p>Direction : ${tbc('nom et fonction du directeur à afficher')}. Équipe pédagogique et administrative : ${tbc('noms et rôles de l’équipe')}.</p>
   <h2>Informations légales</h2>
   <p>Siège social : ${O.siege}. Bureaux : ${O.bureaux}. SIRET ${O.siret}. Déclaration d’activité enregistrée sous le numéro ${O.nda}. Cet enregistrement ne vaut pas agrément de l’État.</p>
   ${ctaStandard}` });
@@ -78,7 +78,7 @@ module.exports = function (X, Y, Z) {
     section: 'apropos', ar: arAP('qualite-qualiopi', 'Qualité et Qualiopi'),
     corps: () => `
   <div class="grille grille--2" style="align-items:center">${logoQualiopi}<p>${certifTexte}</p></div>
-  <p>${q.certificatUrl ? ext(q.certificatUrl, 'Consulter le certificat') : 'Certificat : ' + tbc('lien vers le certificat Qualiopi (PDF)')} · Numéro : ${q.numero ? esc(q.numero) : tbc('numéro du certificat')} · Validité : ${q.validite ? esc(q.validite) : tbc('date de fin de validité')}</p>
+  <p>${q.certificatUrl ? ext(q.certificatUrl, 'Consulter le certificat') + (q.numero ? ` · Numéro : ${esc(q.numero)}` : '') + (q.validite ? ` · Validité : ${esc(q.validite)}` : '') : `Le certificat (numéro et date de validité) est communiqué sur simple demande à ${O.email}. Voir aussi la ${ext(q.pageQualite, 'page qualité sur esme.fr')}.`}</p>
   <h2>Ce que la certification garantit</h2>
   <p>Qualiopi est la marque de certification qualité des organismes qui réalisent des actions concourant au développement des compétences. Elle s’appuie sur le référentiel national qualité et ses indicateurs : information du public, conception des prestations, adaptation aux publics, moyens pédagogiques, qualification des intervenants, inscription dans l’environnement professionnel, recueil des appréciations et amélioration continue.</p>
   <h2>Une information claire avant l’inscription</h2>
@@ -135,7 +135,7 @@ module.exports = function (X, Y, Z) {
   <h2>Liens</h2><p>Le site contient des liens vers des sites officiels (France Travail, OPCO, Légifrance…). ${O.nom} n’est pas responsable de leur contenu.</p>
   <h2>Données personnelles et cookies</h2><p>Voir la ${lien('confidentialite/', 'politique de confidentialité')} et la ${lien('cookies/', 'politique cookies')}.</p>`);
   leg('confidentialite/', 'Politique de confidentialité', 'Politique de confidentialité d’ESME Executive Education : données collectées, finalités, durées de conservation, droits.', `
-  <h2>Responsable du traitement</h2><p>${tbc('entité juridique responsable du traitement')}, ${O.siege}. Délégué à la protection des données : ${tbc('contact du DPO')}.</p>
+  <h2>Responsable du traitement</h2><p>ESME (SIREN 852 107 648), ${O.siege}. Délégué à la protection des données / responsable RGPD : 24 rue Pasteur, 94270 Le Kremlin-Bicêtre, téléphone +33 (0)1 44 08 01 40.</p>
   <h2>Données collectées et finalités</h2>
   <div class="tableau-defilant"><table><thead><tr><th scope="col">Formulaire</th><th scope="col">Données</th><th scope="col">Finalité</th><th scope="col">Base légale</th></tr></thead><tbody>
   <tr><td>Contact, rappel</td><td>Identité, coordonnées, profil, message</td><td>Répondre à la demande</td><td>Consentement / mesures précontractuelles</td></tr>

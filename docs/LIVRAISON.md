@@ -67,3 +67,7 @@ Les photos du site (éoliennes, ingénieur et drone, main sur ordinateur, engren
 
 - Les montants de prise en charge : aucun barème OPCO 2027 n’était publié au 17/12/2026. Le simulateur affiche « Montant à confirmer avec votre OPCO » ; dès qu’un OPCO publie ses règles 2027, les saisir dans `data/baremes.json` avec `verifie: true`, la source, la date et `anneeValidite: 2027`.
 - Les références juridiques des articles (Code du travail, AI Act, NIS 2) : Legifrance et EUR-Lex n’étaient pas accessibles pendant la rédaction.
+
+## 7. Données manquantes : formulations neutres (18/12/2026)
+
+À la demande de la cliente, chaque [À COMPLÉTER] est remplacé soit par une donnée trouvée sur esme.fr, dans le catalogue ou dans les CGV, soit par une formulation neutre. Aucun chiffre, nom, date ou engagement n'a été inventé. La liste complète, avec la source de chaque texte, est dans `docs/formulations-neutres.md`. Pour remplacer une formulation par la donnée réelle, modifier `build/neutre.js`. Données sourcées : certificateur Qualiopi PRONÉO, certificat délivré le 20/08/2026 ; Aude Bosvieux, responsable pédagogique & opérations ; responsable du traitement ESME (SIREN 852 107 648) ; coordonnées du DPO ; directeur de la publication.

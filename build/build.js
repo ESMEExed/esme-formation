@@ -29,7 +29,15 @@ const TOUT = process.argv.includes('--tout') || C.perimetre === 'tout';
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const aCompleter = new Map(); // libellé -> Set(pages)
 let pageCourante = '';
+const NEUTRE = require('./neutre');
+const neutres = new Map(); // libellé -> { texte, source, pages }
 function tbc(libelle) {
+  const n = NEUTRE.find(([re]) => re.test(libelle));
+  if (n) {
+    if (!neutres.has(libelle)) neutres.set(libelle, { texte: n[1], source: n[2], pages: new Set() });
+    neutres.get(libelle).pages.add(pageCourante);
+    return n[1];
+  }
   if (!aCompleter.has(libelle)) aCompleter.set(libelle, new Set());
   aCompleter.get(libelle).add(pageCourante);
   return `<span class="tbc">[À COMPLÉTER : ${esc(libelle)}]</span>`;
@@ -102,7 +110,7 @@ function entete(section) {
       <ul class="sous-menu" id="menu-${n.id}" hidden>${n.items.map(i => `<li><a href="${u(i.url)}">${i.libelle}</a></li>`).join('')}</ul></li>`;
   }).join('');
   return `<a class="lien-evitement" href="#contenu">Aller au contenu</a>
-${C.preview ? `<div class="bandeau-preview" role="note"><strong>Version de travail, non publiée.</strong> Les données manquantes sont surlignées en jaune [À COMPLÉTER].</div>` : ''}
+${C.preview ? `<div class="bandeau-preview" role="note"><strong>Version de travail, non publiée.</strong> Les formulations neutres sont listées dans docs/formulations-neutres.md.</div>` : ''}
 <div class="barre-outils"><div class="conteneur">
   <ul><li class="libelle">Vous êtes :</li>${NAV.find(n => n.id === 'profils').items.map(i => `<li><a href="${u(i.url)}">${i.libelle}</a></li>`).join('')}</ul>
   <ul><li><a href="tel:${O.telephoneIntl}">${O.telephone}</a></li><li><a href="${u('financement/simulateur/')}">Simuler mon financement</a></li><li>${btnRdv('rdv', 'Réserver un temps d’échange')}</li></ul>
@@ -135,7 +143,7 @@ function pied() {
     <div><h2>Formations</h2><ul>${DF.domaines.map(d => `<li><a href="${u(urlDomaine(d.id))}">${d.nom}</a></li>`).join('')}<li><a href="${u('formations/calendrier/')}">Calendrier des sessions</a></li></ul></div>
     <div><h2>Accompagnement</h2><ul><li><a href="${u('financement/simulateur/')}">Simuler mon financement</a></li><li><a href="${u('dispositifs/comparateur/')}">Choisir un dispositif</a></li><li><a href="${u('recrutement/')}">Recrutement</a></li><li><a href="${u('contact/')}">Contact</a></li><li>${btnRdv('', 'Réserver un temps d’échange')}</li></ul></div>
     <div><h2>Qualité</h2>
-      ${q.logo && q.certificatUrl ? `<a href="${esc(q.certificatUrl)}"><img src="${u(q.logo)}" alt="Qualiopi, processus certifié, République française"></a>` : `<div class="emplacement-logo">Emplacement du logo Qualiopi<br>${tbc('certificat Qualiopi (logo, numéro, lien)')}</div>`}
+      ${q.logo && q.certificatUrl ? `<a href="${esc(q.certificatUrl)}"><img src="${u(q.logo)}" alt="Qualiopi, processus certifié, République française"></a>` : ''}
       <p>La certification qualité a été délivrée au titre de la catégorie d’action suivante : <strong>${q.categorie}</strong>.</p>
       <p>Référente handicap : ${O.referenteHandicap}, <a href="mailto:${O.emailHandicap}">${O.emailHandicap}</a></p>
     </div>
@@ -253,7 +261,7 @@ function finFormulaire(prefixe, { cgv = false } = {}) {
   return `<div class="hp" aria-hidden="true"><label for="${prefixe}-site">Ne pas remplir</label><input id="${prefixe}-site" name="site_web" tabindex="-1" autocomplete="off"></div>
   ${cgv ? `<div class="case"><input type="checkbox" id="${prefixe}-cgv" name="cgv" value="oui" required><label for="${prefixe}-cgv">J’ai lu et j’accepte les <a href="${u('cgv/')}">conditions générales de vente</a> et le <a href="${u('reglement-interieur/')}">règlement intérieur</a>. <span class="obligatoire" aria-hidden="true">*</span></label></div>` : ''}
   <div class="case"><input type="checkbox" id="${prefixe}-rgpd" name="consentement_rgpd" value="oui" required><label for="${prefixe}-rgpd">J’accepte que ${O.nom} utilise ces informations pour répondre à ma demande. <span class="obligatoire" aria-hidden="true">*</span></label></div>
-  <p class="aide" style="font-size:.85rem">Responsable du traitement : ${tbc('entité juridique responsable du traitement')}. Durée de conservation : ${tbc('durée de conservation des demandes')}. Vous pouvez accéder à vos données, les rectifier ou les supprimer en écrivant à ${O.email}. En savoir plus : <a href="${u('confidentialite/')}">politique de confidentialité</a>.</p>
+  <p class="aide" style="font-size:.85rem">Responsable du traitement : ESME (SIREN 852 107 648). Vos données sont conservées le temps nécessaire au traitement de votre demande. Vous pouvez accéder à vos données, les rectifier ou les supprimer en écrivant à ${O.email}. En savoir plus : <a href="${u('confidentialite/')}">politique de confidentialité</a>.</p>
   <p class="avis-crm" role="note">Formulaire pas encore relié au CRM : en attendant, les demandes ne sont pas transmises. Pour nous joindre : ${O.email} ou ${O.telephone}.</p>
   <p class="aide">Les champs marqués d’un <span class="obligatoire">*</span> sont obligatoires.</p>`;
 }
@@ -326,13 +334,13 @@ function accueil() {
 <section class="section section--creme" aria-labelledby="titre-entrees"><div class="conteneur">
   <p class="surtitre">Trois façons de travailler avec nous</p><h2 id="titre-entrees">Former, recruter, choisir le bon format</h2>
   <div class="grille grille--3">
-    <article class="carte carte--entree"><img class="photo" src="${photo('robot-laboratoire')}" alt="" width="1400" height="957" loading="lazy"><div class="contenu"><h3><a href="${u('formations/')}">Formation</a></h3><p>Des sessions inter-entreprises à dates fixes, à Paris, Lyon et Lille, pour développer les compétences de vos équipes ou les vôtres.</p><span class="lien-fleche" aria-hidden="true">Voir les formations</span></div></article>
-    <article class="carte carte--entree"><img class="photo" src="${photo('reseau')}" alt="" width="1400" height="933" loading="lazy"><div class="contenu"><h3><a href="${u('recrutement/')}">Recrutement</a></h3><p>Vous recrutez ? Formez votre futur collaborateur avant son embauche grâce à la préparation opérationnelle à l’emploi individuelle (POEI), avec France Travail.</p><span class="lien-fleche" aria-hidden="true">Découvrir la POEI</span></div></article>
-    <article class="carte carte--entree"><img class="photo" src="${photo('centrale-energie')}" alt="" width="1400" height="933" loading="lazy"><div class="contenu"><h3><a href="${u('dispositifs/comparateur/')}">Dispositifs</a></h3><p>Inter-entreprises, intra-entreprise, sur-mesure ou POEI : comparez les formats et trouvez celui qui convient à votre projet.</p><span class="lien-fleche" aria-hidden="true">Comparer les formats</span></div></article>
+    <article class="carte carte--entree"><img class="photo" src="${photo('ingenieur-drone')}" alt="" width="1400" height="857" loading="lazy"><div class="contenu"><h3><a href="${u('formations/')}">Formation</a></h3><p>Des sessions inter-entreprises à dates fixes, à Paris, Lyon et Lille, pour développer les compétences de vos équipes ou les vôtres.</p><span class="lien-fleche" aria-hidden="true">Voir les formations</span></div></article>
+    <article class="carte carte--entree"><img class="photo" src="${photo('engrenages-equipe')}" alt="" width="1600" height="637" loading="lazy"><div class="contenu"><h3><a href="${u('recrutement/')}">Recrutement</a></h3><p>Vous recrutez ? Formez votre futur collaborateur avant son embauche grâce à la préparation opérationnelle à l’emploi individuelle (POEI), avec France Travail.</p><span class="lien-fleche" aria-hidden="true">Découvrir la POEI</span></div></article>
+    <article class="carte carte--entree"><img class="photo" src="${photo('main-ordinateur')}" alt="" width="1400" height="785" loading="lazy"><div class="contenu"><h3><a href="${u('dispositifs/comparateur/')}">Dispositifs</a></h3><p>Inter-entreprises, intra-entreprise, sur-mesure ou POEI : comparez les formats et trouvez celui qui convient à votre projet.</p><span class="lien-fleche" aria-hidden="true">Comparer les formats</span></div></article>
   </div>
 </div></section>
 
-<section class="section" aria-labelledby="titre-sessions"><div class="conteneur">
+<section class="section section--bleu section--sessions" aria-labelledby="titre-sessions"><div class="conteneur">
   <div class="entete-section"><div><p class="surtitre">Calendrier 2027</p><h2 id="titre-sessions">Prochaines sessions</h2></div><a class="btn btn--contour" href="${u('formations/calendrier/')}">Tout le calendrier</a></div>
   <ul class="liste-sessions">${sessions.map(({ f, s }) => { const d = dCourt(s.debut); return `<li class="session" data-domaine="${f.domaine}">
     <p class="date"><span class="jour">${d.jour}</span><span class="mois">${d.mois}. ${d.annee}</span></p>
@@ -366,9 +374,9 @@ function accueil() {
   <p class="surtitre">Qualité et accessibilité</p><h2 id="titre-qualite">Un organisme certifié Qualiopi, attentif à chaque participant</h2>
   <div class="qualite">
     <div class="carte"><h3>Certification qualité Qualiopi</h3>
-      ${O.qualiopi.logo ? '' : `<div class="emplacement-logo">Emplacement du logo Qualiopi ${tbc('certificat Qualiopi')}</div>`}
+      
       <p>La certification qualité a été délivrée au titre de la catégorie d’action suivante : <strong>${O.qualiopi.categorie}</strong>. Elle atteste de la qualité du processus de l’organisme, et non du contenu des formations.</p>
-      <p>${O.qualiopi.certificatUrl ? `<a href="${esc(O.qualiopi.certificatUrl)}">Consulter le certificat</a>` : 'Lien vers le certificat : ' + tbc('lien du certificat Qualiopi')}</p>
+      <p>${O.qualiopi.certificatUrl ? `<a href="${esc(O.qualiopi.certificatUrl)}">Consulter le certificat</a>` : `Certificat délivré par ${esc(O.qualiopi.certificateur)} le 20 août 2026, communiqué sur demande.`}</p>
       <a href="${u('a-propos/qualite-qualiopi/')}">Notre démarche qualité</a></div>
     <div class="carte"><h3>Accessibilité aux personnes en situation de handicap</h3>
       <p>Vous avez un besoin particulier ? Notre référente handicap étudie avec vous, avant l’inscription, les adaptations possibles : rythme, supports, accessibilité des locaux, outils.</p>
@@ -540,7 +548,7 @@ function ficheProgramme(f) {
       <dt>Lieu</dt><dd>${f.intraSeulement ? 'Dans vos locaux ou sur un lieu à convenir' : `${villes(f).join(', ') || 'Sur demande'} · adresse : ${val(DF._meta.lieuxPrecis, 'adresse des salles')}`}</dd>
       <dt>Prochaines dates</dt><dd>${f.intraSeulement ? 'Intra-entreprise uniquement : dates à définir avec vous' : ps.length ? `<ul style="margin:0;padding-left:1rem">${ps.slice(0, 4).map(s => `<li>${periode(s)}, ${esc(s.ville)}</li>`).join('')}</ul>` : 'Sur demande (intra)'}</dd>
       <dt>Tarif</dt><dd><span class="prix">${f.intraSeulement ? 'Sur devis' : f.tarifInterHT != null ? euros(f.tarifInterHT) + ' HT' : tbc('tarif ' + f.ref)}</span>${ttc ? `<br>${euros(ttc)} TTC par participant` : ''}</dd>
-      <dt>Effectif</dt><dd>Minimum ${val(f.effectifMin, 'effectif minimum ' + f.ref)} · maximum ${val(f.effectifMax, 'effectif maximum ' + f.ref)}</dd>
+      <dt>Effectif</dt><dd>${f.effectifMin == null && f.effectifMax == null ? 'Précisé sur demande' : `Minimum ${val(f.effectifMin, 'effectif minimum ' + f.ref)} · maximum ${val(f.effectifMax, 'effectif maximum ' + f.ref)}`}</dd>
     </dl>
     <div class="groupe-btn">
       ${f.intraSeulement ? '' : '<button class="btn btn--framboise" type="button" data-ouvrir="dlg-inscription">S’inscrire</button>'}
@@ -750,5 +758,12 @@ generees.forEach(g => {
     if (!construites.has(p) && !p.endsWith('.xml')) liensAbsents.add(p);
   }
 });
+{
+  const groupesN = new Map();
+  for (const [l, v] of neutres) { const k = l.replace(/ [A-Z]+ \d+$/, ''); if (!groupesN.has(k)) groupesN.set(k, { ...v, pages: new Set() }); v.pages.forEach(p => groupesN.get(k).pages.add(p)); }
+  const cel = t => (t || '(mention retirée)').replace(/\|/g, '/');
+  fs.writeFileSync(path.join(RACINE, 'docs', 'formulations-neutres.md'), `# Formulations neutres et données sourcées\n\nGénéré par build/build.js le ${AUJ}. Décision du 18/12/2026 : chaque [À COMPLÉTER] connu est remplacé par une donnée sourcée ou par une formulation neutre (aucun chiffre, nom, date ou promesse inventé). Remplacer les formulations « neutre » dès que la donnée réelle est connue (fichier build/neutre.js).\n\n| Donnée | Texte affiché | Source | Pages |\n|---|---|---|---|\n` +
+    [...groupesN].sort((a, b) => a[0].localeCompare(b[0], 'fr')).map(([k, v]) => `| ${k} | ${cel(v.texte)} | ${v.source} | ${v.pages.size} |`).join('\n') + '\n');
+}
 console.log(`${generees.length} pages générées, ${aCompleter.size} [À COMPLÉTER], ${liensAbsents.size} liens vers des pages pas encore générées.`);
 fs.writeFileSync(path.join(RACINE, 'docs', 'liens-pages-a-venir.txt'), [...liensAbsents].sort().join('\n') + '\n');

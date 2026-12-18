@@ -26,6 +26,6 @@ module.exports = {
     emailHandicap: 'executive-education@esme.fr',
     rdvUrl: 'https://outlook.office.com/bookwithme/user/559d5cd59236414bb052943de7a1533a@esme.fr?anonymous',
     siteEcole: 'https://www.esme.fr',
-    qualiopi: { categorie: 'Actions de formation', certificatUrl: null, numero: null, certificateur: null, validite: null, logo: null },
+    qualiopi: { categorie: 'Actions de formation', certificatUrl: null, numero: null, certificateur: 'PRONÉO', dateDelivrance: '2026-08-20', pageQualite: 'https://www.esme.fr/executive-education/organisme-formation-certifie-qualiopi/', validite: null, logo: null },
   },
 };

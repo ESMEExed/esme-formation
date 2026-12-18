@@ -665,3 +665,90 @@ dialog::backdrop { background: rgba(22, 34, 89, .55); }
 .section--vague::before { z-index: 1; }
 .section--vague > .conteneur { z-index: 2; }
 @media (prefers-reduced-motion: reduce) { .section--vague::after { animation: none; } }
+
+/* ==========================================================
+   Fonds photo avec voile de couleur (18/12/2026)
+   ========================================================== */
+.hero--page, .fiche-entete {
+  --photo-fond: var(--photo, url("../img/photos/reseau.webp"));
+  background:
+    linear-gradient(105deg, rgba(16, 24, 63, .95) 0%, rgba(23, 66, 144, .86) 55%, rgba(61, 39, 110, .74) 100%),
+    var(--photo-fond) center / cover no-repeat;
+  color: #fff;
+}
+.hero--photo::after { display: none; }
+.hero--photo > .conteneur, .fiche-entete.hero--photo > .conteneur { padding-right: 0; }
+.hero--photo { display: block; padding-top: clamp(2rem, 4.5vw, 3.75rem); }
+.hero--page h1, .fiche-entete h1 { color: #fff; }
+.hero--page .chapo, .fiche-entete .chapo, .hero--page p, .fiche-entete p { color: rgba(255, 255, 255, .92); }
+.hero--page a:not(.btn), .fiche-entete a:not(.btn) { color: #fff; text-decoration-color: rgba(255, 255, 255, .6); }
+.hero--page .ariane ol, .hero--page .ariane a, .fiche-entete .ariane ol, .fiche-entete .ariane a { color: rgba(255, 255, 255, .88); }
+.hero--page .ariane a:hover, .fiche-entete .ariane a:hover { color: #fff; }
+.hero--page strong, .fiche-entete strong { color: #fff; }
+.fiche-entete .ref { background: #fff; color: var(--nuit); }
+.hero--page .btn--contour, .fiche-entete .btn--contour { color: #fff; border-color: #fff; background: transparent; }
+.hero--page .btn--contour:hover, .fiche-entete .btn--contour:hover { background: #fff; color: var(--nuit); }
+.hero--page .tbc, .fiche-entete .tbc { color: var(--nuit); }
+.hero--page .picto-domaine { box-shadow: 0 0 0 6px rgba(255, 255, 255, .18); }
+
+/* Sections claires : photo discrète sous un voile clair */
+.section--creme {
+  background:
+    linear-gradient(rgba(244, 246, 251, .93), rgba(232, 237, 247, .95)),
+    url("../img/photos/engrenages-equipe.webp") center / cover no-repeat;
+}
+.section--creme:nth-of-type(even) {
+  background:
+    linear-gradient(rgba(244, 246, 251, .93), rgba(232, 237, 247, .95)),
+    url("../img/photos/robot-laboratoire.webp") center / cover no-repeat;
+}
+
+/* Bandeau bleu : photo sous un voile nuit */
+.section--bleu {
+  background:
+    linear-gradient(110deg, rgba(16, 24, 63, .95), rgba(23, 66, 144, .88)),
+    url("../img/photos/centrale-energie.webp") center / cover no-repeat;
+}
+
+/* Accueil : le haut de page prend aussi une photo voilée */
+.hero--accueil {
+  background:
+    linear-gradient(100deg, rgba(244, 246, 251, .97) 0%, rgba(244, 246, 251, .9) 45%, rgba(209, 217, 232, .75) 100%),
+    url("../img/photos/reseau.webp") center / cover no-repeat;
+}
+
+@media print {
+  .hero--page, .fiche-entete { background: #fff !important; color: var(--nuit) !important; }
+  .hero--page h1, .fiche-entete h1, .hero--page p, .fiche-entete p, .fiche-entete a, .hero--page a { color: var(--nuit) !important; }
+  .fiche-entete .ref { background: var(--bleu) !important; color: #fff !important; }
+}
+.section--bleu { background: linear-gradient(110deg, rgba(16, 24, 63, .95), rgba(23, 66, 144, .86)), var(--fond-photo, url("../img/photos/centrale-energie.webp")) center / cover no-repeat; }
+.section--sessions { --fond-photo: url("../img/photos/ingenieur-drone.webp"); }
+.section--bleu .btn--contour { color: #fff; border-color: #fff; background: transparent; }
+.section--bleu .btn--contour:hover { background: #fff; color: var(--nuit); }
+.section--bleu .session { color: var(--texte); }
+.section--bleu .session a:not(.btn) { color: var(--nuit); }
+.section--bleu .session .btn--contour { color: var(--bleu); border-color: var(--bleu); background: #fff; }
+.section--bleu .session .btn--contour:hover { background: var(--bleu); color: #fff; }
+
+/* Correction 18/12/2026 : pas de photo hors sujet. Photo seulement sur les pages de domaine
+   et les fiches (photo du domaine) ; ailleurs, couleur de la charte. */
+.hero--page:not(.hero--photo), .fiche-entete:not(.hero--photo) {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(168, 121, 180, .35), transparent 45%),
+    radial-gradient(circle at 10% 110%, rgba(23, 66, 144, .9), transparent 55%),
+    linear-gradient(105deg, var(--nuit-profond) 0%, var(--nuit) 45%, var(--bleu) 100%);
+}
+.section--creme, .section--creme:nth-of-type(even) {
+  background: linear-gradient(180deg, #eef2f9 0%, var(--gris-bleu) 160%);
+}
+.section--bleu {
+  background:
+    radial-gradient(circle at 90% 10%, rgba(168, 121, 180, .3), transparent 45%),
+    linear-gradient(110deg, var(--nuit-profond), var(--bleu));
+}
+.hero--accueil {
+  background:
+    radial-gradient(circle at 80% 30%, rgba(209, 217, 232, .9), transparent 55%),
+    linear-gradient(180deg, #fff 0%, #e6ecf6 100%);
+}

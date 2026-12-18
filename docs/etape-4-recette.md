@@ -24,7 +24,7 @@ Générée le 2026-12-18 par `node build/recette.js` sur 108 pages. Contrôles e
 - ✅ Ancres (#…) : 0 cible(s) introuvable(s)
 - ✅ Sitemap : 97 URL ; 11 pages volontairement exclues (404 et articles en brouillon) ; 0 page indexable absente 
 
-Domaines externes cités (nombre de liens) : outlook.office.com (357), www.esme.fr (115), executive-education.esme.fr (108), www.francetravail.fr (9), www.legifrance.gouv.fr (7), www.akto.fr (4), www.francecompetences.fr (3), www.opco2i.fr (2), www.constructys.fr (2), travail-emploi.gouv.fr (2), eur-lex.europa.eu (2), www.ademe.fr (2), www.afdas.com (1), www.opco-atlas.fr (1), www.ocapiat.fr (1), www.opcoep.fr (1), www.opcomobilites.fr (1), www.opco-sante.fr (1), www.uniformation.fr (1), www.lopcommerce.com (1), www.moncompteformation.gouv.fr (1), cyber.gouv.fr (1), digital-strategy.ec.europa.eu (1), www.cnil.fr (1), www.economie.gouv.fr (1), www.ecologie.gouv.fr (1), www.rte-france.com (1)
+Domaines externes cités (nombre de liens) : outlook.office.com (357), www.esme.fr (116), executive-education.esme.fr (108), www.francetravail.fr (9), www.legifrance.gouv.fr (7), www.akto.fr (4), www.francecompetences.fr (3), www.opco2i.fr (2), www.constructys.fr (2), travail-emploi.gouv.fr (2), eur-lex.europa.eu (2), www.ademe.fr (2), www.afdas.com (1), www.opco-atlas.fr (1), www.ocapiat.fr (1), www.opcoep.fr (1), www.opcomobilites.fr (1), www.opco-sante.fr (1), www.uniformation.fr (1), www.lopcommerce.com (1), www.moncompteformation.gouv.fr (1), cyber.gouv.fr (1), digital-strategy.ec.europa.eu (1), www.cnil.fr (1), www.economie.gouv.fr (1), www.ecologie.gouv.fr (1), www.rte-france.com (1)
 
 ## 3. Filtres du catalogue (/formations/)
 
