@@ -65,8 +65,22 @@ const PHOTO_DOMAINE = { 'energies-services': 'eoliennes-solaire', industrie: 'in
 const PHOTO_SOUS = {
   'Smart grids - ENR': 'smart-grid-eoliennes', 'Réseaux et infrastructures': 'reseaux-ingenieure', 'Efficacité énergétique': 'batiment-ville-verte', Datacenter: 'datacenter-ecrans',
   'Fabrication additive': 'conception-3d',
-  'Intelligence artificielle': 'ia-interface', 'Cybersécurité': 'cyber-bouclier',
+  'Intelligence artificielle': 'ia-interface', 'Cybersécurité': 'cyber-protection',
   Leadership: 'leadership-groupe', Intrapreneuriat: 'intrapreneuriat-atelier', 'Management de projets complexes': 'projet-planning', 'Stratégie': 'strategie-codir', 'Soft skills': 'soft-skills-echange',
+};
+/* Une photo par page de contenu, accordée à son sujet (les pages légales et les outils restent sur fond de couleur) */
+const PHOTO_PAGE = {
+  'formations/': 'formations-labo', 'recrutement/': 'poei-tutorat',
+  'dispositifs/': 'dispositifs-conseil', 'dispositifs/comparateur/': 'formats-equipe', 'dispositifs/inter-entreprises/': 'soft-skills-echange',
+  'dispositifs/intra-entreprise/': 'intra-equipe', 'dispositifs/sur-mesure/': 'intrapreneuriat-atelier', 'dispositifs/poei/': 'poei-tutorat',
+  'financement/': 'financement-dossier', 'financement/opco/': 'opco-tablette', 'financement/france-travail/': 'projet-echange',
+  'financement/plan-de-developpement-des-competences/': 'competences-equipe',
+  'a-propos/': 'engrenages-equipe', 'a-propos/qui-sommes-nous/': 'campus-esme', 'a-propos/pedagogie/': 'pratique-atelier', 'a-propos/formateurs/': 'leadership-groupe',
+  'a-propos/qualite-qualiopi/': 'qualite-validation', 'a-propos/partenaires/': 'partenariat',
+  'contact/': 'equipe-bureau',
+  'ressources/': 'ressources-reseau', 'ressources/guides/': 'guide-plans', 'ressources/observatoire-ingenieur/': 'ingenieur-industrie', 'ressources/webinaires/': 'webinaire-ecrans',
+  'vous-etes/': 'profils-groupe', 'vous-etes/entreprise-rh/': 'dispositifs-conseil', 'vous-etes/manager/': 'strategie-codir', 'vous-etes/salarie/': 'salarie-poste',
+  'vous-etes/demandeur-emploi/': 'poei-binome', 'vous-etes/independant-particulier/': 'independant-industrie',
 };
 /* Une photo par article, accordée à son sujet */
 const PHOTO_ARTICLE = {
@@ -729,7 +743,7 @@ function pageArticle(a) {
 }
 
 /* ---------- Génération ---------- */
-const ctx = { PHOTO_ARTICLE, photo, articleVisible, C, O, DF, DA, DB, TVA, AUJ, esc, tbc, val, u, abs, euros, MOIS, dLong, dCourt, periode, heuresTxt, joursTxt, domaine, urlDomaine, urlFiche, urlArticle, prochaines, villes, nomPdf,
+const ctx = { PHOTO_ARTICLE, PHOTO_PAGE, styleNom, photo, articleVisible, C, O, DF, DA, DB, TVA, AUJ, esc, tbc, val, u, abs, euros, MOIS, dLong, dCourt, periode, heuresTxt, joursTxt, domaine, urlDomaine, urlFiche, urlArticle, prochaines, villes, nomPdf,
   btnRdv, ariane, ldAriane, page, indexRecherche, formRecherche, prixHT, carteFormation, champs, finFormulaire, formulaireContact, faqHtml, ldFaq, OPT_PROFIL, LEGAL, NAV,
   setPage: p => { pageCourante = p; } };
 accueil();

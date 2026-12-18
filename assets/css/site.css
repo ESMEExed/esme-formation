@@ -761,3 +761,31 @@ dialog::backdrop { background: rgba(22, 34, 89, .55); }
 }
 .carte--entree .illustration { display: block; height: auto; font-family: inherit; border-bottom: 1px solid var(--trait); }
 .carte--entree:hover .illustration { transform: scale(1.03); }
+
+/* ==========================================================
+   Photos d'en-tête visibles (18/12/2026) : le voile reste dense côté texte
+   et s'éclaircit vers la droite ; léger zoom lent sur la photo.
+   ========================================================== */
+.hero--page.hero--photo, .fiche-entete.hero--photo { position: relative; isolation: isolate; overflow: hidden; background: var(--nuit-profond); }
+.hero--photo::after {
+  content: ""; display: block; position: absolute; inset: 0; z-index: -1; width: auto; height: auto; margin: 0; clip-path: none;
+  background:
+    linear-gradient(100deg, rgba(16, 24, 63, .96) 0%, rgba(22, 34, 89, .9) 38%, rgba(23, 66, 144, .55) 62%, rgba(61, 39, 110, .18) 100%),
+    var(--photo) center / cover no-repeat;
+  transform-origin: 70% 50%;
+  animation: photo-zoom 26s ease-in-out infinite alternate;
+}
+@keyframes photo-zoom { from { transform: scale(1); } to { transform: scale(1.08); } }
+@media (max-width: 900px) {
+  .hero--photo::after { background: linear-gradient(180deg, rgba(16, 24, 63, .9) 0%, rgba(22, 34, 89, .82) 100%), var(--photo) center / cover no-repeat; }
+}
+/* Photos des cartes et des bandeaux : léger zoom au survol */
+.carte--illustree { overflow: hidden; }
+.carte--illustree .photo, .sous-entete .photo { transition: transform .5s ease; }
+.carte--illustree:hover .photo { transform: scale(1.05); }
+.sous-entete:hover .photo { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) {
+  .hero--photo::after { animation: none; }
+  .carte--illustree .photo, .sous-entete .photo { transition: none; transform: none !important; }
+}
+

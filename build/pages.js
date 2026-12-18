@@ -24,7 +24,7 @@ module.exports = function (X) {
     setPage('/' + chemin);
     const fil = ar || [['Accueil', ''], [h1, chemin]];
     const html = `
-<section class="hero hero--page trame"><div class="conteneur">${ariane(fil)}
+<section class="hero hero--page ${X.PHOTO_PAGE[chemin] ? 'hero--photo' : 'trame'}"${X.styleNom(X.PHOTO_PAGE[chemin])}><div class="conteneur">${ariane(fil)}
   <h1>${h1}</h1>${chapo ? `\n  <p class="chapo">${chapo}</p>` : ''}
 </div></section>
 <div class="section"><div class="conteneur${large ? '' : ' contenu-texte'}">
