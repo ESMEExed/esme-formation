@@ -251,13 +251,6 @@ a.btn:hover::after { transform: translateX(3px); }
 .carte--entree .photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .carte--entree .contenu { padding: 1.3rem 1.4rem 1.5rem; display: flex; flex-direction: column; gap: .55rem; flex: 1; }
 .carte--entree h3 { font-size: 1.25rem; }
-/* Cartes d'article illustrées : photo en tête, bord à bord */
-.carte--illustree .photo { display: block; width: calc(100% + 2 * clamp(1.25rem, 2.2vw, 1.6rem)); max-width: none; margin: calc(-1 * clamp(1.25rem, 2.2vw, 1.6rem)) calc(-1 * clamp(1.25rem, 2.2vw, 1.6rem)) .4rem; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--rayon) var(--rayon) 0 0; }
-/* En-tête de sous-domaine (pages domaine) : bandeau photo + titre */
-.sous-entete { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.25rem; }
-.sous-entete .photo { flex: 0 0 auto; width: clamp(140px, 18vw, 220px); aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--rayon-s); box-shadow: var(--ombre-s); }
-.sous-entete h2 { margin: 0; }
-@media (max-width: 600px) { .sous-entete { flex-direction: column; align-items: flex-start; gap: .75rem; } .sous-entete .photo { width: 100%; aspect-ratio: 21 / 9; } }
 .carte--entree p { color: var(--texte-doux); margin: 0; }
 .carte--entree .lien-fleche { margin-top: auto; padding-top: .5rem; }
 
@@ -759,36 +752,7 @@ dialog::backdrop { background: rgba(22, 34, 89, .55); }
     radial-gradient(circle at 80% 30%, rgba(209, 217, 232, .9), transparent 55%),
     linear-gradient(180deg, #fff 0%, #e6ecf6 100%);
 }
-.carte--entree .illustration { display: block; height: auto; font-family: inherit; border-bottom: 1px solid var(--trait); }
 .carte--entree:hover .illustration { transform: scale(1.03); }
-
-/* ==========================================================
-   Photos d'en-tête visibles (18/12/2026) : le voile reste dense côté texte
-   et s'éclaircit vers la droite ; léger zoom lent sur la photo.
-   ========================================================== */
-.hero--page.hero--photo, .fiche-entete.hero--photo { position: relative; isolation: isolate; overflow: hidden; background: var(--nuit-profond); }
-.hero--photo::after {
-  content: ""; display: block; position: absolute; inset: 0; z-index: -1; width: auto; height: auto; margin: 0; clip-path: none;
-  background:
-    linear-gradient(100deg, rgba(16, 24, 63, .96) 0%, rgba(22, 34, 89, .9) 38%, rgba(23, 66, 144, .55) 62%, rgba(61, 39, 110, .18) 100%),
-    var(--photo) var(--photo-pos, center) / cover no-repeat;
-  transform-origin: 70% 50%;
-  animation: photo-apparition 1.4s ease-out both, photo-zoom 26s ease-in-out 1.4s infinite alternate;
-}
-@keyframes photo-apparition { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: scale(1); } }
-@keyframes photo-zoom { from { transform: scale(1); } to { transform: scale(1.08); } }
-@media (max-width: 900px) {
-  .hero--photo::after { background: linear-gradient(180deg, rgba(16, 24, 63, .9) 0%, rgba(22, 34, 89, .82) 100%), var(--photo) var(--photo-pos, center) / cover no-repeat; }
-}
-/* Photos des cartes et des bandeaux : léger zoom au survol */
-.carte--illustree { overflow: hidden; }
-.carte--illustree .photo, .sous-entete .photo { transition: transform .5s ease, filter .5s ease; }
-.carte--illustree .photo, .sous-entete .photo { filter: saturate(.85) contrast(.97); }
-.carte--illustree:hover .photo { transform: scale(1.05); filter: saturate(1.05) contrast(1); }
-.sous-entete:hover .photo { filter: saturate(1.05) contrast(1); }
-.sous-entete:hover .photo { transform: scale(1.04); }
-@media (prefers-reduced-motion: reduce) {
-  .hero--photo::after { animation: none; }
-  .carte--illustree .photo, .sous-entete .photo { transition: none; transform: none !important; }
-}
-
+/* Cartes d'entrée sans image (18/12/2026) */
+.carte--entree .contenu { padding-top: 1.8rem; }
+.carte--entree .contenu::before { transform: none; height: 6px; }
