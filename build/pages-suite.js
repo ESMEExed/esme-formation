@@ -182,8 +182,8 @@ module.exports = function (X, Y) {
     <button class="btn btn--contour btn--petit" type="button" data-reinitialiser>Réinitialiser</button></div>
   <p class="resultats-compte" role="status" aria-live="polite"></p><p class="aucun-resultat" hidden>Aucun article ne correspond à votre recherche.</p>
   <ul class="liste-categories" aria-label="Catégories">${cats.map(c => `<li><span class="badge">${esc(c)}</span> ${articlesVisibles.filter(a => a.categorie === c).length}</li>`).join('')}</ul>
-  <div class="grille grille--3">${articlesVisibles.sort((a, b) => (b.date || '').localeCompare(a.date || '')).map(a => `<article class="carte${X.PHOTO_ARTICLE[a.slug] ? ' carte--illustree' : ''}" data-formation data-cle="${esc(a.titre + ' ' + a.resume + ' ' + a.categorie)}" data-sous="${esc(a.categorie)}">
-    ${X.PHOTO_ARTICLE[a.slug] ? `<img class="photo" src="${X.photo(X.PHOTO_ARTICLE[a.slug] + '-800')}" alt="" width="800" height="450" loading="lazy">` : ''}<p class="badges"><span class="badge">${esc(a.categorie)}</span>${a.statut === 'brouillon' ? '<span class="badge badge--brouillon">Brouillon</span>' : ''}</p>
+  <div class="grille grille--3">${articlesVisibles.sort((a, b) => (b.date || '').localeCompare(a.date || '')).map(a => `<article class="carte" data-formation data-cle="${esc(a.titre + ' ' + a.resume + ' ' + a.categorie)}" data-sous="${esc(a.categorie)}">
+    <p class="badges"><span class="badge">${esc(a.categorie)}</span>${a.statut === 'brouillon' ? '<span class="badge badge--brouillon">Brouillon</span>' : ''}</p>
     <h2 style="font-size:1.15rem;margin:0">${lien(urlArticle(a), esc(a.titre))}</h2><p>${esc(a.resume)}</p><p class="aide" style="font-size:.88rem">${a.date ? dLong(a.date) : ''}</p></article>`).join('')}</div>` });
 
   simple({ chemin: 'ressources/webinaires/', h1: 'Webinaires', chapo: 'Des rendez-vous en ligne sur les compétences et la formation.', section: 'ressources',
