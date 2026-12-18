@@ -101,7 +101,7 @@ module.exports = function (X, Y) {
   <h2>La POEI, quand une entreprise recrute</h2>
   <p>La préparation opérationnelle à l’emploi individuelle finance une formation avant l’embauche d’un demandeur d’emploi sur un poste identifié. Elle se monte entre l’entreprise, le candidat et France Travail ; l’OPCO de l’entreprise peut cofinancer.</p>
   ${conditionsPOEI()}
-  <p>${lien('formation-et-recrutement/', 'Tout savoir sur la POEI')} · ${ext(sourceFT(poeiFT), 'Conditions sur francetravail.fr')}</p>
+  <p>${lien('recrutement/', 'Tout savoir sur la POEI')} · ${ext(sourceFT(poeiFT), 'Conditions sur francetravail.fr')}</p>
   <h2>L’aide individuelle à la formation (AIF)</h2>
   <p>L’AIF peut être étudiée avec votre conseiller France Travail lorsque la formation sert votre projet de retour à l’emploi. Elle n’est pas automatique : elle dépend de l’analyse de votre projet par France Travail.</p>
   ${conditionsAIF()}
@@ -124,7 +124,7 @@ module.exports = function (X, Y) {
       chapo: 'Former vos équipes aux compétences techniques et managériales de vos projets : en inter-entreprises, en intra-entreprise ou sur-mesure.',
       blocs: [['Construire votre plan de formation', `Nous vous aidons à traduire vos projets (nouvelle technologie, réorganisation, nouveaux marchés) en besoins de compétences, puis en parcours. ${lienArticle('construire-son-plan-de-developpement-des-competences-2027')}.`],
         ['Choisir le bon format', `Inter-entreprises pour quelques personnes, intra-entreprise pour un groupe, sur-mesure pour un projet spécifique. ${lien('dispositifs/comparateur/', 'Comparer les dispositifs')}.`],
-        ['Recruter et former', `Vous ne trouvez pas le profil exact ? La POEI permet de former un demandeur d’emploi avant son embauche. ${lien('formation-et-recrutement/', 'Formation et recrutement')}.`],
+        ['Recruter et former', `Vous ne trouvez pas le profil exact ? La POEI permet de former un demandeur d’emploi avant son embauche. ${lien('recrutement/', 'Recrutement')}.`],
         ['Financer', `Moins de 50 salariés : votre OPCO peut participer, selon ses critères. ${lien('financement/simulateur/', 'Simuler mon financement')}.`],
         ['Suivre la qualité', 'Convention, convocations, feuilles d’émargement, évaluation des acquis, satisfaction à chaud et à froid, certificat de réalisation : vous disposez des justificatifs attendus par les financeurs.']],
       refs: ['IA 100', 'PROJ 100', 'CYB 100'] },
@@ -143,10 +143,10 @@ module.exports = function (X, Y) {
       refs: ['IA 300', 'SOFT 110', 'PV 100'] },
     { id: 'demandeur-emploi', nom: 'Demandeur d’emploi', h1: 'Vous êtes demandeur d’emploi',
       chapo: 'Une formation courte peut vous aider à accéder à un poste. Les financements dépendent de votre situation : avec ou sans promesse d’embauche.',
-      blocs: [['Une entreprise vous propose un poste', `La POEI peut financer une formation avant votre embauche, avec France Travail. ${lien('formation-et-recrutement/', 'La POEI')}.`],
+      blocs: [['Une entreprise vous propose un poste', `La POEI peut financer une formation avant votre embauche, avec France Travail. ${lien('recrutement/', 'La POEI')}.`],
         ['Vous n’avez pas encore d’employeur', `Une aide individuelle à la formation peut être étudiée avec votre conseiller France Travail. Elle n’est jamais automatique. ${lien('financement/france-travail/', 'France Travail')}.`],
         ['Et le CPF ?', nonMob],
-        ['Être accompagné', `Écrivez-nous via le formulaire « Je cherche un emploi » : nous vous indiquons les formations utiles à votre projet. ${lien('formation-et-recrutement/#je-cherche', 'Je cherche un emploi')}.`]],
+        ['Être accompagné', `Écrivez-nous via le formulaire « Je cherche un emploi » : nous vous indiquons les formations utiles à votre projet. ${lien('recrutement/#je-cherche', 'Je cherche un emploi')}.`]],
       refs: ['PV 100', 'HT 100', 'IA 300'] },
     { id: 'independant-particulier', nom: 'Indépendant ou particulier', h1: 'Vous êtes indépendant ou particulier',
       chapo: 'Inscrivez-vous sur une session inter-entreprises. Les indépendants peuvent solliciter leur fonds d’assurance formation.',

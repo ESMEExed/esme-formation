@@ -132,10 +132,10 @@ ${faq ? `<section class="section section--creme" aria-labelledby="titre-faq-page
     <li><strong>Le financement</strong> par France Travail est décidé sur dossier, à partir du plan de formation et du devis : aucun montant n’est fixé à l’avance. L’OPCO de l’entreprise peut cofinancer selon la branche.</li>
   </ul>
   <p class="aide">Conditions relevées sur francetravail.fr le ${poeiFT.dateVerification.split('-').reverse().join('/')}. Seule la décision de France Travail fait foi.</p>` : '';
-  simple({ chemin: 'formation-et-recrutement/', h1: 'Formation et recrutement : la POEI', titre: 'Former avant d’embaucher avec la POEI',
+  simple({ chemin: 'recrutement/', h1: 'Recrutement : la POEI', titre: 'Former avant d’embaucher avec la POEI',
     chapo: 'Vous recrutez et ne trouvez pas le profil exact ? La préparation opérationnelle à l’emploi individuelle (POEI) permet de former un demandeur d’emploi aux compétences du poste avant son embauche, avec France Travail.',
     description: 'POEI : former un demandeur d’emploi avant son embauche. Principe, étapes, avantages pour l’entreprise et le candidat, financement par France Travail et l’OPCO.',
-    section: 'recrutement', ar: [['Accueil', ''], ['Formation et recrutement', 'formation-et-recrutement/']], large: true,
+    section: 'recrutement', ar: [['Accueil', ''], ['Recrutement', 'recrutement/']], large: true,
     faq: [
       { q: 'Qui peut bénéficier de la POEI ?', r: `Un demandeur d’emploi inscrit à France Travail, à qui une entreprise propose un emploi après la formation. Les conditions précises (type et durée du contrat, durée de formation) sont fixées par France Travail : ${ext(sourceFT(poeiFT), 'consultez francetravail.fr')}.` },
       { q: 'La POEI garantit-elle l’embauche ?', r: 'L’entreprise s’engage à proposer le poste au candidat qui a suivi la formation dans les conditions prévues avec France Travail. Nous ne garantissons aucune embauche : la décision appartient à l’entreprise.' },
@@ -206,7 +206,7 @@ ${faq ? `<section class="section section--creme" aria-labelledby="titre-faq-page
       deroule: ['L’entreprise dépose son offre auprès de France Travail.', 'Le candidat est identifié ; le parcours de formation est construit avec nous.', 'Le dossier POEI est validé par France Travail avant l’entrée en formation (cofinancement OPCO éventuel).', 'Formation, évaluation des acquis, documents de fin de formation.', 'Embauche dans les conditions convenues avec France Travail.'],
       fin: 'Financement par France Travail selon ses règles, avec un cofinancement possible de l’OPCO de l’entreprise. Aucun montant n’est garanti avant l’accord des financeurs.',
       delais: 'Le dossier doit être validé avant le début de la formation. Démarrez dès que le poste est identifié.',
-      cta: btn('formation-et-recrutement/', 'Tout savoir sur la POEI') + btn('formation-et-recrutement/#je-recrute', 'Je recrute', 'btn btn--contour') },
+      cta: btn('recrutement/', 'Tout savoir sur la POEI') + btn('recrutement/#je-recrute', 'Je recrute', 'btn btn--contour') },
   ];
   const dlgDevisGeneral = `<dialog id="dlg-devis-general" aria-labelledby="dlg-dg-titre"><div class="dialogue-entete"><h2 id="dlg-dg-titre">Demander un devis</h2><button class="fermer" type="button">Fermer</button></div>
 <div class="dialogue-corps"><form data-formulaire="devis">

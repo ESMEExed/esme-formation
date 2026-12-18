@@ -516,3 +516,109 @@ dialog::backdrop { background: rgba(22, 34, 89, .55); }
 .liste-categories { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: 0 0 1.5rem; }
 .plan-site ul { margin: .3rem 0 .8rem; }
 .section--bleu .chapo { color: rgba(255,255,255,.9); }
+
+/* ------------------------------------------------------------------
+   Animations, interactivité et couleur (décembre 2026)
+   Toutes les animations sont coupées si l'utilisateur a demandé moins de mouvement.
+   ------------------------------------------------------------------ */
+@keyframes flotter { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes tourner { to { transform: rotate(360deg); } }
+@keyframes pulser { 0%, 100% { transform: scale(1); opacity: .9; } 50% { transform: scale(1.08); opacity: 1; } }
+@keyframes deriver { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(40px, -30px) scale(1.12); } 100% { transform: translate(0, 0) scale(1); } }
+@keyframes vague { from { background-position: 0% 40%; } to { background-position: 100% 40%; } }
+@keyframes degrade-anime { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+/* Bandeau d'accueil : halos de couleur qui dérivent */
+.hero--accueil::before, .hero--accueil::after { content: ""; position: absolute; border-radius: 50%; filter: blur(60px); pointer-events: none; z-index: 0; }
+.hero--accueil::before { width: 420px; height: 420px; background: rgba(235, 99, 160, .28); right: 8%; top: -120px; animation: deriver 14s ease-in-out infinite; }
+.hero--accueil::after { width: 360px; height: 360px; background: rgba(168, 121, 180, .32); left: -120px; bottom: -140px; animation: deriver 18s ease-in-out infinite reverse; }
+.hero--accueil h1 em { background: linear-gradient(90deg, var(--bleu), var(--violet), var(--framboise), var(--bleu)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: var(--bleu); -webkit-text-fill-color: transparent; animation: degrade-anime 8s ease-in-out infinite; }
+.hero-visuel { transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out; }
+.hero-visuel .photo { animation: flotter 7s ease-in-out infinite; }
+.hero-visuel .atome { animation: tourner 40s linear infinite; }
+.hero-visuel .vignette { animation: flotter 6s ease-in-out infinite reverse; border-left: 5px solid var(--framboise); }
+.hero-visuel::before { content: ""; position: absolute; inset: 8% 4% -4% 10%; background: var(--degrade); border-radius: var(--rayon-l); clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%); transform: translate(18px, 18px); opacity: .9; }
+
+/* Surtitres et filets en dégradé */
+.surtitre::before { width: 1.8rem; background: linear-gradient(90deg, var(--framboise), var(--mauve)); }
+
+/* Boutons : reflet au survol */
+.btn { position: relative; overflow: hidden; }
+.btn::before { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent); transform: skewX(-20deg); transition: left .5s ease; pointer-events: none; }
+.btn:hover::before { left: 130%; }
+.btn--bleu { background: linear-gradient(100deg, var(--bleu), var(--violet)); }
+.btn--bleu:hover { background: linear-gradient(100deg, var(--nuit), var(--violet)); }
+
+/* Tuiles des domaines : couleur propre à chaque domaine + inclinaison 3D au survol */
+.carte--domaine { --teinte: 23, 66, 144; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .2s ease-out, box-shadow .3s ease; }
+.carte--domaine[data-domaine="industrie"] { --teinte: 61, 39, 110; }
+.carte--domaine[data-domaine="numerique"] { --teinte: 106, 43, 98; }
+.carte--domaine[data-domaine="management-transformation"] { --teinte: 22, 34, 89; }
+.carte--domaine::before { background: linear-gradient(180deg, rgba(var(--teinte), 0) 0%, rgba(var(--teinte), .45) 28%, rgba(var(--teinte), .92) 52%, rgba(16, 24, 63, .97) 100%); }
+.carte--domaine::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: linear-gradient(90deg, var(--framboise), var(--mauve), var(--rose)); z-index: 3; transform: scaleX(0); transform-origin: left; transition: transform .35s ease; }
+.carte--domaine:hover::after, .carte--domaine:focus-within::after { transform: none; }
+.carte--domaine:hover { box-shadow: 0 30px 60px -25px rgba(var(--teinte), .9); }
+.carte--domaine .picto { transition: transform .4s ease; }
+.carte--domaine:hover .picto { transform: rotate(-8deg) scale(1.12); }
+.carte--domaine li { transition: background-color .2s ease; }
+.carte--domaine:hover li { background: rgba(235, 99, 160, .3); }
+
+/* Cartes d'entrée : zoom de la photo, filet coloré */
+.carte--entree .photo { transition: transform .6s ease; }
+.carte--entree { overflow: hidden; }
+.carte--entree:hover .photo { transform: scale(1.06); }
+.carte--entree .contenu { position: relative; background: #fff; }
+.carte--entree .contenu::before { content: ""; position: absolute; left: 0; top: 0; height: 4px; width: 100%; background: var(--degrade); transform: scaleX(.18); transform-origin: left; transition: transform .4s ease; }
+.carte--entree:hover .contenu::before { transform: none; }
+.grille .carte--entree:nth-child(2) .contenu::before { background: linear-gradient(90deg, var(--framboise), var(--mauve)); }
+.grille .carte--entree:nth-child(3) .contenu::before { background: linear-gradient(90deg, var(--violet), var(--prune)); }
+
+/* Cartes formation : fond teinté au survol */
+.carte--formation { background: linear-gradient(180deg, #fff 60%, #fff 100%); }
+.carte--formation:hover { background: linear-gradient(180deg, #fff 0%, var(--fond) 100%); }
+.carte--formation .ref { transition: background-color .2s ease, color .2s ease; }
+.carte--formation:hover .ref { background: var(--bleu); color: #fff; }
+.carte--formation[data-domaine="industrie"]:hover .ref { background: var(--violet); }
+.carte--formation[data-domaine="numerique"]:hover .ref { background: var(--prune); }
+.carte--formation[data-domaine="management-transformation"]:hover .ref { background: var(--nuit); }
+
+/* Sessions : date colorée selon le domaine */
+.session .date { background: var(--bleu); color: #fff; transition: transform .25s ease; }
+.session .date .mois { color: rgba(255,255,255,.88); }
+.session[data-domaine="industrie"] .date { background: var(--violet); }
+.session[data-domaine="numerique"] .date { background: var(--prune); }
+.session[data-domaine="management-transformation"] .date { background: var(--nuit); }
+.session:hover .date { transform: scale(1.06) rotate(-2deg); }
+.session:hover { border-color: var(--framboise); }
+
+/* Bloc simulateur : la vague ondule */
+.section--vague { background-size: 160% auto; animation: vague 30s ease-in-out infinite alternate; }
+.etapes-courtes li { transition: background-color .2s ease, transform .2s ease; }
+.etapes-courtes li:hover { background: var(--fond); transform: translateX(6px); }
+
+/* Chiffres clés : bandeau en dégradé de la charte */
+.section--degrade { background: linear-gradient(120deg, var(--nuit) 0%, var(--bleu) 35%, var(--violet) 70%, var(--prune) 100%); background-size: 200% 200%; animation: degrade-anime 16s ease-in-out infinite; color: #fff; position: relative; overflow: hidden; }
+.section--degrade::before { content: ""; position: absolute; width: 480px; height: 480px; border-radius: 50%; background: rgba(235, 99, 160, .25); filter: blur(70px); right: -120px; top: -160px; animation: deriver 16s ease-in-out infinite; pointer-events: none; }
+.section--degrade > .conteneur { position: relative; }
+.section--degrade h2 { color: #fff; }
+.section--degrade .surtitre { color: var(--rose); }
+.section--degrade .fait { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.2); color: #fff; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: transform .25s ease, background-color .25s ease; }
+.section--degrade .fait:hover { transform: translateY(-6px); background: rgba(255,255,255,.14); }
+.section--degrade .fait .valeur { background: none; -webkit-text-fill-color: currentColor; color: #fff; }
+.section--degrade .fait .valeur::after { content: ""; display: block; width: 2.4rem; height: 4px; border-radius: 4px; background: var(--framboise); margin-top: .8rem; }
+.section--degrade .fait .source { color: rgba(255,255,255,.85); }
+.section--degrade .tbc { color: var(--nuit); }
+
+/* Bandeaux des pages : photo animée */
+.hero--photo::after { transition: transform .6s ease; animation: flotter 9s ease-in-out infinite; }
+
+/* Apparition au défilement (uniquement si JavaScript actif et mouvement autorisé) */
+.anime .revele { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--delai, 0s); }
+.anime .revele.visible { opacity: 1; transform: none; }
+.anime .carte--domaine.revele.visible { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero--accueil::before, .hero--accueil::after, .section--degrade::before { animation: none; }
+  .carte--domaine, .hero-visuel { transform: none !important; }
+}
+@media print { .anime .revele { opacity: 1 !important; transform: none !important; transition: none !important; } *, *::before, *::after { animation: none !important; } }

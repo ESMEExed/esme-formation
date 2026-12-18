@@ -75,8 +75,8 @@ const NAV = [
   { libelle: 'Formations', id: 'formations', items: [
     ...DF.domaines.map(d => ({ libelle: d.nom, url: urlDomaine(d.id) })),
     { libelle: 'Toutes les formations', url: 'formations/' }, { libelle: 'Calendrier des sessions', url: 'formations/calendrier/' }, { libelle: 'Catalogue PDF', url: 'formations/catalogue-pdf/' }] },
-  { libelle: 'Formation et recrutement', id: 'recrutement', items: [
-    { libelle: 'La POEI en bref', url: 'formation-et-recrutement/' }, { libelle: 'Je recrute', url: 'formation-et-recrutement/#je-recrute' }, { libelle: 'Je cherche un emploi', url: 'formation-et-recrutement/#je-cherche' }] },
+  { libelle: 'Recrutement', id: 'recrutement', items: [
+    { libelle: 'La POEI en bref', url: 'recrutement/' }, { libelle: 'Je recrute', url: 'recrutement/#je-recrute' }, { libelle: 'Je cherche un emploi', url: 'recrutement/#je-cherche' }] },
   { libelle: 'Dispositifs', id: 'dispositifs', items: [
     { libelle: 'Inter-entreprises', url: 'dispositifs/inter-entreprises/' }, { libelle: 'Intra-entreprise', url: 'dispositifs/intra-entreprise/' }, { libelle: 'Sur-mesure', url: 'dispositifs/sur-mesure/' }, { libelle: 'POEI', url: 'dispositifs/poei/' }, { libelle: 'Comparer les dispositifs', url: 'dispositifs/comparateur/' }] },
   { libelle: 'Financement', id: 'financement', items: [
@@ -133,7 +133,7 @@ function pied() {
       <p><a href="mailto:${O.email}">${O.email}</a><br><a href="tel:${O.telephoneIntl}">${O.telephone}</a></p>
     </div>
     <div><h2>Formations</h2><ul>${DF.domaines.map(d => `<li><a href="${u(urlDomaine(d.id))}">${d.nom}</a></li>`).join('')}<li><a href="${u('formations/calendrier/')}">Calendrier des sessions</a></li></ul></div>
-    <div><h2>Accompagnement</h2><ul><li><a href="${u('financement/simulateur/')}">Simuler mon financement</a></li><li><a href="${u('dispositifs/comparateur/')}">Choisir un dispositif</a></li><li><a href="${u('formation-et-recrutement/')}">Formation et recrutement</a></li><li><a href="${u('contact/')}">Contact</a></li><li>${btnRdv('', 'Réserver un temps d’échange')}</li></ul></div>
+    <div><h2>Accompagnement</h2><ul><li><a href="${u('financement/simulateur/')}">Simuler mon financement</a></li><li><a href="${u('dispositifs/comparateur/')}">Choisir un dispositif</a></li><li><a href="${u('recrutement/')}">Recrutement</a></li><li><a href="${u('contact/')}">Contact</a></li><li>${btnRdv('', 'Réserver un temps d’échange')}</li></ul></div>
     <div><h2>Qualité</h2>
       ${q.logo && q.certificatUrl ? `<a href="${esc(q.certificatUrl)}"><img src="${u(q.logo)}" alt="Qualiopi, processus certifié, République française"></a>` : `<div class="emplacement-logo">Emplacement du logo Qualiopi<br>${tbc('certificat Qualiopi (logo, numéro, lien)')}</div>`}
       <p>La certification qualité a été délivrée au titre de la catégorie d’action suivante : <strong>${q.categorie}</strong>.</p>
@@ -305,7 +305,7 @@ function accueil() {
       <a class="btn btn--contour" href="${u('vous-etes/entreprise-rh/')}">Former mes équipes</a>
     </div>
   </div>
-  <div class="hero-visuel">
+  <div class="hero-visuel" data-tilt>
     <img class="photo" src="${photo('main-robot')}" srcset="${photo('main-robot-800')} 800w, ${photo('main-robot')} 1600w" sizes="(max-width: 900px) 92vw, 46vw" alt="" width="1600" height="1066">
     <img class="atome" src="${photo('atome')}" alt="" width="800" height="800" aria-hidden="true">
     <p class="vignette"><span><strong>${DF.formations.length}</strong> formations courtes, ${[...new Set(DF.formations.flatMap(villes))].length} villes : ${[...new Set(DF.formations.flatMap(villes))].join(', ')}</span></p>
@@ -316,7 +316,7 @@ function accueil() {
   <div class="entete-section"><div><p class="surtitre">Nos formations</p><h2 id="titre-domaines">4 domaines, ${DF.formations.length} formations</h2></div><a class="btn btn--contour" href="${u('formations/')}">Toutes les formations</a></div>
   <div class="grille grille--4">${DF.domaines.map(d => {
     const n = DF.formations.filter(f => f.domaine === d.id).length;
-    return `<article class="carte carte--domaine"><img class="photo" src="${photo(PHOTO_DOMAINE[d.id])}" alt="" width="1400" height="860" loading="lazy">
+    return `<article class="carte carte--domaine" data-domaine="${d.id}" data-tilt><img class="photo" src="${photo(PHOTO_DOMAINE[d.id])}" alt="" width="1400" height="860" loading="lazy">
       <div class="contenu"><img class="picto" src="${u('assets/img/picto-' + d.picto + '.svg')}" alt="" width="52" height="52" loading="lazy">
       <h3><a href="${u(urlDomaine(d.id))}">${d.nom}</a></h3><p class="compte">${n} formations</p>
       <ul>${d.sous.map(s => `<li>${esc(s)} (${DF.formations.filter(f => f.domaine === d.id && f.sousDomaine === s).length})</li>`).join('')}</ul></div></article>`;
@@ -327,14 +327,14 @@ function accueil() {
   <p class="surtitre">Trois façons de travailler avec nous</p><h2 id="titre-entrees">Former, recruter, choisir le bon format</h2>
   <div class="grille grille--3">
     <article class="carte carte--entree"><img class="photo" src="${photo('robot-laboratoire')}" alt="" width="1400" height="957" loading="lazy"><div class="contenu"><h3><a href="${u('formations/')}">Formation</a></h3><p>Des sessions inter-entreprises à dates fixes, à Paris, Lyon et Lille, pour développer les compétences de vos équipes ou les vôtres.</p><span class="lien-fleche" aria-hidden="true">Voir les formations</span></div></article>
-    <article class="carte carte--entree"><img class="photo" src="${photo('reseau')}" alt="" width="1400" height="933" loading="lazy"><div class="contenu"><h3><a href="${u('formation-et-recrutement/')}">Formation et recrutement</a></h3><p>Vous recrutez ? Formez votre futur collaborateur avant son embauche grâce à la préparation opérationnelle à l’emploi individuelle (POEI), avec France Travail.</p><span class="lien-fleche" aria-hidden="true">Découvrir la POEI</span></div></article>
+    <article class="carte carte--entree"><img class="photo" src="${photo('reseau')}" alt="" width="1400" height="933" loading="lazy"><div class="contenu"><h3><a href="${u('recrutement/')}">Recrutement</a></h3><p>Vous recrutez ? Formez votre futur collaborateur avant son embauche grâce à la préparation opérationnelle à l’emploi individuelle (POEI), avec France Travail.</p><span class="lien-fleche" aria-hidden="true">Découvrir la POEI</span></div></article>
     <article class="carte carte--entree"><img class="photo" src="${photo('centrale-energie')}" alt="" width="1400" height="933" loading="lazy"><div class="contenu"><h3><a href="${u('dispositifs/comparateur/')}">Dispositifs</a></h3><p>Inter-entreprises, intra-entreprise, sur-mesure ou POEI : comparez les formats et trouvez celui qui convient à votre projet.</p><span class="lien-fleche" aria-hidden="true">Comparer les formats</span></div></article>
   </div>
 </div></section>
 
 <section class="section" aria-labelledby="titre-sessions"><div class="conteneur">
   <div class="entete-section"><div><p class="surtitre">Calendrier 2027</p><h2 id="titre-sessions">Prochaines sessions</h2></div><a class="btn btn--contour" href="${u('formations/calendrier/')}">Tout le calendrier</a></div>
-  <ul class="liste-sessions">${sessions.map(({ f, s }) => { const d = dCourt(s.debut); return `<li class="session">
+  <ul class="liste-sessions">${sessions.map(({ f, s }) => { const d = dCourt(s.debut); return `<li class="session" data-domaine="${f.domaine}">
     <p class="date"><span class="jour">${d.jour}</span><span class="mois">${d.mois}. ${d.annee}</span></p>
     <div><h3><a href="${u(urlFiche(f))}">${esc(f.titre)}</a></h3><p>${esc(f.ref)} · ${periode(s).replace(/^./, c => c.toUpperCase())} · ${esc(s.ville)} · ${heuresTxt(f.dureeHeures)}</p></div>
     <a class="btn btn--contour btn--petit" href="${u(urlFiche(f))}">Voir le programme<span class="sr-only"> : ${esc(f.titre)}</span></a></li>`; }).join('')}</ul>
@@ -352,9 +352,9 @@ function accueil() {
   <ol class="etapes-courtes"><li>Votre profil</li><li>Votre situation</li><li>La formation</li><li>Le résultat</li></ol>
 </div></section>
 
-<section class="section" aria-labelledby="titre-pourquoi"><div class="conteneur">
+<section class="section section--degrade" aria-labelledby="titre-pourquoi"><div class="conteneur">
   <p class="surtitre">Pourquoi ESME Executive Education</p><h2 id="titre-pourquoi">Une école d’ingénieurs au service des professionnels</h2>
-  <div class="faits">
+  <div class="faits" data-compteurs>
     <div class="fait"><span class="valeur">1905</span><p>L’ESME, école d’ingénieurs, est fondée en 1905.</p><span class="source">Source : catalogue Formations 2027</span></div>
     <div class="fait"><span class="valeur">18 000</span><p>Plus de 18 000 alumni de l’ESME.</p><span class="source">Source : catalogue Formations 2027, éditorial de la directrice générale ${tbc('chiffre à confirmer')}</span></div>
     <div class="fait"><span class="valeur">${DF.formations.length}</span><p>Formations en 4 domaines, animées par des intervenants qui exercent dans ces métiers.</p><span class="source">Source : catalogue Formations 2027</span></div>

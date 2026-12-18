@@ -29,7 +29,7 @@ module.exports = function (X, Y, Z) {
   <h2>Ce que nous proposons</h2>
   <ul><li>${DF.formations.length} formations courtes en 4 domaines : ${DF.domaines.map(d => lien(urlDomaine(d.id), esc(d.nom))).join(', ')}.</li>
   <li>Trois formats : ${lien('dispositifs/inter-entreprises/', 'inter-entreprises')}, ${lien('dispositifs/intra-entreprise/', 'intra-entreprise')} et ${lien('dispositifs/sur-mesure/', 'sur-mesure')}.</li>
-  <li>Un accompagnement au recrutement avec la ${lien('formation-et-recrutement/', 'POEI')}.</li></ul>
+  <li>Un accompagnement au recrutement avec la ${lien('recrutement/', 'POEI')}.</li></ul>
   <p>Nos formations ne sont pas certifiantes : une attestation de fin de formation et un certificat de réalisation sont remis à chaque participant.</p>
   <h2>Nos engagements</h2>
   <ul><li><strong>Opérationnalité :</strong> des méthodes et des outils mobilisables dès le retour en poste.</li><li><strong>Maîtrise :</strong> l’expérience de la formation des ingénieurs et la proximité avec les écosystèmes technologiques.</li><li><strong>Terrain :</strong> des formations construites à partir de vos réalités métier et animées par des intervenants qui exercent dans ces métiers.</li></ul>

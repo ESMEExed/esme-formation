@@ -39,8 +39,8 @@
   <nav class="nav-principale" id="navigation" aria-label="Navigation principale"><div class="conteneur">
     <button class="bouton-menu fermer-menu" type="button">Fermer</button>
     <ul><li><button class="nav-lien" type="button" aria-expanded="false" aria-controls="menu-formations">Formations</button>
-      <ul class="sous-menu" id="menu-formations" hidden><li><a href="/formations/energies-services/">Énergies & services</a></li><li><a href="/formations/industrie/">Industrie</a></li><li><a href="/formations/numerique/">Numérique</a></li><li><a href="/formations/management-transformation/">Management de la transformation</a></li><li><a href="/formations/">Toutes les formations</a></li><li><a href="/formations/calendrier/">Calendrier des sessions</a></li><li><a href="/formations/catalogue-pdf/">Catalogue PDF</a></li></ul></li><li><button class="nav-lien" type="button" aria-expanded="false" aria-controls="menu-recrutement">Formation et recrutement</button>
-      <ul class="sous-menu" id="menu-recrutement" hidden><li><a href="/formation-et-recrutement/">La POEI en bref</a></li><li><a href="/formation-et-recrutement/#je-recrute">Je recrute</a></li><li><a href="/formation-et-recrutement/#je-cherche">Je cherche un emploi</a></li></ul></li><li><button class="nav-lien" type="button" aria-expanded="false" aria-controls="menu-dispositifs">Dispositifs</button>
+      <ul class="sous-menu" id="menu-formations" hidden><li><a href="/formations/energies-services/">Énergies & services</a></li><li><a href="/formations/industrie/">Industrie</a></li><li><a href="/formations/numerique/">Numérique</a></li><li><a href="/formations/management-transformation/">Management de la transformation</a></li><li><a href="/formations/">Toutes les formations</a></li><li><a href="/formations/calendrier/">Calendrier des sessions</a></li><li><a href="/formations/catalogue-pdf/">Catalogue PDF</a></li></ul></li><li><button class="nav-lien" type="button" aria-expanded="false" aria-controls="menu-recrutement">Recrutement</button>
+      <ul class="sous-menu" id="menu-recrutement" hidden><li><a href="/recrutement/">La POEI en bref</a></li><li><a href="/recrutement/#je-recrute">Je recrute</a></li><li><a href="/recrutement/#je-cherche">Je cherche un emploi</a></li></ul></li><li><button class="nav-lien" type="button" aria-expanded="false" aria-controls="menu-dispositifs">Dispositifs</button>
       <ul class="sous-menu" id="menu-dispositifs" hidden><li><a href="/dispositifs/inter-entreprises/">Inter-entreprises</a></li><li><a href="/dispositifs/intra-entreprise/">Intra-entreprise</a></li><li><a href="/dispositifs/sur-mesure/">Sur-mesure</a></li><li><a href="/dispositifs/poei/">POEI</a></li><li><a href="/dispositifs/comparateur/">Comparer les dispositifs</a></li></ul></li><li><button class="nav-lien" type="button" aria-expanded="false" aria-controls="menu-financement">Financement</button>
       <ul class="sous-menu" id="menu-financement" hidden><li><a href="/financement/simulateur/">Simulateur de financement</a></li><li><a href="/financement/opco/">OPCO</a></li><li><a href="/financement/plan-de-developpement-des-competences/">Plan de développement des compétences</a></li><li><a href="/financement/france-travail/">France Travail</a></li><li><a href="/financement/questions-frequentes/">Questions fréquentes</a></li></ul></li><li><button class="nav-lien" type="button" aria-expanded="false" aria-controls="menu-profils">Vous êtes</button>
       <ul class="sous-menu" id="menu-profils" hidden><li><a href="/vous-etes/entreprise-rh/">Entreprise ou RH</a></li><li><a href="/vous-etes/manager/">Manager</a></li><li><a href="/vous-etes/salarie/">Salarié</a></li><li><a href="/vous-etes/demandeur-emploi/">Demandeur d’emploi</a></li><li><a href="/vous-etes/independant-particulier/">Indépendant ou particulier</a></li></ul></li><li><button class="nav-lien" type="button" aria-expanded="false" aria-controls="menu-ressources">Ressources</button>
@@ -69,7 +69,7 @@
       <a class="btn btn--contour" href="/vous-etes/entreprise-rh/">Former mes équipes</a>
     </div>
   </div>
-  <div class="hero-visuel">
+  <div class="hero-visuel" data-tilt>
     <img class="photo" src="/assets/img/photos/main-robot.webp" srcset="/assets/img/photos/main-robot-800.webp 800w, /assets/img/photos/main-robot.webp 1600w" sizes="(max-width: 900px) 92vw, 46vw" alt="" width="1600" height="1066">
     <img class="atome" src="/assets/img/photos/atome.webp" alt="" width="800" height="800" aria-hidden="true">
     <p class="vignette"><span><strong>48</strong> formations courtes, 3 villes : Paris, Lyon, Lille</span></p>
@@ -78,16 +78,16 @@
 
 <section class="section" aria-labelledby="titre-domaines"><div class="conteneur">
   <div class="entete-section"><div><p class="surtitre">Nos formations</p><h2 id="titre-domaines">4 domaines, 48 formations</h2></div><a class="btn btn--contour" href="/formations/">Toutes les formations</a></div>
-  <div class="grille grille--4"><article class="carte carte--domaine"><img class="photo" src="/assets/img/photos/eoliennes-solaire.webp" alt="" width="1400" height="860" loading="lazy">
+  <div class="grille grille--4"><article class="carte carte--domaine" data-domaine="energies-services" data-tilt><img class="photo" src="/assets/img/photos/eoliennes-solaire.webp" alt="" width="1400" height="860" loading="lazy">
       <div class="contenu"><img class="picto" src="/assets/img/picto-eolienne.svg" alt="" width="52" height="52" loading="lazy">
       <h3><a href="/formations/energies-services/">Énergies & services</a></h3><p class="compte">12 formations</p>
-      <ul><li>Smart grids - ENR (6)</li><li>Réseaux et infrastructures (3)</li><li>Efficacité énergétique (2)</li><li>Datacenter (1)</li></ul></div></article><article class="carte carte--domaine"><img class="photo" src="/assets/img/photos/ingenieur-drone.webp" alt="" width="1400" height="860" loading="lazy">
+      <ul><li>Smart grids - ENR (6)</li><li>Réseaux et infrastructures (3)</li><li>Efficacité énergétique (2)</li><li>Datacenter (1)</li></ul></div></article><article class="carte carte--domaine" data-domaine="industrie" data-tilt><img class="photo" src="/assets/img/photos/ingenieur-drone.webp" alt="" width="1400" height="860" loading="lazy">
       <div class="contenu"><img class="picto" src="/assets/img/picto-bras-robot.svg" alt="" width="52" height="52" loading="lazy">
       <h3><a href="/formations/industrie/">Industrie</a></h3><p class="compte">4 formations</p>
-      <ul><li>Fabrication additive (4)</li></ul></div></article><article class="carte carte--domaine"><img class="photo" src="/assets/img/photos/main-ordinateur.webp" alt="" width="1400" height="860" loading="lazy">
+      <ul><li>Fabrication additive (4)</li></ul></div></article><article class="carte carte--domaine" data-domaine="numerique" data-tilt><img class="photo" src="/assets/img/photos/main-ordinateur.webp" alt="" width="1400" height="860" loading="lazy">
       <div class="contenu"><img class="picto" src="/assets/img/picto-ia.svg" alt="" width="52" height="52" loading="lazy">
       <h3><a href="/formations/numerique/">Numérique</a></h3><p class="compte">10 formations</p>
-      <ul><li>Intelligence artificielle (7)</li><li>Cybersécurité (3)</li></ul></div></article><article class="carte carte--domaine"><img class="photo" src="/assets/img/photos/engrenages-equipe.webp" alt="" width="1400" height="860" loading="lazy">
+      <ul><li>Intelligence artificielle (7)</li><li>Cybersécurité (3)</li></ul></div></article><article class="carte carte--domaine" data-domaine="management-transformation" data-tilt><img class="photo" src="/assets/img/photos/engrenages-equipe.webp" alt="" width="1400" height="860" loading="lazy">
       <div class="contenu"><img class="picto" src="/assets/img/picto-cerveau.svg" alt="" width="52" height="52" loading="lazy">
       <h3><a href="/formations/management-transformation/">Management de la transformation</a></h3><p class="compte">22 formations</p>
       <ul><li>Leadership (3)</li><li>Intrapreneuriat (6)</li><li>Management de projets complexes (6)</li><li>Stratégie (4)</li><li>Soft skills (3)</li></ul></div></article></div>
@@ -97,29 +97,29 @@
   <p class="surtitre">Trois façons de travailler avec nous</p><h2 id="titre-entrees">Former, recruter, choisir le bon format</h2>
   <div class="grille grille--3">
     <article class="carte carte--entree"><img class="photo" src="/assets/img/photos/robot-laboratoire.webp" alt="" width="1400" height="957" loading="lazy"><div class="contenu"><h3><a href="/formations/">Formation</a></h3><p>Des sessions inter-entreprises à dates fixes, à Paris, Lyon et Lille, pour développer les compétences de vos équipes ou les vôtres.</p><span class="lien-fleche" aria-hidden="true">Voir les formations</span></div></article>
-    <article class="carte carte--entree"><img class="photo" src="/assets/img/photos/reseau.webp" alt="" width="1400" height="933" loading="lazy"><div class="contenu"><h3><a href="/formation-et-recrutement/">Formation et recrutement</a></h3><p>Vous recrutez ? Formez votre futur collaborateur avant son embauche grâce à la préparation opérationnelle à l’emploi individuelle (POEI), avec France Travail.</p><span class="lien-fleche" aria-hidden="true">Découvrir la POEI</span></div></article>
+    <article class="carte carte--entree"><img class="photo" src="/assets/img/photos/reseau.webp" alt="" width="1400" height="933" loading="lazy"><div class="contenu"><h3><a href="/recrutement/">Recrutement</a></h3><p>Vous recrutez ? Formez votre futur collaborateur avant son embauche grâce à la préparation opérationnelle à l’emploi individuelle (POEI), avec France Travail.</p><span class="lien-fleche" aria-hidden="true">Découvrir la POEI</span></div></article>
     <article class="carte carte--entree"><img class="photo" src="/assets/img/photos/centrale-energie.webp" alt="" width="1400" height="933" loading="lazy"><div class="contenu"><h3><a href="/dispositifs/comparateur/">Dispositifs</a></h3><p>Inter-entreprises, intra-entreprise, sur-mesure ou POEI : comparez les formats et trouvez celui qui convient à votre projet.</p><span class="lien-fleche" aria-hidden="true">Comparer les formats</span></div></article>
   </div>
 </div></section>
 
 <section class="section" aria-labelledby="titre-sessions"><div class="conteneur">
   <div class="entete-section"><div><p class="surtitre">Calendrier 2027</p><h2 id="titre-sessions">Prochaines sessions</h2></div><a class="btn btn--contour" href="/formations/calendrier/">Tout le calendrier</a></div>
-  <ul class="liste-sessions"><li class="session">
+  <ul class="liste-sessions"><li class="session" data-domaine="numerique">
     <p class="date"><span class="jour">7</span><span class="mois">janv. 2027</span></p>
     <div><h3><a href="/formations/numerique/ia-300-exploitez-pleinement-ia-generative-prompt-engineering/">Exploitez pleinement l’IA générative grâce au prompt engineering</a></h3><p>IA 300 · 7 janvier 2027 (matin) · Lyon · 3 h 30</p></div>
-    <a class="btn btn--contour btn--petit" href="/formations/numerique/ia-300-exploitez-pleinement-ia-generative-prompt-engineering/">Voir le programme<span class="sr-only"> : Exploitez pleinement l’IA générative grâce au prompt engineering</span></a></li><li class="session">
+    <a class="btn btn--contour btn--petit" href="/formations/numerique/ia-300-exploitez-pleinement-ia-generative-prompt-engineering/">Voir le programme<span class="sr-only"> : Exploitez pleinement l’IA générative grâce au prompt engineering</span></a></li><li class="session" data-domaine="management-transformation">
     <p class="date"><span class="jour">18</span><span class="mois">janv. 2027</span></p>
     <div><h3><a href="/formations/management-transformation/proj-100-fondamentaux-management-projets-complexes/">Les fondamentaux du management de projets complexes</a></h3><p>PROJ 100 · Du 18 au 21 janvier 2027 · Paris · 28 h</p></div>
-    <a class="btn btn--contour btn--petit" href="/formations/management-transformation/proj-100-fondamentaux-management-projets-complexes/">Voir le programme<span class="sr-only"> : Les fondamentaux du management de projets complexes</span></a></li><li class="session">
+    <a class="btn btn--contour btn--petit" href="/formations/management-transformation/proj-100-fondamentaux-management-projets-complexes/">Voir le programme<span class="sr-only"> : Les fondamentaux du management de projets complexes</span></a></li><li class="session" data-domaine="energies-services">
     <p class="date"><span class="jour">19</span><span class="mois">janv. 2027</span></p>
     <div><h3><a href="/formations/energies-services/enrj-200-maitrisez-optimisation-energetique-batiments/">Maîtrisez l’optimisation énergétique des bâtiments</a></h3><p>ENRJ 200 · Du 19 au 20 janvier 2027 · Lyon · 14 h</p></div>
-    <a class="btn btn--contour btn--petit" href="/formations/energies-services/enrj-200-maitrisez-optimisation-energetique-batiments/">Voir le programme<span class="sr-only"> : Maîtrisez l’optimisation énergétique des bâtiments</span></a></li><li class="session">
+    <a class="btn btn--contour btn--petit" href="/formations/energies-services/enrj-200-maitrisez-optimisation-energetique-batiments/">Voir le programme<span class="sr-only"> : Maîtrisez l’optimisation énergétique des bâtiments</span></a></li><li class="session" data-domaine="numerique">
     <p class="date"><span class="jour">21</span><span class="mois">janv. 2027</span></p>
     <div><h3><a href="/formations/numerique/ia-100-executive-bootcamp-concevez-strategie-ia/">Executive Bootcamp : concevez votre stratégie IA</a></h3><p>IA 100 · 21 janvier 2027 · Lyon · 7 h</p></div>
-    <a class="btn btn--contour btn--petit" href="/formations/numerique/ia-100-executive-bootcamp-concevez-strategie-ia/">Voir le programme<span class="sr-only"> : Executive Bootcamp : concevez votre stratégie IA</span></a></li><li class="session">
+    <a class="btn btn--contour btn--petit" href="/formations/numerique/ia-100-executive-bootcamp-concevez-strategie-ia/">Voir le programme<span class="sr-only"> : Executive Bootcamp : concevez votre stratégie IA</span></a></li><li class="session" data-domaine="numerique">
     <p class="date"><span class="jour">26</span><span class="mois">janv. 2027</span></p>
     <div><h3><a href="/formations/numerique/cyb-300-sensibilisation-cybersecurite-entreprise/">Sensibilisation à la cybersécurité en entreprise</a></h3><p>CYB 300 · 26 janvier 2027 · Paris · 7 h</p></div>
-    <a class="btn btn--contour btn--petit" href="/formations/numerique/cyb-300-sensibilisation-cybersecurite-entreprise/">Voir le programme<span class="sr-only"> : Sensibilisation à la cybersécurité en entreprise</span></a></li><li class="session">
+    <a class="btn btn--contour btn--petit" href="/formations/numerique/cyb-300-sensibilisation-cybersecurite-entreprise/">Voir le programme<span class="sr-only"> : Sensibilisation à la cybersécurité en entreprise</span></a></li><li class="session" data-domaine="energies-services">
     <p class="date"><span class="jour">27</span><span class="mois">janv. 2027</span></p>
     <div><h3><a href="/formations/energies-services/pv-100-etude-dimensionnement-conception-installations-photovoltaiques/">Étude, dimensionnement et conception des installations photovoltaïques</a></h3><p>PV 100 · Du 27 au 29 janvier 2027 · Lyon · 21 h</p></div>
     <a class="btn btn--contour btn--petit" href="/formations/energies-services/pv-100-etude-dimensionnement-conception-installations-photovoltaiques/">Voir le programme<span class="sr-only"> : Étude, dimensionnement et conception des installations photovoltaïques</span></a></li></ul>
@@ -177,9 +177,9 @@
   <ol class="etapes-courtes"><li>Votre profil</li><li>Votre situation</li><li>La formation</li><li>Le résultat</li></ol>
 </div></section>
 
-<section class="section" aria-labelledby="titre-pourquoi"><div class="conteneur">
+<section class="section section--degrade" aria-labelledby="titre-pourquoi"><div class="conteneur">
   <p class="surtitre">Pourquoi ESME Executive Education</p><h2 id="titre-pourquoi">Une école d’ingénieurs au service des professionnels</h2>
-  <div class="faits">
+  <div class="faits" data-compteurs>
     <div class="fait"><span class="valeur">1905</span><p>L’ESME, école d’ingénieurs, est fondée en 1905.</p><span class="source">Source : catalogue Formations 2027</span></div>
     <div class="fait"><span class="valeur">18 000</span><p>Plus de 18 000 alumni de l’ESME.</p><span class="source">Source : catalogue Formations 2027, éditorial de la directrice générale <span class="tbc">[À COMPLÉTER : chiffre à confirmer]</span></span></div>
     <div class="fait"><span class="valeur">48</span><p>Formations en 4 domaines, animées par des intervenants qui exercent dans ces métiers.</p><span class="source">Source : catalogue Formations 2027</span></div>
@@ -247,7 +247,7 @@
       <p><a href="mailto:executive-education@esme.fr">executive-education@esme.fr</a><br><a href="tel:+33156206204">01 56 20 62 04</a></p>
     </div>
     <div><h2>Formations</h2><ul><li><a href="/formations/energies-services/">Énergies & services</a></li><li><a href="/formations/industrie/">Industrie</a></li><li><a href="/formations/numerique/">Numérique</a></li><li><a href="/formations/management-transformation/">Management de la transformation</a></li><li><a href="/formations/calendrier/">Calendrier des sessions</a></li></ul></div>
-    <div><h2>Accompagnement</h2><ul><li><a href="/financement/simulateur/">Simuler mon financement</a></li><li><a href="/dispositifs/comparateur/">Choisir un dispositif</a></li><li><a href="/formation-et-recrutement/">Formation et recrutement</a></li><li><a href="/contact/">Contact</a></li><li><a class="" href="https://outlook.office.com/bookwithme/user/559d5cd59236414bb052943de7a1533a@esme.fr?anonymous" target="_blank" rel="noopener">Réserver un temps d’échange<span class="sr-only"> (ouvre l’agenda en ligne dans un nouvel onglet)</span></a></li></ul></div>
+    <div><h2>Accompagnement</h2><ul><li><a href="/financement/simulateur/">Simuler mon financement</a></li><li><a href="/dispositifs/comparateur/">Choisir un dispositif</a></li><li><a href="/recrutement/">Recrutement</a></li><li><a href="/contact/">Contact</a></li><li><a class="" href="https://outlook.office.com/bookwithme/user/559d5cd59236414bb052943de7a1533a@esme.fr?anonymous" target="_blank" rel="noopener">Réserver un temps d’échange<span class="sr-only"> (ouvre l’agenda en ligne dans un nouvel onglet)</span></a></li></ul></div>
     <div><h2>Qualité</h2>
       <div class="emplacement-logo">Emplacement du logo Qualiopi<br><span class="tbc">[À COMPLÉTER : certificat Qualiopi (logo, numéro, lien)]</span></div>
       <p>La certification qualité a été délivrée au titre de la catégorie d’action suivante : <strong>Actions de formation</strong>.</p>

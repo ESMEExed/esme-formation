@@ -171,3 +171,61 @@
     appliquer();
   }
 })();
+
+/* ---------- Animations : apparition au défilement, inclinaison 3D, compteurs ----------
+   Désactivées si l'utilisateur a demandé moins de mouvement. */
+(function () {
+  'use strict';
+  if (!window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  document.documentElement.classList.add('anime');
+
+  // Apparition progressive des blocs
+  const cibles = $$('main .entete-section, main .section > .conteneur > h2, main .section > .conteneur > .surtitre, main .carte, main .session, main .fait, main .etapes-courtes, main .faq details');
+  const obs = new IntersectionObserver(entrees => entrees.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  cibles.forEach(el => {
+    const freres = Array.from(el.parentElement.children).filter(x => cibles.includes(x));
+    el.style.setProperty('--delai', Math.min(freres.indexOf(el), 6) * 0.08 + 's');
+    el.classList.add('revele'); obs.observe(el);
+  });
+  // Sécurité : tout afficher si l'observateur ne s'est pas déclenché (impression, ancre…)
+  window.addEventListener('beforeprint', () => cibles.forEach(el => el.classList.add('visible')));
+
+  // Inclinaison 3D au survol (souris uniquement)
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    $$('[data-tilt]').forEach(el => {
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        el.style.setProperty('--ry', (x * 10).toFixed(2) + 'deg');
+        el.style.setProperty('--rx', (-y * 10).toFixed(2) + 'deg');
+      });
+      el.addEventListener('pointerleave', () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
+    });
+  }
+
+  // Compteurs des chiffres clés : la valeur finale reste lue par les lecteurs d'écran
+  $$('[data-compteurs] .valeur').forEach(v => {
+    const texte = v.textContent.trim();
+    const m = texte.match(/^([\d\s\u00a0\u202f]+)(.*)$/);
+    if (!m) return;
+    const cible = parseInt(m[1].replace(/\D/g, ''), 10), suffixe = m[2];
+    if (!cible || cible === 1905) return; // une année ne se compte pas
+    const lu = document.createElement('span'); lu.className = 'sr-only'; lu.textContent = texte;
+    const visuel = document.createElement('span'); visuel.setAttribute('aria-hidden', 'true'); visuel.textContent = texte;
+    v.textContent = ''; v.append(lu, visuel);
+    const o = new IntersectionObserver(es => {
+      if (!es[0].isIntersecting) return; o.disconnect();
+      const t0 = performance.now(), duree = 1400;
+      const pas = t => {
+        const p = Math.min(1, (t - t0) / duree), val = Math.round(cible * (1 - Math.pow(1 - p, 3)));
+        visuel.textContent = val.toLocaleString('fr-FR').replace(/\u202f/g, '\u00a0') + suffixe;
+        if (p < 1) requestAnimationFrame(pas); else visuel.textContent = texte;
+      };
+      requestAnimationFrame(pas);
+    });
+    o.observe(v);
+  });
+})();

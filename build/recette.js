@@ -200,7 +200,7 @@ sortie.push('', 'Domaines externes cités (nombre de liens) : ' + Object.entries
   if (process.env.AXE) {
     sortie.push('## 5. Accessibilité : audit automatique axe-core (WCAG 2.1/2.2 A et AA)\n');
     const src = fs.readFileSync(process.env.AXE, 'utf8');
-    const a = await navigateur.newPage({ viewport: { width: 1280, height: 900 } });
+    const a = await navigateur.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' }); // contenu entièrement affiché (sans animation d’apparition)
     const parRegle = {};
     for (const u of pages) {
       await a.goto(BASE + u);
