@@ -759,3 +759,5 @@ dialog::backdrop { background: rgba(22, 34, 89, .55); }
     radial-gradient(circle at 80% 30%, rgba(209, 217, 232, .9), transparent 55%),
     linear-gradient(180deg, #fff 0%, #e6ecf6 100%);
 }
+.carte--entree .illustration { display: block; height: auto; font-family: inherit; border-bottom: 1px solid var(--trait); }
+.carte--entree:hover .illustration { transform: scale(1.03); }

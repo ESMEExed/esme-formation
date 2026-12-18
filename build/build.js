@@ -30,6 +30,7 @@ const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').re
 const aCompleter = new Map(); // libellé -> Set(pages)
 let pageCourante = '';
 const NEUTRE = require('./neutre');
+const ILLUS = require('./illustrations');
 const neutres = new Map(); // libellé -> { texte, source, pages }
 function tbc(libelle) {
   const n = NEUTRE.find(([re]) => re.test(libelle));
@@ -351,9 +352,9 @@ function accueil() {
 <section class="section section--creme" aria-labelledby="titre-entrees"><div class="conteneur">
   <p class="surtitre">Trois façons de travailler avec nous</p><h2 id="titre-entrees">Former, recruter, choisir le bon format</h2>
   <div class="grille grille--3">
-    <article class="carte carte--entree"><img class="photo" src="${photo('ingenieur-drone')}" alt="" width="1400" height="857" loading="lazy"><div class="contenu"><h3><a href="${u('formations/')}">Formation</a></h3><p>Des sessions inter-entreprises à dates fixes, à Paris, Lyon et Lille, pour développer les compétences de vos équipes ou les vôtres.</p><span class="lien-fleche" aria-hidden="true">Voir les formations</span></div></article>
-    <article class="carte carte--entree"><img class="photo" src="${photo('poei-tutorat')}" srcset="${photo('poei-tutorat-800')} 800w, ${photo('poei-tutorat')} 1600w" sizes="(max-width: 900px) 92vw, 30vw" alt="" width="1600" height="1067" loading="lazy"><div class="contenu"><h3><a href="${u('recrutement/')}">Recrutement</a></h3><p>Vous recrutez ? Formez votre futur collaborateur avant son embauche grâce à la préparation opérationnelle à l’emploi individuelle (POEI), avec France Travail.</p><span class="lien-fleche" aria-hidden="true">Découvrir la POEI</span></div></article>
-    <article class="carte carte--entree"><img class="photo" src="${photo('dispositifs-conseil')}" srcset="${photo('dispositifs-conseil-800')} 800w, ${photo('dispositifs-conseil')} 1600w" sizes="(max-width: 900px) 92vw, 30vw" alt="" width="1600" height="1067" loading="lazy"><div class="contenu"><h3><a href="${u('dispositifs/comparateur/')}">Dispositifs</a></h3><p>Inter-entreprises, intra-entreprise, sur-mesure ou POEI : comparez les formats et trouvez celui qui convient à votre projet.</p><span class="lien-fleche" aria-hidden="true">Comparer les formats</span></div></article>
+    <article class="carte carte--entree">${ILLUS.formation}<div class="contenu"><h3><a href="${u('formations/')}">Formation</a></h3><p>Des sessions inter-entreprises à dates fixes, à Paris, Lyon et Lille, pour développer les compétences de vos équipes ou les vôtres.</p><span class="lien-fleche" aria-hidden="true">Voir les formations</span></div></article>
+    <article class="carte carte--entree">${ILLUS.recrutement}<div class="contenu"><h3><a href="${u('recrutement/')}">Recrutement</a></h3><p>Vous recrutez ? Formez votre futur collaborateur avant son embauche grâce à la préparation opérationnelle à l’emploi individuelle (POEI), avec France Travail.</p><span class="lien-fleche" aria-hidden="true">Découvrir la POEI</span></div></article>
+    <article class="carte carte--entree">${ILLUS.dispositifs}<div class="contenu"><h3><a href="${u('dispositifs/comparateur/')}">Dispositifs</a></h3><p>Inter-entreprises, intra-entreprise, sur-mesure ou POEI : comparez les formats et trouvez celui qui convient à votre projet.</p><span class="lien-fleche" aria-hidden="true">Comparer les formats</span></div></article>
   </div>
 </div></section>
 
