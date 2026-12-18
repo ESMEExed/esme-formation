@@ -80,4 +80,6 @@ Photos de la médiathèque esme.fr (18/12/2026) : 37 images choisies dans la mé
 
 Le retrait de ces photos et des schémas de l’accueil fait par une autre session (commit 98ae879) a été annulé à la demande de la cliente (« remets tout », 18/12/2026).
 
+La cliente a ensuite confirmé que seule la session qui a ajouté ces photos continue sur le site ; le second retrait (commit e1f82b1) est annulé lui aussi. Sur l’accueil, l’atome flotte au-dessus de la paume de la main robotique, avec une lueur dans la paume.
+
 Second passage (18/12/2026) : les visuels créés pour les pages Executive Education d’esme.fr remplacent les photos génériques sur Inter-entreprises, Intra-entreprise, Sur-mesure, Qui sommes-nous, Nos formateurs, Entreprise ou RH et Manager ; la signature du partenariat Fayat à l’ESME remplace la poignée de main sur Partenaires ; deux photos datées sont retirées (Salarié prend deux ingénieurs au travail sur un drone, Demandeur d’emploi la photo de tutorat de la POEI). Une valeur de `PHOTO_PAGE` peut préciser le cadrage (« nom|center 12% ») quand les visages sont en haut de l’image. Effets ajoutés : apparition en fondu de la photo d’en-tête au chargement, couleurs légèrement adoucies sur les cartes et bandeaux qui reprennent tout leur éclat au survol.
