@@ -88,7 +88,7 @@ const NAV = [
   { libelle: 'Dispositifs', id: 'dispositifs', items: [
     { libelle: 'Inter-entreprises', url: 'dispositifs/inter-entreprises/' }, { libelle: 'Intra-entreprise', url: 'dispositifs/intra-entreprise/' }, { libelle: 'Sur-mesure', url: 'dispositifs/sur-mesure/' }, { libelle: 'POEI', url: 'dispositifs/poei/' }, { libelle: 'Comparer les dispositifs', url: 'dispositifs/comparateur/' }] },
   { libelle: 'Financement', id: 'financement', items: [
-    { libelle: 'Simulateur de financement', url: 'financement/simulateur/' }, { libelle: 'OPCO', url: 'financement/opco/' }, { libelle: 'Plan de développement des compétences', url: 'financement/plan-de-developpement-des-competences/' }, { libelle: 'France Travail', url: 'financement/france-travail/' }, { libelle: 'Questions fréquentes', url: 'financement/questions-frequentes/' }] },
+    { libelle: 'Simulateur de financement', url: 'financement/simulateur/' }, { libelle: 'OPCO', url: 'financement/opco/' }, { libelle: 'Plan de développement des compétences', url: 'financement/plan-de-developpement-des-competences/' }, { libelle: 'France Travail', url: 'financement/france-travail/' }, { libelle: 'Indépendants et particuliers', url: 'financement/independants-et-particuliers/' }, { libelle: 'Questions fréquentes', url: 'financement/questions-frequentes/' }] },
   { libelle: 'Vous êtes', id: 'profils', items: [
     { libelle: 'Entreprise ou RH', url: 'vous-etes/entreprise-rh/' }, { libelle: 'Manager', url: 'vous-etes/manager/' }, { libelle: 'Salarié', url: 'vous-etes/salarie/' }, { libelle: 'Demandeur d’emploi', url: 'vous-etes/demandeur-emploi/' }, { libelle: 'Indépendant ou particulier', url: 'vous-etes/independant-particulier/' }] },
   { libelle: 'Ressources', id: 'ressources', items: [

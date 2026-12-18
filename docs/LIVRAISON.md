@@ -75,3 +75,11 @@ Les photos du site (éoliennes, ingénieur et drone, main sur ordinateur, engren
 Photos validées le 18/12/2026 pour les 4 domaines et les fiches. Ailleurs, fonds aux couleurs de la charte.
 
 Cartes Formation, Recrutement et Dispositifs de l’accueil : sans image, à la demande de la cliente (18/12/2026). Photos esme.fr ajoutées par une autre session retirées à sa demande.
+
+## 8. Refonte du 18/12/2026 : style du catalogue 2027, POEI et financements
+
+- Graphisme repris du catalogue Formations 2027 : bandeaux bleu et nuit à trame de points, formes de la charte (cercle framboise, triangle rose), sections crème, cartes arrondies, sur-titres à pastille. Composants dans `build/composants.js`.
+- Page Recrutement (POEI) : schéma en 5 étapes Vous / Nous, avantages et conditions repris du catalogue. « Le coût de la formation pris en charge » est devenu « Un financement possible » (aucun financement garanti).
+- Page Financement : aiguillage par situation, puis une fiche par financement (plan de développement des compétences, OPCO, POEI, AIF, fonds des indépendants, financement personnel, CPF). Chaque fiche dit ce que c'est, pour qui, qui paie, combien et les étapes.
+- Nouvelle page `financement/independants-et-particuliers/`. La page OPCO cite les extraits relevés sur le site de chaque OPCO, avec leur date.
+- Sources ajoutées : Code du travail, articles L6353-5 et L6353-6 (rétractation de 10 jours, 30 % au plus), vérifiés sur Légifrance le 18/12/2026.

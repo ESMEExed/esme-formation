@@ -3,6 +3,7 @@
    Appelé par build.js avec le contexte de génération (fonctions et données partagées). */
 const fs = require('fs');
 const path = require('path');
+const K = require('./composants');
 
 module.exports = function (X) {
   const { C, O, DF, DA, DB, TVA, AUJ, esc, tbc, u, abs, euros, MOIS, dLong, dCourt, periode, heuresTxt, joursTxt, domaine, urlDomaine, urlFiche, urlArticle,
@@ -20,16 +21,16 @@ module.exports = function (X) {
   const sourceFT = b => (b && b.source && b.verifie !== undefined) ? b.source : FT;
 
   /* Gabarit de page de contenu */
-  function simple({ chemin, titre, h1, chapo, description, section = '', ar, corps, faq, jsonld = [], noindex = false, donnees = '', scripts = [], large = false }) {
+  function simple({ chemin, titre, h1, chapo, description, section = '', ar, corps, faq, jsonld = [], noindex = false, donnees = '', scripts = [], large = false, brut = false }) {
     setPage('/' + chemin);
     const fil = ar || [['Accueil', ''], [h1, chemin]];
     const html = `
 <section class="hero hero--page trame"><div class="conteneur">${ariane(fil)}
   <h1>${h1}</h1>${chapo ? `\n  <p class="chapo">${chapo}</p>` : ''}
 </div></section>
-<div class="section"><div class="conteneur${large ? '' : ' contenu-texte'}">
+${brut ? (typeof corps === 'function' ? corps() : corps) : `<div class="section"><div class="conteneur${large ? '' : ' contenu-texte'}">
 ${typeof corps === 'function' ? corps() : corps}
-</div></div>
+</div></div>`}
 ${faq ? `<section class="section section--creme" aria-labelledby="titre-faq-page"><div class="conteneur"><h2 id="titre-faq-page">Questions fréquentes</h2>${faqHtml(faq)}</div></section>` : ''}`;
     page({ chemin, titre: `${titre || h1.replace(/<[^>]+>/g, '')} | ESME Executive Education`, description, section, corps: html, noindex, donnees, scripts,
       jsonld: [ldAriane(fil), ...(faq ? [ldFaq(faq)] : []), ...jsonld] });
@@ -142,36 +143,57 @@ ${faq ? `<section class="section section--creme" aria-labelledby="titre-faq-page
       { q: 'Qui paie la formation ?', r: 'France Travail peut financer tout ou partie de la formation. L’OPCO de l’entreprise peut cofinancer, selon ses règles. Le montant est fixé par les financeurs ; la demande se fait avant l’entrée en formation.' },
       { q: 'Combien de temps faut-il prévoir ?', r: 'Comptez le temps de recrutement du candidat, le montage du dossier avec France Travail, puis la formation. Démarrez les démarches dès que le poste est identifié.' },
     ],
+    brut: true,
     corps: () => `
-<div class="contenu-texte">
-  <h2>Le principe</h2>
-  <p>La POEI s’adresse à une entreprise qui a un poste à pourvoir et à un demandeur d’emploi dont le profil est proche, mais pas encore complet. Avant l’embauche, le candidat suit une formation qui comble l’écart entre ses compétences et celles du poste. À l’issue, l’entreprise l’embauche dans les conditions convenues avec France Travail.</p>
-  <p>ESME Executive Education intervient comme organisme de formation : nous construisons le parcours à partir des formations du catalogue ou sur-mesure, en lien avec l’entreprise et le conseiller France Travail.</p>
-  ${conditionsPOEI()}
-  <p>${ext(sourceFT(poeiFT), 'La POEI sur francetravail.fr')}</p>
-  <h2>Les étapes</h2>
-  <ol class="etapes-numerotees">
-    <li><strong>Définir le poste et les compétences attendues.</strong> Vous décrivez le poste, nous identifions avec vous les compétences à acquérir.</li>
-    <li><strong>Déposer l’offre auprès de France Travail</strong> et identifier le candidat, avec votre conseiller.</li>
-    <li><strong>Construire le parcours de formation.</strong> Nous proposons un programme, une durée et un calendrier, à partir du catalogue ou sur-mesure.</li>
-    <li><strong>Monter le dossier POEI</strong> avec France Travail et, le cas échéant, la demande de cofinancement à votre OPCO. Tout est validé avant l’entrée en formation.</li>
-    <li><strong>Former le candidat.</strong> Formation, évaluation des acquis, attestation de fin de formation et certificat de réalisation.</li>
-    <li><strong>Embaucher</strong> dans les conditions convenues avec France Travail.</li>
-  </ol>
-  <h2>Ce que chacun y gagne</h2>
-</div>
+${K.bande('nuit', `
+  ${K.surTitre('Recrutez des profils adaptés')}
+  <h2 id="t-poei">Vous recrutez ? Nous vous accompagnons</h2>
+  <p class="chapeau">Vous peinez à trouver le bon profil ? Avec la préparation opérationnelle à l’emploi individuelle (POEI), nous formons votre ou vos futurs collaborateurs, demandeurs d’emploi, aux compétences précises du poste avant leur embauche. C’est un véritable onboarding, réalisé en amont. La formation peut être financée par France Travail et votre OPCO.</p>
+  ${K.etapes([
+    { qui: 'Vous', titre: 'Exprimez votre besoin', texte: 'Le ou les postes à pourvoir et les compétences attendues.' },
+    { qui: 'Nous', titre: 'Sourçons le ou les candidats', texte: 'Des profils qualifiés, demandeurs d’emploi.' },
+    { qui: 'Vous', titre: 'Sélectionnez', texte: 'Rencontrez les profils proposés et choisissez le ou les candidats qui vous correspondent.' },
+    { qui: 'Nous', titre: 'Formons', texte: 'Le ou les candidats, avec un programme construit pour les compétences du poste.' },
+    { qui: 'Vous', titre: 'Embauchez', texte: 'Un ou plusieurs collaborateurs opérationnels dès leur arrivée.' },
+  ], { titre: 'Les 5 étapes de la POEI' })}
+  <div class="deux-col">
+    ${K.avantages([
+      ['Un recrutement sécurisé', 'Le ou les candidats sont préparés à votre poste et à votre environnement.'],
+      ['Opérationnel dès son arrivée', 'Moins de temps d’adaptation, une montée en compétences plus rapide.'],
+      ['Un financement possible', 'France Travail peut financer la formation, avec la participation possible de votre OPCO, après accord sur dossier. Nous montons le dossier avec vous.'],
+    ])}
+    ${K.conditions([
+      ['Pour qui', 'Des demandeurs d’emploi inscrits à France Travail, indemnisés ou non.'],
+      ['Le contrat', `À l’issue de la formation : ${poeiFT.contratsVises.map(c => esc(c.replace(/ \(«.*?»[^)]*\)/, '').replace(/'/g, '’').replace(/^(Contrat|Un)/, m => m.toLowerCase()))).join(' ; ')}.`],
+      ['La formation', `Jusqu’à ${poeiFT.dureeMaxHeures} heures (${poeiFT.dureeMaxHeuresPublicsPrioritaires} heures pour certains publics prioritaires), avant la prise de poste, par un organisme certifié Qualiopi. Pas de durée minimale.`],
+      ['Les prérequis', 'Déposez votre offre auprès de France Travail et engagez-vous à embaucher. Être à jour de ses cotisations. Pas de licenciement économique sur le poste dans les 12 derniers mois, sauf dérogation.'],
+      ['Le financement', 'Décidé par France Travail sur dossier (plan de formation et devis) : aucun montant n’est fixé à l’avance. L’OPCO peut cofinancer selon la branche.'],
+    ])}
+  </div>
+  <div class="pied-bande">
+    <p class="note">Conditions relevées sur francetravail.fr le ${poeiFT.dateVerification.split('-').reverse().join('/')}, susceptibles d’évoluer : nous vérifions avec vous l’éligibilité de chaque recrutement. Seule la décision de France Travail fait foi. ${ext(sourceFT(poeiFT), 'La POEI sur francetravail.fr')}</p>
+    <a class="btn btn--framboise" href="#je-recrute">Parlons de votre recrutement</a>
+  </div>`, { titreId: 't-poei' })}
+${K.bande('blanc', `
+  ${K.surTitre('Comprendre la POEI')}
+  <h2>La POEI, expliquée simplement</h2>
+  <div class="grille grille--2" style="margin-top:1.5rem">
+    <div class="carte"><h3>C’est quoi ?</h3><p>Une formation suivie <strong>avant</strong> l’embauche, pour combler l’écart entre ce que sait faire le candidat et ce que demande le poste. Elle est montée à trois : l’entreprise qui recrute, le demandeur d’emploi et France Travail. Nous intervenons comme organisme de formation.</p></div>
+    <div class="carte"><h3>Pourquoi c’est utile ?</h3><p>Vous élargissez votre recrutement à des profils proches mais incomplets. Le collaborateur arrive en connaissant déjà les compétences clés de son poste.</p></div>
+    <div class="carte"><h3>Qui paie quoi ?</h3><p>France Travail décide du financement de la formation, à partir du plan de formation et du devis. L’OPCO de votre entreprise peut compléter, selon la branche. Pendant la formation, le candidat reste demandeur d’emploi : il n’est pas encore votre salarié.</p></div>
+    <div class="carte"><h3>Combien de temps ?</h3><p>Jusqu’à ${poeiFT.dureeMaxHeures} heures de formation. Ajoutez le temps de sélection du candidat et de validation du dossier par France Travail : démarrez dès que le poste est identifié.</p></div>
+  </div>
+  <h3 style="margin-top:2.5rem">Ce que chacun y gagne</h3>
   <div class="grille grille--3">
     <div class="carte"><h3>L’entreprise</h3><ul><li>Un collaborateur formé aux besoins du poste dès son arrivée.</li><li>Un recrutement élargi à des profils proches.</li><li>Une formation qui peut être financée par France Travail, avec un cofinancement possible de l’OPCO.</li></ul></div>
     <div class="carte"><h3>Le candidat</h3><ul><li>Une formation ciblée sur un poste identifié.</li><li>Une perspective d’embauche à l’issue de la formation.</li><li>Une attestation de fin de formation et un certificat de réalisation.</li></ul></div>
-    <div class="carte"><h3>Le conseiller France Travail</h3><ul><li>Un parcours de formation construit sur les besoins réels du poste.</li><li>Un interlocuteur unique côté organisme de formation.</li><li>Un suivi de l’assiduité et des acquis.</li></ul></div>
+    <div class="carte"><h3>Le conseiller France Travail</h3><ul><li>Un parcours construit sur les besoins réels du poste.</li><li>Un interlocuteur unique côté organisme de formation.</li><li>Un suivi de l’assiduité et des acquis.</li></ul></div>
   </div>
-<div class="contenu-texte">
-  <h2>Le financement</h2>
-  <p>France Travail peut financer la formation, selon ses règles et son enveloppe. L’OPCO de l’entreprise peut compléter. Le montant et les conditions sont fixés par les financeurs : rien n’est acquis avant leur accord écrit, et la demande doit être faite avant le début de la formation. ${lien('financement/simulateur/', 'Simulez votre financement')}.</p>
-  <p>À lire : ${lienArticle('poei-former-un-candidat-avant-de-l-embaucher')}.</p>
-</div>
-  <h2>Contactez-nous</h2>
-  <div class="grille grille--2" style="align-items:start">${formRecrute}${formCherche}</div>` });
+  <p class="attention"><strong>À savoir : </strong>la demande doit être validée par France Travail avant l’entrée en formation. Nous ne garantissons ni le financement ni l’embauche : le financement dépend de la décision de France Travail et de l’OPCO, l’embauche de l’entreprise. ${lien('financement/france-travail/', 'Tous les financements France Travail')} · À lire : ${lienArticle('poei-former-un-candidat-avant-de-l-embaucher')}</p>`)}
+${K.bande('creme', `
+  ${K.surTitre('Contact')}
+  <h2>Parlons de votre projet</h2>
+  <div class="grille grille--2" style="align-items:start">${formRecrute}${formCherche}</div>`)}` });
 
   /* ===================== DISPOSITIFS ===================== */
   const DISP = [

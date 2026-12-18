@@ -19,97 +19,233 @@ module.exports = function (X, Y) {
     { q: 'Quand faut-il faire la demande de prise en charge ?', r: 'Toujours avant le début de la formation, en tenant compte du délai de réponse du financeur. Attendez l’accord écrit avant de confirmer l’inscription si votre budget en dépend.' },
     { q: 'Que se passe-t-il si le financement est refusé ?', r: 'Le client reste redevable du coût de la formation, comme le prévoient nos conditions générales de vente. C’est pourquoi nous conseillons d’attendre l’accord avant la signature si le financement est indispensable.' },
   ];
-  simple({ chemin: 'financement/', h1: 'Financer votre formation', titre: 'Financement de la formation professionnelle',
-    chapo: 'Plan de développement des compétences, OPCO, France Travail, fonds des indépendants : les financements possibles selon votre situation.',
-    description: 'Financer une formation non certifiante : plan de développement des compétences, OPCO, POEI et AIF avec France Travail, fonds des indépendants. Simulateur en ligne.',
-    section: 'financement', ar: [['Accueil', ''], ['Financement', 'financement/']], large: true, faq: faqFin,
+  /* ---------- Fiches d'identité des financements (refonte 18/12/2026) ---------- */
+  const K = require('./composants');
+  const dFr = d => d ? d.split('-').reverse().join('/') : '';
+  const LF = art => ext(`https://code.travail.gouv.fr/code-du-travail/${art.toLowerCase()}`, `article ${art} du Code du travail`);
+  const fafcea = DB.fondsIndependants.find(f => f.id === 'fafcea');
+  const akto = DB.opco.find(o => o.id === 'akto');
+  const FICHES = {
+    plan: {
+      id: 'plan', pastille: '1', titre: 'Le plan de développement des compétences', sousTitre: 'Pour former un salarié : la voie principale',
+      intro: 'C’est l’ensemble des formations que l’employeur décide de faire suivre à ses salariés. Le Code du travail lui demande d’adapter les salariés à leur poste et de veiller au maintien de leur capacité à occuper un emploi (article L6321-1). Nos formations s’inscrivent dans ce cadre.',
+      identite: [
+        ['Pour qui', 'Tous les salariés de l’entreprise, quel que soit leur contrat.'],
+        ['Qui décide', 'L’employeur. Le salarié peut proposer une formation ; l’employeur l’accepte ou non.'],
+        ['Qui paie', 'L’entreprise. Si elle a moins de 50 salariés, son OPCO peut prendre en charge tout ou partie du coût, selon ses critères.'],
+        ['Le salaire', 'En règle générale, la formation a lieu pendant le temps de travail et le salaire est maintenu. Certaines formations peuvent se dérouler en partie hors temps de travail, avec l’accord du salarié et dans les limites du Code du travail.'],
+        ['Combien', 'Le prix de la formation, indiqué sur chaque fiche pour l’inter-entreprises, ou sur devis pour l’intra et le sur-mesure.'],
+        ['Les documents', 'Convention de formation, programme, convocation, puis attestation de fin de formation et certificat de réalisation.'],
+      ],
+      etapes: [
+        { titre: 'Identifier le besoin', texte: 'Un projet, un nouveau poste, l’entretien professionnel.' },
+        { titre: 'Choisir la formation', texte: 'Programme détaillé et devis sur simple demande.' },
+        { titre: 'Valider en interne', texte: 'Accord du manager ou du service RH.' },
+        { titre: 'Demander l’aide de l’OPCO', texte: 'Moins de 50 salariés : avant le début de la formation.' },
+        { titre: 'Signer et se former', texte: 'Convention signée, convocation, formation, certificat de réalisation.' },
+      ],
+      attention: 'si votre budget dépend de l’OPCO, attendez son accord écrit avant de confirmer l’inscription.',
+      source: `Source : ${LF('L6321-1')}.`,
+      suite: lien('financement/plan-de-developpement-des-competences/', 'Le plan de développement des compétences en détail'),
+    },
+    opco: {
+      id: 'opco', pastille: '2', titre: 'L’OPCO', sousTitre: 'Pour les entreprises de moins de 50 salariés',
+      intro: 'Les opérateurs de compétences (OPCO) sont des organismes agréés par l’État. Il en existe 11, chacun pour un ensemble de branches professionnelles. Pour les entreprises de moins de 50 salariés, ils peuvent financer des formations du plan de développement des compétences, avec les contributions formation versées par les entreprises.',
+      identite: [
+        ['Pour qui', 'Les entreprises de moins de 50 salariés. Au-delà, l’entreprise finance elle-même ; certains OPCO proposent des aides ciblées.'],
+        ['Quel OPCO', 'Il dépend de votre convention collective, indiquée sur les bulletins de paie (code IDCC). Votre expert-comptable ou votre service RH le connaît.'],
+        ['Ce qui est pris en charge', 'Tout ou partie des coûts de la formation, parfois les salaires et les frais de déplacement, selon les règles de votre branche.'],
+        ['Combien', 'Chaque OPCO fixe des plafonds : par heure de formation, par salarié ou par an et par entreprise. Ils changent chaque année et dépendent des fonds disponibles.'],
+        ['Qui reçoit l’argent', 'Selon l’OPCO, il paie directement l’organisme de formation ou rembourse l’entreprise après la formation.'],
+        ['Quand demander', 'Toujours avant le début de la formation. Certains OPCO fixent un délai minimal : Constructys demande par exemple un dossier complet au moins 15 jours avant.'],
+      ],
+      etapes: [
+        { titre: 'Trouver votre OPCO', texte: 'Grâce au code IDCC de votre convention collective.' },
+        { titre: 'Demander devis et programme', texte: 'Nous vous les envoyons rapidement.' },
+        { titre: 'Déposer la demande', texte: 'Sur l’espace en ligne de l’OPCO, avant la formation.' },
+        { titre: 'Recevoir l’accord', texte: 'Il précise le montant pris en charge.' },
+        { titre: 'Former, puis justifier', texte: 'Certificat de réalisation, émargements et facture.' },
+      ],
+      attention: `les enveloppes peuvent être épuisées en cours d’année. Exemple : au 16/12/2026, AKTO indiquait avoir suspendu le financement du plan des moins de 50 salariés dans 11 branches. ${akto ? ext(akto.source, 'Lire l’annonce d’AKTO') : ''}`,
+      suite: `${lien('financement/opco/', 'Les 11 OPCO et les règles relevées sur leurs sites')} · ${lien('financement/simulateur/', 'Simuler votre prise en charge')}`,
+    },
+    poei: {
+      id: 'poei', pastille: '3', titre: 'La POEI', sousTitre: 'Pour former un demandeur d’emploi avant de l’embaucher',
+      intro: 'La préparation opérationnelle à l’emploi individuelle permet à une entreprise qui recrute de faire former un demandeur d’emploi aux compétences du poste, avant son embauche. Elle se monte avec France Travail.',
+      identite: [
+        ['Pour qui', 'Une entreprise qui a déposé une offre auprès de France Travail, et un demandeur d’emploi inscrit, indemnisé ou non.'],
+        ['Le contrat', 'À l’issue de la formation : CDI, CDD d’au moins 6 mois, contrat de professionnalisation ou d’apprentissage, ou autres contrats listés par France Travail.'],
+        ['La durée', `Jusqu’à ${poeiFT.dureeMaxHeures} heures de formation, avant la prise de poste. Pas de durée minimale.`],
+        ['Qui paie', 'France Travail décide du financement sur dossier, à partir du plan de formation et du devis. L’OPCO de l’entreprise peut compléter selon la branche.'],
+        ['Combien', 'Aucun montant n’est publié à l’avance : il est fixé dans la décision de France Travail.'],
+        ['Le statut du candidat', 'Pendant la formation, il reste demandeur d’emploi : il n’est pas encore salarié de l’entreprise.'],
+      ],
+      etapes: [
+        { qui: 'Vous', titre: 'Exprimez votre besoin' }, { qui: 'Nous', titre: 'Sourçons les candidats' }, { qui: 'Vous', titre: 'Sélectionnez' }, { qui: 'Nous', titre: 'Formons' }, { qui: 'Vous', titre: 'Embauchez' },
+      ],
+      attention: 'le dossier doit être validé par France Travail avant l’entrée en formation. Nous ne garantissons ni le financement ni l’embauche.',
+      source: `Conditions relevées sur francetravail.fr le ${dFr(poeiFT.dateVerification)} : ${ext(sourceFT(poeiFT), 'la POEI sur francetravail.fr')}.`,
+      suite: lien('recrutement/', 'La POEI en détail, avec le schéma complet'),
+    },
+    aif: {
+      id: 'aif', pastille: '4', titre: 'L’aide individuelle à la formation (AIF)', sousTitre: 'Pour un demandeur d’emploi, sans employeur à ce stade',
+      intro: 'L’AIF est une aide de France Travail qui peut financer une formation utile à votre retour à l’emploi, lorsqu’aucun autre financement ne la couvre entièrement.',
+      identite: [
+        ['Pour qui', 'Les demandeurs d’emploi inscrits à France Travail, indemnisés ou non, et les personnes en contrat de sécurisation professionnelle.'],
+        ['La condition clé', 'La formation doit être validée par votre conseiller et cohérente avec votre projet personnalisé d’accès à l’emploi (PPAE).'],
+        ['Qui décide', 'France Travail accepte ou refuse le devis. L’aide n’est jamais automatique.'],
+        ['Combien', 'Aucun montant ni plafond n’est publié : la décision est prise dossier par dossier.'],
+      ],
+      etapes: [
+        { qui: 'Vous', titre: 'Parlez du projet à votre conseiller' }, { qui: 'Nous', titre: 'Établissons le devis en ligne' }, { qui: 'Vous', titre: 'Validez le devis' }, { qui: 'France Travail', titre: 'Accepte ou refuse' }, { qui: 'Vous', titre: 'Entrez en formation après l’accord' },
+      ],
+      attention: 'sans accord de France Travail avant le début de la formation, son coût reste à votre charge.',
+      source: `Conditions relevées sur francetravail.fr le ${dFr(aifFT.dateVerification)} : ${ext(sourceFT(aifFT), 'l’AIF sur francetravail.fr')}.`,
+      suite: lien('financement/france-travail/', 'POEI et AIF : les démarches avec France Travail'),
+    },
+    independants: {
+      id: 'independants', pastille: '5', titre: 'Le fonds d’assurance formation des indépendants', sousTitre: 'Pour les artisans, professions libérales, commerçants, exploitants…',
+      intro: 'Les travailleurs indépendants versent une contribution à la formation professionnelle (CFP). En échange, ils peuvent demander la prise en charge d’une formation à leur fonds d’assurance formation, qui dépend de leur activité.',
+      identite: [
+        ['Quel fonds', 'Artisans : FAFCEA. Professions libérales : FIF PL. Dirigeants non salariés du commerce, de l’industrie et des services : AGEFICE. Médecins libéraux : FAF PM. Exploitants agricoles : VIVEA.'],
+        ['Qui paie', 'Le fonds prend en charge une partie du coût, selon ses critères annuels ; le reste est à votre charge.'],
+        ['Combien', `Variable selon le fonds, l’activité et l’année. Exemple relevé : au FAFCEA, pour 2027, formation transverse plafonnée à 25 € de l’heure (CFP supérieure à 85 €) ou 600 € par an et par entreprise (CFP inférieure ou égale à 85 €). ${fafcea ? ext(fafcea.source, 'Critères du FAFCEA') : ''}`],
+        ['Pièces souvent demandées', 'Devis, programme, attestation de versement de la CFP, puis attestation de présence et facture.'],
+      ],
+      etapes: [
+        { titre: 'Identifier votre fonds', texte: 'Selon votre activité.' },
+        { titre: 'Demander devis et programme', texte: 'Nous vous les envoyons.' },
+        { titre: 'Déposer la demande', texte: 'Avant la formation, sur le site du fonds.' },
+        { titre: 'Recevoir la réponse', texte: 'Elle fixe le montant pris en charge.' },
+        { titre: 'Se former, puis justifier', texte: 'Pour obtenir le remboursement.' },
+      ],
+      attention: 'les critères changent chaque année. Vérifiez-les sur le site de votre fonds avant de déposer la demande.',
+      suite: lien('financement/independants-et-particuliers/', 'Indépendants et particuliers : le détail'),
+    },
+    personnel: {
+      id: 'personnel', pastille: '6', titre: 'Le financement personnel', sousTitre: 'Vous payez vous-même votre formation',
+      intro: 'Vous pouvez suivre une formation inter-entreprises à titre personnel et à vos frais. La loi vous protège : un contrat de formation professionnelle est signé avant toute inscription définitive et tout paiement.',
+      identite: [
+        ['Pour qui', 'Toute personne qui finance elle-même sa formation : particulier, salarié dont l’employeur ne finance pas, indépendant pour la part non prise en charge.'],
+        ['Le contrat', 'Il précise le programme, la durée, les prérequis, les modalités d’évaluation, le prix et les conditions en cas d’abandon.'],
+        ['Rétractation', 'Vous disposez de 10 jours après la signature pour vous rétracter, par lettre recommandée avec avis de réception.'],
+        ['Paiement', 'Rien ne peut vous être demandé pendant ces 10 jours. Ensuite, 30 % du prix au plus, puis le solde au fur et à mesure de la formation.'],
+      ],
+      source: `Sources : ${LF('L6353-5')} et ${LF('L6353-6')}.`,
+    },
+    cpf: {
+      id: 'cpf', pastille: '7', titre: 'Et le CPF ?', sousTitre: 'Il ne peut pas financer nos formations',
+      intro: nonMob,
+      identite: [
+        ['Pourquoi', 'Le compte personnel de formation finance des actions qui mènent à une certification enregistrée auprès de France compétences. Nos formations ne délivrent pas de certification : elles ne sont pas éligibles.'],
+        ['Ce que vous recevez', 'Une attestation de fin de formation et un certificat de réalisation, qui servent de justificatifs aux financeurs.'],
+        ['Que faire alors', 'Regardez les autres pistes de cette page : plan de développement des compétences, OPCO, France Travail, fonds des indépendants ou financement personnel.'],
+      ],
+      source: `Source : ${LF('L6323-6')}.`,
+    },
+  };
+  const regles = `${K.bande('nuit', `
+    ${K.surTitre('L’essentiel')}
+    <h2>Quatre règles à retenir, quel que soit le financement</h2>
+    ${K.etapes([
+      { titre: 'Demander avant', texte: 'La demande de prise en charge se fait toujours avant le début de la formation.' },
+      { titre: 'Attendre l’accord écrit', texte: 'Seul l’accord du financeur fait foi. Sans accord, la formation reste à la charge du client.' },
+      { titre: 'Le financeur fixe le montant', texte: 'Les plafonds dépendent du financeur, de la branche et de l’année.' },
+      { titre: 'Nous vous aidons', texte: 'Devis, programme, justificatifs : nous préparons les documents demandés.' },
+    ], { titre: 'Quatre règles du financement' })}
+    <div class="pied-bande"><p class="note">${MENTION}</p><a class="btn btn--framboise" href="${u('financement/simulateur/')}">Simuler mon financement</a></div>`, { forme: true })}`;
+  const AIG = [
+    ['Entreprise de moins de 50 salariés', 'opco', 'L’OPCO', 'au titre du plan de développement des compétences'],
+    ['Entreprise de 50 salariés et plus', 'plan', 'Le plan de développement des compétences', 'financé par l’entreprise'],
+    ['Entreprise qui recrute un demandeur d’emploi', 'poei', 'La POEI', 'avec France Travail, cofinancement OPCO possible'],
+    ['Salarié', 'plan', 'Une demande à votre employeur', 'sinon, le financement personnel'],
+    ['Demandeur d’emploi avec un poste en vue', 'poei', 'La POEI', 'montée par l’entreprise qui recrute'],
+    ['Demandeur d’emploi sans employeur', 'aif', 'L’aide individuelle à la formation', 'à étudier avec votre conseiller'],
+    ['Travailleur indépendant', 'independants', 'Votre fonds d’assurance formation', 'FAFCEA, FIF PL, AGEFICE, FAF PM, VIVEA'],
+    ['Particulier', 'personnel', 'Le financement personnel', 'avec un contrat de formation protecteur'],
+  ];
+  simple({ chemin: 'financement/', h1: 'Financer votre formation', titre: 'Financement de la formation professionnelle : chaque solution expliquée',
+    chapo: 'Plan de développement des compétences, OPCO, POEI, aide de France Travail, fonds des indépendants, financement personnel : à qui s’adresser, qui paie, combien et dans quel ordre.',
+    description: 'Financer une formation : plan de développement des compétences, OPCO, POEI, AIF, fonds des indépendants, financement personnel. Chaque solution expliquée.',
+    section: 'financement', ar: [['Accueil', ''], ['Financement', 'financement/']], faq: faqFin, brut: true,
     corps: () => `
-  <div class="grille grille--2">
-    <article class="carte"><h2 style="font-size:1.25rem;margin:0">${lien('financement/simulateur/', 'Simulateur de financement')}</h2><p>Quatre questions, moins de 2 minutes : coût, pistes de financement, démarches et pièces à prévoir.</p></article>
-    <article class="carte"><h2 style="font-size:1.25rem;margin:0">${lien('financement/plan-de-developpement-des-competences/', 'Plan de développement des compétences')}</h2><p>La voie principale pour former un salarié : l’entreprise décide et finance.</p></article>
-    <article class="carte"><h2 style="font-size:1.25rem;margin:0">${lien('financement/opco/', 'OPCO')}</h2><p>Pour les entreprises de moins de 50 salariés, une prise en charge possible selon les critères de l’OPCO.</p></article>
-    <article class="carte"><h2 style="font-size:1.25rem;margin:0">${lien('financement/france-travail/', 'France Travail')}</h2><p>POEI en cas de recrutement, aide individuelle à la formation à étudier avec votre conseiller.</p></article>
-  </div>
-  <div class="contenu-texte"><h2>Qui finance quoi ?</h2></div>
-  <div class="tableau-defilant"><table><thead><tr><th scope="col">Votre situation</th><th scope="col">Piste principale</th><th scope="col">Autres possibilités</th></tr></thead><tbody>
-    <tr><th scope="row">Entreprise de moins de 50 salariés</th><td>OPCO, au titre du plan de développement des compétences, selon ses critères et fonds disponibles</td><td>Financement direct par l’entreprise</td></tr>
-    <tr><th scope="row">Entreprise de 50 salariés et plus</th><td>Plan de développement des compétences, financé par l’entreprise</td><td>Aides spécifiques à vérifier auprès de l’OPCO</td></tr>
-    <tr><th scope="row">Entreprise qui recrute un demandeur d’emploi</th><td>POEI avec France Travail</td><td>Cofinancement possible de l’OPCO</td></tr>
-    <tr><th scope="row">Salarié</th><td>Demande à l’employeur</td><td>Financement personnel</td></tr>
-    <tr><th scope="row">Demandeur d’emploi avec promesse d’embauche</th><td>POEI</td><td>—</td></tr>
-    <tr><th scope="row">Demandeur d’emploi sans employeur</th><td>Aide individuelle à la formation, à étudier avec le conseiller</td><td>Financement personnel</td></tr>
-    <tr><th scope="row">Indépendant</th><td>Fonds d’assurance formation de l’activité</td><td>Financement personnel</td></tr>
-    <tr><th scope="row">Particulier</th><td>Financement personnel</td><td>Demande à l’employeur si vous êtes salarié</td></tr>
-  </tbody></table></div>
-  <div class="contenu-texte"><h2>Pourquoi pas le CPF ?</h2><p>${nonMob}</p><p class="mention-legale">${MENTION}</p><p>À lire : ${lienArticle('comment-financer-une-formation-non-certifiante')}</p></div>` });
+${K.bande('blanc', `
+  ${K.surTitre('Par où commencer')}
+  <h2>Quel financement pour votre situation ?</h2>
+  <p class="chapeau">Repérez votre situation : la flèche vous mène à l’explication du financement adapté, plus bas sur cette page.</p>
+  <ul class="aiguillage">${AIG.map(([sit, id, nom, pre]) => `<li><p class="situation">${sit}</p><p class="vers"><a href="#${id}">${nom}</a></p><small>${pre}</small></li>`).join('')}</ul>`)}
+${K.bande('creme', `
+  ${K.surTitre('Chaque financement, expliqué')}
+  <p class="chapeau" style="font-size:1.3rem;font-weight:700;color:var(--nuit)">Pour chacun : ce que c’est, pour qui, qui paie, combien, et les étapes dans l’ordre.</p>
+  ${Object.values(FICHES).map(K.ficheFin).join('')}`)}
+${regles}` });
 
-  simple({ chemin: 'financement/opco/', h1: 'Financement par l’OPCO', titre: 'OPCO : prise en charge d’une formation',
-    chapo: 'Les opérateurs de compétences (OPCO) accompagnent les entreprises de leur branche. Pour les entreprises de moins de 50 salariés, ils peuvent financer des formations du plan de développement des compétences.',
-    description: 'OPCO : qui peut en bénéficier, comment trouver le sien, comment faire une demande de prise en charge avant la formation, pièces à fournir.',
-    section: 'financement', ar: [['Accueil', ''], ['Financement', 'financement/'], ['OPCO', 'financement/opco/']],
+  const sansSuite = f => ({ ...f, suite: '' });
+  const ARF = (nom, ch) => [['Accueil', ''], ['Financement', 'financement/'], [nom, ch]];
+  const baremesOpco = DB.opco.map(o => `<tr><th scope="row">${o.source ? ext(o.source, esc(o.nom)) : esc(o.nom)}</th><td>${o.citation ? `<blockquote>${esc(o.citation)}</blockquote>` : 'Règles non relevées : consultez le site de l’OPCO.'}</td><td>${o.dateVerification ? dFr(o.dateVerification) : '—'}</td></tr>`).join('');
+
+  simple({ chemin: 'financement/opco/', h1: 'Financement par l’OPCO', titre: 'OPCO : prise en charge d’une formation, expliquée pas à pas',
+    chapo: 'Les opérateurs de compétences (OPCO) peuvent financer les formations des entreprises de moins de 50 salariés. Qui est concerné, comment trouver le vôtre, combien et dans quel ordre faire la demande.',
+    description: 'OPCO : qui peut en bénéficier, comment trouver le sien, plafonds relevés sur le site de chaque OPCO, demande de prise en charge avant la formation, pièces à fournir.',
+    section: 'financement', ar: ARF('OPCO', 'financement/opco/'), brut: true,
     faq: faqFin.slice(1, 3).concat(faqFin.slice(5)),
     corps: () => `
-  <h2>Qui peut en bénéficier ?</h2>
-  <p>Chaque entreprise relève d’un OPCO, déterminé par sa convention collective (indiquée sur les bulletins de paie) ou par son activité. Pour les entreprises de moins de 50 salariés, l’OPCO peut prendre en charge tout ou partie d’une formation inscrite au plan de développement des compétences, selon ses critères et les fonds disponibles. Au-delà, l’entreprise finance elle-même, avec d’éventuelles aides spécifiques de son OPCO.</p>
-  <h2>Les 11 OPCO</h2>
-  <div class="tableau-defilant"><table><thead><tr><th scope="col">OPCO</th><th scope="col">Secteurs couverts</th></tr></thead><tbody>${opcoListe}</tbody></table></div>
-  <h2>Faire sa demande, étape par étape</h2>
-  <ol><li>Identifiez votre OPCO (convention collective, expert-comptable, service RH).</li><li>Demandez-nous un devis et le programme de la formation.</li><li>Déposez la demande sur l’espace en ligne de l’OPCO, <strong>avant le début de la formation</strong>.</li><li>Attendez l’accord écrit, qui précise le montant pris en charge.</li><li>Après la formation, nous transmettons les justificatifs prévus (certificat de réalisation, feuilles d’émargement, facture), à vous ou directement à l’OPCO en cas de subrogation.</li></ol>
-  <h2>Pièces à prévoir</h2><ul><li>Devis et convention de formation</li><li>Programme détaillé</li><li>Après la formation : certificat de réalisation, feuilles d’émargement, facture</li></ul>
-  <h2>Les montants</h2>
-  <p>Les plafonds de prise en charge varient selon l’OPCO, la branche, la taille de l’entreprise et l’année. Nous ne publions un montant que lorsqu’il a été vérifié sur le site officiel de l’OPCO ; sinon le simulateur indique « Montant à confirmer avec votre OPCO ». ${C.preview ? 'État des vérifications : voir docs/baremes-sources.md.' : ''}</p>
-  <p class="mention-legale">${MENTION}</p>
-  <p>À lire : ${lienArticle('opco-qui-peut-en-beneficier-comment-faire-sa-demande')}</p>
-  ${cta('Estimer votre prise en charge', 'Indiquez votre OPCO et la formation choisie.', btn('financement/simulateur/', 'Simuler mon financement') + btnRdv('btn btn--framboise'))}` });
+${K.bande('blanc', K.ficheFin(sansSuite(FICHES.opco)))}
+${K.bande('creme', `
+  ${K.surTitre('Trouver votre OPCO')}
+  <h2>Les 11 OPCO et les secteurs qu’ils couvrent</h2>
+  <p class="chapeau">Votre OPCO dépend de votre convention collective. Le nom de chaque OPCO renvoie vers son site officiel.</p>
+  <div class="tableau-defilant"><table><thead><tr><th scope="col">OPCO</th><th scope="col">Secteurs couverts</th></tr></thead><tbody>${opcoListe}</tbody></table></div>`)}
+${K.bande('blanc', `
+  ${K.surTitre('Combien')}
+  <h2>Ce que disent les OPCO sur leurs sites</h2>
+  <p class="chapeau">Extraits relevés sur le site officiel de chaque OPCO, pour les entreprises de moins de 50 salariés. Les règles changent chaque année et peuvent varier selon votre branche : seul votre OPCO peut confirmer le montant.</p>
+  <div class="tableau-defilant"><table class="tableau-baremes"><thead><tr><th scope="col">OPCO</th><th scope="col">Extrait de la page officielle</th><th scope="col">Relevé le</th></tr></thead><tbody>${baremesOpco}</tbody></table></div>
+  <h3 style="margin-top:2rem">Pièces à prévoir</h3>
+  <ul><li>Avant la formation : devis, programme détaillé, convention de formation.</li><li>Après la formation : certificat de réalisation, feuilles d’émargement, facture.</li></ul>
+  <p>À lire : ${lienArticle('opco-qui-peut-en-beneficier-comment-faire-sa-demande')}</p>`)}
+${regles}` });
 
   simple({ chemin: 'financement/plan-de-developpement-des-competences/', h1: 'Plan de développement des compétences', titre: 'Plan de développement des compétences : financer la formation des salariés',
     chapo: 'L’ensemble des formations que l’entreprise décide de financer pour ses salariés. C’est la voie principale pour suivre nos formations.',
-    description: 'Plan de développement des compétences : obligations de l’employeur, formations concernées, financement par l’entreprise et l’OPCO, démarche pour le salarié.',
-    section: 'financement', ar: [['Accueil', ''], ['Financement', 'financement/'], ['Plan de développement des compétences', 'financement/plan-de-developpement-des-competences/']],
+    description: 'Plan de développement des compétences : obligations de l’employeur, qui paie, salaire pendant la formation, rôle de l’OPCO, démarche pour le salarié et l’employeur.',
+    section: 'financement', ar: ARF('Plan de développement des compétences', 'financement/plan-de-developpement-des-competences/'), brut: true,
     corps: () => `
-  <h2>Le principe</h2>
-  <p>L’employeur assure l’adaptation des salariés à leur poste de travail et veille au maintien de leur capacité à occuper un emploi (article L6321-1 du Code du travail). Les formations qu’il décide de financer forment le plan de développement des compétences. Elles se déroulent en principe pendant le temps de travail, avec maintien de la rémunération.</p>
-  <h2>Qui finance ?</h2>
-  <ul><li><strong>Moins de 50 salariés :</strong> l’entreprise, avec une prise en charge possible de son OPCO, selon ses critères et ses fonds disponibles.</li><li><strong>50 salariés et plus :</strong> l’entreprise, sur son budget formation ; certains OPCO proposent des aides spécifiques à vérifier.</li></ul>
-  <h2>Vous êtes salarié</h2>
-  <p>Présentez la formation à votre manager ou au service RH : objectifs, lien avec votre poste, dates, coût. Le programme détaillé et un devis facilitent la décision. L’entretien professionnel est un bon moment pour en parler.</p>
-  <h2>Vous êtes employeur</h2>
-  <p>Recensez les besoins, priorisez-les, choisissez le format (inter, intra, sur-mesure), puis déposez les demandes de prise en charge avant le début des formations. Si l’entreprise a un comité social et économique, il est consulté sur les orientations de la formation selon les règles applicables.</p>
-  <p>À lire : ${lienArticle('construire-son-plan-de-developpement-des-competences-2027')}</p>
-  ${ctaStandard}` });
+${K.bande('blanc', K.ficheFin(sansSuite(FICHES.plan)))}
+${K.bande('creme', `
+  ${K.surTitre('Concrètement')}
+  <h2>Comment s’y prendre</h2>
+  <div class="grille grille--2" style="margin-top:1.5rem">
+    <div class="carte"><h3>Vous êtes salarié</h3><p>Présentez la formation à votre manager ou au service RH : objectifs, lien avec votre poste, dates, coût. Le programme détaillé et un devis facilitent la décision. L’entretien professionnel est un bon moment pour en parler.</p><p>Si votre employeur ne finance pas, vous pouvez vous inscrire à vos frais : ${lien('financement/independants-et-particuliers/', 'le financement personnel')}.</p></div>
+    <div class="carte"><h3>Vous êtes employeur</h3><p>Recensez les besoins, priorisez-les, choisissez le format (inter, intra, sur-mesure), puis déposez les demandes de prise en charge avant le début des formations. Si l’entreprise a un comité social et économique, il est consulté sur les orientations de la formation selon les règles applicables.</p><p>Moins de 50 salariés : ${lien('financement/opco/', 'votre OPCO peut participer')}.</p></div>
+  </div>
+  <p style="margin-top:1.5rem">À lire : ${lienArticle('construire-son-plan-de-developpement-des-competences-2027')}</p>`)}
+${regles}` });
 
-  const conditionsPOEI = () => poeiFT.conditionsVerifiees ? `<ul>
-    <li><strong>L’entreprise</strong> a déposé une offre d’emploi auprès de France Travail, est à jour de ses cotisations et n’a pas procédé à un licenciement économique sur le poste dans les 12 mois précédents (sauf dérogation).</li>
-    <li><strong>Le candidat</strong> est demandeur d’emploi inscrit à France Travail, indemnisé ou non.</li>
-    <li><strong>Le contrat proposé</strong> après la formation : ${poeiFT.contratsVises.map(c => esc(c.replace(/ \(«.*?»[^)]*\)/, '').replace(/'/g, '’').replace(/^(Contrat|Un)/, m => m.toLowerCase()))).join(' ; ')}.</li>
-    <li><strong>La formation</strong>, assurée par un organisme certifié Qualiopi, dure au plus ${poeiFT.dureeMaxHeures} heures (${poeiFT.dureeMaxHeuresPublicsPrioritaires} heures pour certains publics prioritaires). Il n’y a pas de durée minimale.</li>
-    <li><strong>Le financement</strong> par France Travail est décidé sur dossier, à partir du plan de formation et du devis : aucun montant n’est fixé à l’avance. L’OPCO de l’entreprise peut cofinancer selon la branche.</li>
-  </ul>
-  <p class="aide">Conditions relevées sur francetravail.fr le ${poeiFT.dateVerification.split('-').reverse().join('/')}. Seule la décision de France Travail fait foi.</p>` : '';
-  const conditionsAIF = () => aifFT.conditionsVerifiees ? `<ul>
-    <li>Vous êtes demandeur d’emploi inscrit à France Travail, indemnisé ou non.</li>
-    <li>La formation est validée par votre conseiller et cohérente avec votre projet personnalisé d’accès à l’emploi.</li>
-    <li>Elle ne peut pas être financée entièrement par un autre dispositif.</li>
-    <li>Nous établissons un devis en ligne ; vous le validez, puis France Travail l’accepte ou le refuse. Aucun montant ni plafond n’est publié.</li>
-  </ul>
-  <p class="aide">Conditions relevées sur francetravail.fr le ${aifFT.dateVerification.split('-').reverse().join('/')}.</p>` : '';
   simple({ chemin: 'financement/france-travail/', h1: 'Financement par France Travail', titre: 'France Travail : POEI et aide individuelle à la formation',
-    chapo: 'Pour les demandeurs d’emploi inscrits : la POEI si une entreprise recrute, l’aide individuelle à la formation à étudier avec le conseiller.',
-    description: 'France Travail : POEI pour former un demandeur d’emploi avant son embauche, aide individuelle à la formation (AIF). Conditions et démarches.',
-    section: 'financement', ar: [['Accueil', ''], ['Financement', 'financement/'], ['France Travail', 'financement/france-travail/']],
+    chapo: 'Deux solutions pour les demandeurs d’emploi inscrits : la POEI quand une entreprise recrute, l’aide individuelle à la formation (AIF) à étudier avec votre conseiller.',
+    description: 'France Travail : POEI pour former un demandeur d’emploi avant son embauche, aide individuelle à la formation (AIF). Pour qui, qui paie, étapes et conditions.',
+    section: 'financement', ar: ARF('France Travail', 'financement/france-travail/'), brut: true,
     corps: () => `
-  <h2>La POEI, quand une entreprise recrute</h2>
-  <p>La préparation opérationnelle à l’emploi individuelle finance une formation avant l’embauche d’un demandeur d’emploi sur un poste identifié. Elle se monte entre l’entreprise, le candidat et France Travail ; l’OPCO de l’entreprise peut cofinancer.</p>
-  ${conditionsPOEI()}
-  <p>${lien('recrutement/', 'Tout savoir sur la POEI')} · ${ext(sourceFT(poeiFT), 'Conditions sur francetravail.fr')}</p>
-  <h2>L’aide individuelle à la formation (AIF)</h2>
-  <p>L’AIF peut être étudiée avec votre conseiller France Travail lorsque la formation sert votre projet de retour à l’emploi. Elle n’est pas automatique : elle dépend de l’analyse de votre projet par France Travail.</p>
-  ${conditionsAIF()}
-  <p>${ext(sourceFT(aifFT), 'L’AIF sur francetravail.fr')}</p>
-  <h2>Les démarches</h2>
-  <ol><li>Inscrivez-vous à France Travail si ce n’est pas fait.</li><li>Demandez-nous le programme et un devis.</li><li>Présentez votre projet à votre conseiller, avant le début de la formation.</li><li>Attendez la validation de France Travail avant d’entrer en formation.</li></ol>
-  <p class="mention-legale">${MENTION}</p>
-  ${ctaStandard}` });
+${K.bande('blanc', `
+  ${K.surTitre('Deux solutions')}
+  <p class="chapeau">Vous avez un employeur en vue ? C’est la <a href="#poei">POEI</a>. Pas encore ? Parlez de l’<a href="#aif">AIF</a> à votre conseiller.</p>
+  ${K.ficheFin(FICHES.poei)}${K.ficheFin(sansSuite(FICHES.aif))}`)}
+${regles}` });
+
+  simple({ chemin: 'financement/independants-et-particuliers/', h1: 'Indépendants et particuliers', titre: 'Financer sa formation : indépendants et particuliers',
+    chapo: 'Travailleur indépendant : votre fonds d’assurance formation peut participer. Particulier : vous financez vous-même, avec un contrat qui vous protège.',
+    description: 'Indépendants : FAFCEA, FIF PL, AGEFICE, FAF PM, VIVEA. Particuliers : contrat de formation, rétractation de 10 jours, paiement encadré.',
+    section: 'financement', ar: ARF('Indépendants et particuliers', 'financement/independants-et-particuliers/'), brut: true,
+    corps: () => `
+${K.bande('blanc', `${K.ficheFin(sansSuite(FICHES.independants))}
+  <h2 style="margin-top:2.5rem">Les fonds d’assurance formation</h2>
+  <div class="tableau-defilant"><table><thead><tr><th scope="col">Fonds</th><th scope="col">Pour qui</th></tr></thead><tbody>
+  ${DB.fondsIndependants.map(f => `<tr><th scope="row">${ext(f.source, esc(f.nom))}</th><td>${esc(String(f.activite).replace(/ \(à vérifier\)/, '').replace(/'/g, '’'))}</td></tr>`).join('')}
+  </tbody></table></div>
+  <p class="aide">Le nom de chaque fonds renvoie vers son site, où sont publiés ses critères de l’année.</p>`)}
+${K.bande('creme', K.ficheFin(FICHES.personnel) + K.ficheFin(FICHES.cpf))}
+${regles}` });
 
   simple({ chemin: 'financement/questions-frequentes/', h1: 'Financement : questions fréquentes', titre: 'Questions fréquentes sur le financement',
     chapo: 'Les réponses aux questions les plus courantes sur le financement de nos formations.',
