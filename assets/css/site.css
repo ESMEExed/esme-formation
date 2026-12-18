@@ -251,6 +251,13 @@ a.btn:hover::after { transform: translateX(3px); }
 .carte--entree .photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .carte--entree .contenu { padding: 1.3rem 1.4rem 1.5rem; display: flex; flex-direction: column; gap: .55rem; flex: 1; }
 .carte--entree h3 { font-size: 1.25rem; }
+/* Cartes d'article illustrées : photo en tête, bord à bord */
+.carte--illustree .photo { display: block; width: calc(100% + 2 * clamp(1.25rem, 2.2vw, 1.6rem)); max-width: none; margin: calc(-1 * clamp(1.25rem, 2.2vw, 1.6rem)) calc(-1 * clamp(1.25rem, 2.2vw, 1.6rem)) .4rem; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--rayon) var(--rayon) 0 0; }
+/* En-tête de sous-domaine (pages domaine) : bandeau photo + titre */
+.sous-entete { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.25rem; }
+.sous-entete .photo { flex: 0 0 auto; width: clamp(140px, 18vw, 220px); aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--rayon-s); box-shadow: var(--ombre-s); }
+.sous-entete h2 { margin: 0; }
+@media (max-width: 600px) { .sous-entete { flex-direction: column; align-items: flex-start; gap: .75rem; } .sous-entete .photo { width: 100%; aspect-ratio: 21 / 9; } }
 .carte--entree p { color: var(--texte-doux); margin: 0; }
 .carte--entree .lien-fleche { margin-top: auto; padding-top: .5rem; }
 

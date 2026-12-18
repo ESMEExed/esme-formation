@@ -60,8 +60,25 @@ const joursTxt = j => j === 0.5 ? '½ journée' : `${String(j).replace('.', ',')
 const domaine = id => DF.domaines.find(d => d.id === id);
 /* Photos fournies par ESME Executive Education (dossier sources/photos) */
 const PHOTO_DOMAINE = { 'energies-services': 'eoliennes-solaire', industrie: 'ingenieur-drone', numerique: 'main-ordinateur', 'management-transformation': 'engrenages-equipe' };
+/* Photos de la médiathèque esme.fr (dossier sources/photos/esme-fr) : une par sous-domaine, pour les fiches et les pages domaine */
+const PHOTO_SOUS = {
+  'Smart grids - ENR': 'smart-grid-eoliennes', 'Réseaux et infrastructures': 'reseaux-ingenieure', 'Efficacité énergétique': 'batiment-ville-verte', Datacenter: 'datacenter-ecrans',
+  'Fabrication additive': 'conception-3d',
+  'Intelligence artificielle': 'ia-interface', 'Cybersécurité': 'cyber-bouclier',
+  Leadership: 'leadership-groupe', Intrapreneuriat: 'intrapreneuriat-atelier', 'Management de projets complexes': 'projet-planning', 'Stratégie': 'strategie-codir', 'Soft skills': 'soft-skills-echange',
+};
+/* Une photo par article, accordée à son sujet */
+const PHOTO_ARTICLE = {
+  'comment-financer-une-formation-non-certifiante': 'financement-dossier', 'opco-qui-peut-en-beneficier-comment-faire-sa-demande': 'opco-tablette',
+  'inter-intra-sur-mesure-quel-format-choisir': 'formats-equipe', 'poei-former-un-candidat-avant-de-l-embaucher': 'poei-tutorat',
+  'construire-son-plan-de-developpement-des-competences-2027': 'competences-equipe', 'ia-en-entreprise-competences-par-metier': 'ia-reseau',
+  'cybersecurite-industrielle-former-equipes-techniques': 'cyber-cadenas', 'data-centers-competences-recherchees': 'datacenter-salle',
+  'transition-energetique-metiers-ingenieur': 'transition-plans', 'piloter-un-projet-complexe-competences-cles': 'projet-echange',
+};
 const photo = nom => u('assets/img/photos/' + nom + '.webp');
-const stylePhoto = id => ` style="--photo:url('${photo(PHOTO_DOMAINE[id])}')"`;
+const styleNom = nom => nom ? ` style="--photo:url('${photo(nom)}')"` : '';
+const stylePhoto = id => styleNom(PHOTO_DOMAINE[id]);
+const idSous = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
 const urlDomaine = id => `formations/${id}/`;
 // Un article n'est publié qu'une fois validé (statut « publie ») ; les brouillons ne sont visibles qu'en mode travail
 const articleVisible = a => !!(a && a.corps && (a.statut === 'publie' || C.preview));
@@ -335,8 +352,8 @@ function accueil() {
   <p class="surtitre">Trois façons de travailler avec nous</p><h2 id="titre-entrees">Former, recruter, choisir le bon format</h2>
   <div class="grille grille--3">
     <article class="carte carte--entree"><img class="photo" src="${photo('ingenieur-drone')}" alt="" width="1400" height="857" loading="lazy"><div class="contenu"><h3><a href="${u('formations/')}">Formation</a></h3><p>Des sessions inter-entreprises à dates fixes, à Paris, Lyon et Lille, pour développer les compétences de vos équipes ou les vôtres.</p><span class="lien-fleche" aria-hidden="true">Voir les formations</span></div></article>
-    <article class="carte carte--entree"><img class="photo" src="${photo('engrenages-equipe')}" alt="" width="1600" height="637" loading="lazy"><div class="contenu"><h3><a href="${u('recrutement/')}">Recrutement</a></h3><p>Vous recrutez ? Formez votre futur collaborateur avant son embauche grâce à la préparation opérationnelle à l’emploi individuelle (POEI), avec France Travail.</p><span class="lien-fleche" aria-hidden="true">Découvrir la POEI</span></div></article>
-    <article class="carte carte--entree"><img class="photo" src="${photo('main-ordinateur')}" alt="" width="1400" height="785" loading="lazy"><div class="contenu"><h3><a href="${u('dispositifs/comparateur/')}">Dispositifs</a></h3><p>Inter-entreprises, intra-entreprise, sur-mesure ou POEI : comparez les formats et trouvez celui qui convient à votre projet.</p><span class="lien-fleche" aria-hidden="true">Comparer les formats</span></div></article>
+    <article class="carte carte--entree"><img class="photo" src="${photo('poei-tutorat')}" srcset="${photo('poei-tutorat-800')} 800w, ${photo('poei-tutorat')} 1600w" sizes="(max-width: 900px) 92vw, 30vw" alt="" width="1600" height="1067" loading="lazy"><div class="contenu"><h3><a href="${u('recrutement/')}">Recrutement</a></h3><p>Vous recrutez ? Formez votre futur collaborateur avant son embauche grâce à la préparation opérationnelle à l’emploi individuelle (POEI), avec France Travail.</p><span class="lien-fleche" aria-hidden="true">Découvrir la POEI</span></div></article>
+    <article class="carte carte--entree"><img class="photo" src="${photo('dispositifs-conseil')}" srcset="${photo('dispositifs-conseil-800')} 800w, ${photo('dispositifs-conseil')} 1600w" sizes="(max-width: 900px) 92vw, 30vw" alt="" width="1600" height="1067" loading="lazy"><div class="contenu"><h3><a href="${u('dispositifs/comparateur/')}">Dispositifs</a></h3><p>Inter-entreprises, intra-entreprise, sur-mesure ou POEI : comparez les formats et trouvez celui qui convient à votre projet.</p><span class="lien-fleche" aria-hidden="true">Comparer les formats</span></div></article>
   </div>
 </div></section>
 
@@ -387,7 +404,7 @@ function accueil() {
 
 ${articles.length || aParaitre.length ? `<section class="section" aria-labelledby="titre-blog"><div class="conteneur">
   <div class="entete-section"><div><p class="surtitre">Ressources</p><h2 id="titre-blog">Derniers articles</h2></div><a class="btn btn--contour" href="${u('ressources/blog/')}">Tous les articles</a></div>
-  <div class="grille grille--3">${articles.slice(0, 3).map(a => `<article class="carte"><p class="badges"><span class="badge">${esc(a.categorie)}</span>${a.statut === 'brouillon' ? '<span class="badge badge--brouillon">Brouillon</span>' : ''}</p>
+  <div class="grille grille--3">${articles.slice(0, 3).map(a => `<article class="carte${PHOTO_ARTICLE[a.slug] ? ' carte--illustree' : ''}">${PHOTO_ARTICLE[a.slug] ? `<img class="photo" src="${photo(PHOTO_ARTICLE[a.slug] + '-800')}" alt="" width="800" height="450" loading="lazy">` : ''}<p class="badges"><span class="badge">${esc(a.categorie)}</span>${a.statut === 'brouillon' ? '<span class="badge badge--brouillon">Brouillon</span>' : ''}</p>
       <h3><a href="${u(urlArticle(a))}">${esc(a.titre)}</a></h3><p>${esc(a.resume)}</p><p class="aide" style="font-size:.88rem">${a.date ? dLong(a.date) : ''}</p></article>`).join('')}
     ${aParaitre.map(a => `<article class="carte"><p class="badges"><span class="badge">${esc(a.categorie)}</span><span class="badge badge--brouillon">À paraître</span></p><h3>${esc(a.titre)}</h3></article>`).join('')}</div>
 </div></section>` : ''}
@@ -446,7 +463,8 @@ function pageDomaine(d) {
   ${d.sous.map(s => {
     const id = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
     const liste = fs_.filter(f => f.sousDomaine === s);
-    return `<section class="groupe-sous" data-groupe-sous aria-labelledby="${id}" style="margin-bottom:2.5rem"><h2 id="${id}" style="scroll-margin-top:110px">${esc(s)} <span class="badge">${liste.length}</span></h2>
+    const ph = PHOTO_SOUS[s];
+    return `<section class="groupe-sous" data-groupe-sous aria-labelledby="${id}" style="margin-bottom:2.5rem"><div class="sous-entete">${ph ? `<img class="photo" src="${photo(ph + '-800')}" alt="" width="800" height="450" loading="lazy">` : ''}<h2 id="${id}" style="scroll-margin-top:110px">${esc(s)} <span class="badge">${liste.length}</span></h2></div>
       <div class="grille grille--3">${liste.map(f => carteFormation(f)).join('')}</div></section>`;
   }).join('')}
   ${d.enPreparation.length ? `<div class="encadre"><h2 style="font-size:1.2rem">Modules en préparation</h2><p>Ces modules sont annoncés dans le catalogue 2027, sans programme ni date à ce jour :</p><ul>${d.enPreparation.map(m => `<li>${esc(m)}</li>`).join('')}</ul><p>Vous êtes intéressé ? <a href="${u('contact/')}">Faites-le nous savoir</a>.</p></div>` : ''}
@@ -526,7 +544,7 @@ function ficheProgramme(f) {
 
   const optsSessions = [['', ps.length ? 'Choisir une session' : 'Aucune session programmée'], ...ps.map(s => [s.debut + '|' + s.ville, `${periode(s)} – ${s.ville}`])];
   const corps = `
-<div class="fiche-entete hero hero--photo"${stylePhoto(d.id)}><div class="conteneur">
+<div class="fiche-entete hero hero--photo"${styleNom(PHOTO_SOUS[f.sousDomaine] || PHOTO_DOMAINE[d.id])}><div class="conteneur">
   <img class="logo-imprime" src="${u('assets/img/logo-bleu.svg')}" alt="ESME Executive Education" width="104" height="142">
   ${ariane(ar)}
   <p><span class="ref">Réf. ${esc(f.ref)}</span><a href="${u(urlDomaine(d.id))}">${esc(d.nom)}</a> · ${esc(f.sousDomaine)}</p>
@@ -685,7 +703,7 @@ function pageArticle(a) {
   const ar = [['Accueil', ''], ['Ressources', 'ressources/'], ['Blog', 'ressources/blog/'], [a.titre, chemin]];
   const liees = a.formationsLiees.map(r => DF.formations.find(f => f.ref === r)).filter(Boolean);
   const corps = `
-<section class="hero hero--page trame"><div class="conteneur">${ariane(ar)}
+<section class="hero hero--page ${PHOTO_ARTICLE[a.slug] ? 'hero--photo' : 'trame'}"${styleNom(PHOTO_ARTICLE[a.slug])}><div class="conteneur">${ariane(ar)}
   <p><span class="badge badge--rose">${esc(a.categorie)}</span>${a.statut === 'brouillon' ? ' <span class="badge badge--brouillon">Brouillon : en attente de validation, non publié</span>' : ''}</p>
   <h1>${esc(a.titre)}</h1>
   <p class="chapo">${esc(a.resume)}</p>
@@ -710,7 +728,7 @@ function pageArticle(a) {
 }
 
 /* ---------- Génération ---------- */
-const ctx = { articleVisible, C, O, DF, DA, DB, TVA, AUJ, esc, tbc, val, u, abs, euros, MOIS, dLong, dCourt, periode, heuresTxt, joursTxt, domaine, urlDomaine, urlFiche, urlArticle, prochaines, villes, nomPdf,
+const ctx = { PHOTO_ARTICLE, photo, articleVisible, C, O, DF, DA, DB, TVA, AUJ, esc, tbc, val, u, abs, euros, MOIS, dLong, dCourt, periode, heuresTxt, joursTxt, domaine, urlDomaine, urlFiche, urlArticle, prochaines, villes, nomPdf,
   btnRdv, ariane, ldAriane, page, indexRecherche, formRecherche, prixHT, carteFormation, champs, finFormulaire, formulaireContact, faqHtml, ldFaq, OPT_PROFIL, LEGAL, NAV,
   setPage: p => { pageCourante = p; } };
 accueil();
