@@ -57,10 +57,13 @@ La recette complète (`node build/recette.js`) demande le serveur ci-dessus et P
 7. Remplacer les fiches PDF provisoires par le modèle de fiche ESME (non reçu) et le catalogue PDF par sa version corrigée.
 8. Mettre en place les redirections depuis esme.fr.
 9. Faire réaliser un audit RGAA manuel : la déclaration d’accessibilité indique « non conforme » tant qu’aucun audit n’a eu lieu.
-10. Vérifier les licences des photos fournies le 18/12/2026 (visuels de banque d’images : éoliennes, ingénieur et drone, main sur ordinateur, engrenages, main robotique, robot en laboratoire, centrale, réseau, atome, vagues) : droit d’usage sur un site web, mention de l’auteur si la licence l’exige. [À COMPLÉTER]. Les originaux restent dans `sources/photos/`, exclu du dépôt public ; les versions web sont dans `assets/img/photos/`.
-11. Relancer la génération et les contrôles.
+10. Relancer la génération et les contrôles.
 
-## 5. Ce que les contrôles ne remplacent pas
+## 5. Photos
+
+Les photos du site (éoliennes, ingénieur et drone, main sur ordinateur, engrenages, main robotique, robot en laboratoire, centrale, réseau, atome, vagues) appartiennent à ESME Executive Education, qui en détient les droits d’usage (confirmé le 18/12/2026). Les originaux restent dans `sources/photos/`, hors du dépôt public ; les versions web sont dans `assets/img/photos/`.
+
+## 6. Ce que les contrôles ne remplacent pas
 
 - Les montants de prise en charge : aucun barème OPCO 2027 n’était publié au 17/12/2026. Le simulateur affiche « Montant à confirmer avec votre OPCO » ; dès qu’un OPCO publie ses règles 2027, les saisir dans `data/baremes.json` avec `verifie: true`, la source, la date et `anneeValidite: 2027`.
 - Les références juridiques des articles (Code du travail, AI Act, NIS 2) : Legifrance et EUR-Lex n’étaient pas accessibles pendant la rédaction.
