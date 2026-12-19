@@ -1,0 +1,52 @@
+{
+ "slug": "ia-en-entreprise-competences-par-metier",
+ "titre": "IA en entreprise : quelles compétences développer par métier ?",
+ "categorie": "Numérique et IA",
+ "resume": "Prompt, limites des modèles, confidentialité, RGPD : le socle commun à tous, puis les compétences en IA à développer pour la direction, les managers, les commerciaux, les chargés d’affaires, les ingénieurs, les conducteurs de travaux et les RH.",
+ "date": "2026-12-17",
+ "statut": "brouillon",
+ "liensAVerifier": true,
+ "formationsLiees": [
+  "IA 100",
+  "IA 200",
+  "IA 300",
+  "IA 410"
+ ],
+ "corps": "<p>L’IA générative est entrée dans les entreprises par les usages individuels : un collaborateur teste un assistant conversationnel pour reformuler un courriel, un autre pour résumer un document. Pour passer de ces essais à des usages fiables, il faut savoir quelles compétences développer, et pour qui. Elles ne sont pas les mêmes pour un dirigeant, un commercial ou un conducteur de travaux. Cet article propose un socle commun, puis des repères par métier.</p><h2 id=\"pourquoi-par-metier\">Pourquoi raisonner par métier</h2><p>Selon l’Observatoire 2026 de l’ingénieur et des compétences stratégiques publié par l’ESME, 82 % des répondants identifient l’intelligence artificielle comme le premier moteur de transformation, et l’IA et la data représentent 34 % des projets de formation des ingénieurs, hors formations réglementaires. Former tout le monde de la même manière ne suffit pas : un outil n’a d’intérêt que s’il s’applique aux documents, aux décisions et aux contraintes de chaque poste. Une formation utile part des tâches réelles du métier et des données qu’il manipule.</p><h2 id=\"socle-commun\">Le socle commun à tous les collaborateurs</h2><p>Avant toute spécialisation, chaque utilisateur doit maîtriser quelques bases :</p><ul><li><strong>Rédiger une consigne (prompt) structurée :</strong> préciser le rôle attendu, le contexte, la tâche, le format de réponse et les exemples éventuels.</li><li><strong>Connaître les limites des modèles :</strong> un modèle de langage produit un texte vraisemblable, pas une vérité vérifiée. Il peut inventer une référence, un chiffre ou une citation (on parle d’hallucination).</li><li><strong>Repérer les biais :</strong> les réponses reflètent les données d’entraînement et la formulation de la question. Une réponse qui paraît neutre peut orienter une décision.</li><li><strong>Protéger la confidentialité :</strong> savoir quelles informations peuvent être saisies dans quel outil, selon les règles de l’entreprise et les conditions d’utilisation de l’outil.</li><li><strong>Respecter le RGPD :</strong> ne pas saisir de données personnelles sans base légale ni nécessité, et s’interroger sur la finalité du traitement.</li><li><strong>Vérifier systématiquement :</strong> relire, contrôler les sources, garder la responsabilité du résultat.</li></ul><h2 id=\"direction-managers\">Direction et managers</h2><p>La direction n’a pas besoin de savoir paramétrer un outil. Elle doit savoir choisir. Les compétences attendues : comprendre ce qu’est un modèle de langage et ce qu’il ne sait pas faire, identifier les cas d’usage qui apportent de la valeur, évaluer les risques (données, dépendance à un fournisseur, conformité) et construire une feuille de route priorisée.</p><p>Les managers, eux, accompagnent l’adoption au quotidien. Ils doivent savoir fixer des règles d’usage dans l’équipe, repérer les tâches où l’IA fait gagner du temps sans dégrader la qualité, et faire évoluer l’organisation du travail en conséquence. Ils jouent aussi un rôle d’alerte quand un usage pose un problème de confidentialité.</p><h2 id=\"commerciaux-appels-offres\">Commerciaux, chargés d’affaires et équipes appels d’offres</h2><p>Pour les commerciaux, les usages portent sur la préparation des rendez-vous, la qualification des prospects, la rédaction de messages personnalisés et la synthèse des échanges. La compétence clé est de fournir à l’outil le bon contexte (offre, cible, historique) sans exposer d’informations confidentielles sur les clients.</p><p>Pour les chargés d’affaires et les équipes appels d’offres, l’IA aide à analyser un dossier de consultation des entreprises (DCE) : extraire les exigences, repérer les pièces manquantes, préparer la décision de répondre ou non. <strong>Exemple :</strong> un chargé d’affaires reçoit un DCE de plusieurs centaines de pages. Il demande à l’outil une liste des critères de jugement et des clauses inhabituelles, puis vérifie chaque point dans les pièces d’origine avant la réunion de décision. L’outil accélère la lecture ; il ne remplace pas la lecture des clauses qui engagent l’entreprise.</p><h2 id=\"ingenieurs-chantiers\">Ingénieurs, bureaux d’études et conducteurs de travaux</h2><p>Dans les bureaux d’études, l’IA générative sert à rechercher dans la documentation technique, à structurer une note de calcul ou un rapport, à comparer des variantes ou à rédiger un premier jet de mémoire technique. La compétence attendue est double : savoir formuler une demande technique précise et savoir contrôler le résultat avec son expertise. Un ingénieur doit pouvoir dire pourquoi une réponse est fausse.</p><p>Pour les conducteurs de travaux, les usages sont plus opérationnels. <strong>Exemple :</strong> en fin de journée, un conducteur de travaux dicte ses observations de chantier ; un assistant les transforme en compte rendu structuré, qu’il relit avant diffusion. Il peut aussi interroger un cahier des clauses techniques sur une exigence précise. Ces usages demandent de connaître les outils disponibles, de savoir les utiliser sur un téléphone et de garder le contrôle sur ce qui est envoyé aux entreprises et au maître d’ouvrage.</p><h2 id=\"ressources-humaines\">Ressources humaines</h2><p>Les équipes RH peuvent utiliser l’IA pour rédiger des offres d’emploi, préparer des supports de formation ou synthétiser des retours d’enquête. Elles manipulent aussi des données personnelles sensibles : dossiers de candidats, évaluations, informations de santé. Leurs compétences doivent donc porter en priorité sur la protection des données, les risques de discrimination liés aux biais et la transparence envers les salariés et les candidats. Elles ont aussi un rôle dans la construction des parcours de formation à l’IA des autres métiers.</p><h2 id=\"cadre-reglementaire\">Le cadre réglementaire européen</h2><p>Le règlement européen sur l’intelligence artificielle (règlement (UE) 2024/1689, dit AI Act) encadre la mise sur le marché et l’utilisation des systèmes d’IA dans l’Union. Nous n’en détaillons pas ici les obligations, qui dépendent du rôle de l’entreprise et des usages concernés : consultez le texte officiel et les pages de la Commission européenne et de la CNIL pour savoir ce qui s’applique à votre situation, y compris en matière de formation des équipes. Le RGPD continue par ailleurs de s’appliquer à toute utilisation de l’IA qui porte sur des données personnelles.</p><h2 id=\"par-ou-commencer\">Par où commencer</h2><ol><li>Listez les usages déjà présents dans l’entreprise, y compris ceux qui ne sont pas officiels.</li><li>Fixez des règles simples : outils autorisés, données interdites, relecture obligatoire.</li><li>Formez tout le monde au socle commun, puis chaque métier sur ses propres cas.</li><li>Mesurez au bout de quelques mois ce qui a réellement changé dans le travail des équipes.</li></ol><p>Une formation sur les cas réels de vos équipes, en intra-entreprise, permet de produire dès la session des livrables utilisables : une grille d’analyse de DCE, un modèle de compte rendu, une charte d’usage.</p>",
+ "faq": [
+  {
+   "q": "Faut-il des compétences techniques pour utiliser l’IA générative ?",
+   "r": "Non pour les usages courants. Il faut savoir rédiger une consigne précise, connaître les limites des modèles et vérifier les résultats. Les compétences techniques deviennent utiles pour créer des assistants ou intégrer l’IA dans des outils métier."
+  },
+  {
+   "q": "Peut-on saisir des documents de l’entreprise dans un assistant d’IA ?",
+   "r": "Cela dépend de l’outil, de ses conditions d’utilisation et des règles fixées par l’entreprise. En l’absence de règle, ne saisissez ni données personnelles ni informations confidentielles et demandez l’avis de votre responsable ou de votre DSI."
+  },
+  {
+   "q": "Qu’est-ce qu’une hallucination ?",
+   "r": "C’est une réponse fausse présentée avec assurance par un modèle de langage : une référence qui n’existe pas, un chiffre inventé, une citation inexacte. D’où la règle de vérifier toute information avant de l’utiliser."
+  },
+  {
+   "q": "Où trouver les obligations du règlement européen sur l’IA ?",
+   "r": "Dans le texte du règlement (UE) 2024/1689, publié sur EUR-Lex, et dans les pages d’information de la Commission européenne et de la CNIL. Les obligations dépendent du rôle de l’entreprise et des usages : vérifiez votre situation avant de déployer un outil."
+  }
+ ],
+ "sources": [
+  {
+   "titre": "ESME, Observatoire 2026 de l’ingénieur et des compétences stratégiques",
+   "url": "https://www.esme.fr/executive-education/"
+  },
+  {
+   "titre": "Règlement (UE) 2024/1689 sur l’intelligence artificielle, EUR-Lex",
+   "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32024R1689"
+  },
+  {
+   "titre": "Commission européenne, cadre réglementaire de l’IA",
+   "url": "https://digital-strategy.ec.europa.eu/fr/policies/regulatory-framework-ai"
+  },
+  {
+   "titre": "CNIL, intelligence artificielle",
+   "url": "https://www.cnil.fr/fr"
+  }
+ ]
+}
