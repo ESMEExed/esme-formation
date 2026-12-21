@@ -362,6 +362,7 @@ ${K.bande('blanc', `
       <div data-mode="assistant" class="plan-chat">
         <div class="plan-chat-tete"><span class="pastille-chat" aria-hidden="true">E</span><div><p class="plan-chat-nom">Assistant ESME</p><p class="plan-chat-note">Assistant automatique : il s’appuie sur notre catalogue. Un conseiller valide ensuite avec vous.</p></div></div>
         <div id="plan-fil" class="plan-fil" role="log" aria-live="polite" aria-label="Conversation avec l’assistant" tabindex="0"></div>
+        <div id="plan-progres" class="plan-progres" hidden><p id="plan-progres-texte" class="plan-progres-texte" aria-live="polite"></p><div id="plan-progres-barre" class="plan-progres-barre" role="progressbar" aria-labelledby="plan-progres-texte" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div></div>
         <div id="plan-recap" class="plan-recap" aria-live="polite" hidden><p class="plan-recap-titre">Votre plan</p><ul></ul></div>
         <div id="plan-rapides" class="plan-rapides" role="group" aria-label="Réponses suggérées"></div>
         <div class="plan-chat-saisie"><label for="plan-chat-texte" class="sr-only">Votre réponse</label><input id="plan-chat-texte" type="text" autocomplete="off" placeholder="Écrivez votre réponse…"><button class="btn btn--bleu" type="button" id="plan-chat-envoyer">Envoyer</button></div>
@@ -453,7 +454,7 @@ ${K.bande('creme', `
   PROFILS.forEach(p => simple({ chemin: `vous-etes/${p.id}/`, h1: p.h1, chapo: p.chapo, section: 'profils', large: true,
     description: `${p.h1} : formations, formats et financements adaptés à votre situation. ESME Executive Education.`,
     ar: [['Accueil', ''], ['Vous êtes', 'vous-etes/'], [p.nom, `vous-etes/${p.id}/`]],
-    corps: () => `<div class="grille grille--2">${p.blocs.map(([t, x]) => `<div class="carte"><h2 style="font-size:1.2rem;margin:0">${t}</h2><p>${x}</p></div>`).join('')}</div>
+    corps: () => `${p.id === 'entreprise-rh' ? `<section class="bloc-plan-profil" aria-labelledby="titre-plan-rh">${X.encartPlan('titre-plan-rh')}</section>` : ''}<div class="grille grille--2">${p.blocs.map(([t, x]) => `<div class="carte"><h2 style="font-size:1.2rem;margin:0">${t}</h2><p>${x}</p></div>`).join('')}</div>
     <h2 style="margin-top:2.5rem">Formations souvent choisies</h2><p class="aide">Sélection indicative, à ajuster ${C.preview ? tbc('sélection de formations par profil') : ''}</p>${une(p.refs)}${ctaStandard}` }));
   simple({ chemin: 'vous-etes/', h1: 'Vous êtes…', chapo: 'Choisissez votre situation pour trouver les formations, formats et financements adaptés.', section: 'profils',
     description: 'Entreprise, manager, salarié, demandeur d’emploi, indépendant ou particulier : trouvez les formations et financements adaptés à votre situation.',

@@ -256,7 +256,39 @@
 
   /* ---------- Assistant : la conversation ---------- */
   const fil = $('#plan-fil'), saisie = $('#plan-chat-texte'), rapides = $('#plan-rapides'), recap = $('#plan-recap');
-  const chat = { etape: '', l: null, file: [], lignes: [] };
+  const chat = { etape: '', l: null, file: [], lignes: [], occupe: false, tour: { debut: 0, liste: false, mode: null, postes: 0 } };
+  const lent = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Barre de progression : où en est l'utilisateur, combien de questions restent */
+  const progres = $('#plan-progres'), progresTexte = $('#plan-progres-texte'), progresBarre = $('#plan-progres-barre');
+  const repondues = l => (l.nombre ? 1 : 0) + (l.anciennete != null ? 1 : 0) + (l.diplome != null ? 1 : 0) + (l.besoins != null ? 1 : 0);
+  function majProgres() {
+    const T = chat.tour, entreprise = ($('#plan-taille').value ? 1 : 0) + ($('#plan-secteur').value ? 1 : 0);
+    const detail = T.mode === 'detail';
+    /* 30 % pour l'entreprise, la liste et le choix ; 70 % pour les questions poste par poste */
+    const fait = entreprise + (T.liste ? 1 : 0) + (T.mode ? 1 : 0);
+    const qTotal = 4 * T.postes, qFait = detail ? (chat.lignes.length - T.debut) * 4 + (chat.l ? repondues(chat.l) : 0) + chat.file.reduce((n, l) => n + (l.nombre ? 1 : 0), 0) : 0;
+    const total = 4 + qTotal;
+    let pct = !T.mode ? Math.round(30 * fait / 4) : (detail && qTotal ? Math.round(30 + 70 * qFait / qTotal) : 95), texte;
+    if (chat.etape === 'suite') { pct = 100; texte = `Votre plan est prêt : ${pluriel(chat.lignes.length, 'poste')}`; }
+    else if (entreprise < 2) texte = 'Étape 1 sur 3 : votre entreprise';
+    else if (!T.liste) texte = 'Étape 2 sur 3 : vos postes';
+    else if (!T.mode) texte = `Étape 2 sur 3 : ${pluriel(T.postes, 'poste')} noté${T.postes > 1 ? 's' : ''}`;
+    else if (detail && chat.l) {
+      const k = chat.lignes.length - T.debut + 1, reste = qTotal - qFait;
+      const dejaDit = chat.l.nbListe ? 1 : 0, sur = 4 - dejaDit;
+      texte = `Étape 3 sur 3 : poste ${k} sur ${T.postes}, question ${Math.min(repondues(chat.l) - dejaDit + 1, sur)} sur ${sur} · encore ${pluriel(reste, 'question')} environ`;
+    } else texte = chat.file.length ? 'Recherche des formations pour ce poste…' : 'Préparation de votre plan…';
+    progres.hidden = false; progresTexte.textContent = texte;
+    progresBarre.setAttribute('aria-valuenow', pct); progresBarre.firstElementChild.style.width = pct + '%';
+  }
+  /* Petite barre de chargement pendant la recherche dans le catalogue et les textes */
+  function chargement(texte, ms, suite) {
+    chat.occupe = true; rapides.innerHTML = '';
+    const d = document.createElement('div'); d.className = 'msg msg--bot msg--chargement'; d.setAttribute('role', 'status');
+    d.innerHTML = `<p>${esc(texte)}</p><div class="barre-chargement" aria-hidden="true"><span style="animation-duration:${ms}ms"></span></div>`;
+    fil.appendChild(d); fil.scrollTop = fil.scrollHeight;
+    setTimeout(() => { d.remove(); chat.occupe = false; suite(); }, lent ? ms : 150);
+  }
   function bulle(qui, html) {
     const d = document.createElement('div'); d.className = 'msg msg--' + qui;
     d.innerHTML = `<span class="sr-only">${qui === 'bot' ? 'Assistant ESME :' : 'Vous :'}</span>${html}`;
@@ -296,7 +328,7 @@
       besoins: [`${nomPoste()} : quelles compétences souhaitez-vous développer ? Si vous ne savez pas, je les détermine à partir du poste.`, [['', 'Déterminez pour moi']]],
       suite: ['Que voulez-vous faire maintenant ?', [['ajouter', 'Ajouter d’autres postes'], ['voir', 'Voir le détail du plan'], ['envoyer', 'Envoyer ma demande à ESME'], ['recommencer', 'Recommencer']]],
     }[etape];
-    bulle('bot', /<strong>/.test(Q[0]) ? Q[0] : esc(Q[0])); proposerReponses(Q[1]);
+    bulle('bot', /<strong>/.test(Q[0]) ? Q[0] : esc(Q[0])); proposerReponses(Q[1]); majProgres();
   }
   /* Découpe « 3 chefs de projet, 2 comptables et 5 techniciens » en postes */
   function lirePostes(v) {
@@ -304,8 +336,8 @@
     return v.replace(/[’']/g, ' ').replace(debut, '').split(/\s*(?:[,;\n+]|\set\s(?=\d)|\bpuis\b)\s*/i).map(x => x.trim()).filter(Boolean).map(x => {
       const m = x.match(/^(\d+)\s*(x|×)?\s*/i), nb = m ? m[1] : '';
       let p = x.replace(/^(\d+)\s*(x|×)?\s*/i, '').replace(/^(un|une|des|nos|mes|le|la|les|l)\s+/i, '').trim();
-      if (!m) { const m2 = p.match(/\(?\s*(\d+)\s*\)?$/); if (m2) { p = p.replace(/\(?\s*\d+\s*\)?$/, '').trim(); return { poste: maj(p), nombre: m2[1] }; } }
-      return p ? { poste: maj(p), nombre: nb } : null;
+      if (!m) { const m2 = p.match(/\(?\s*(\d+)\s*\)?$/); if (m2) { p = p.replace(/\(?\s*\d+\s*\)?$/, '').trim(); return { poste: maj(p), nombre: m2[1], nbListe: true }; } }
+      return p ? { poste: maj(p), nombre: nb, nbListe: !!nb } : null;
     }).filter(Boolean);
   }
   const maj = p => p.charAt(0).toUpperCase() + p.slice(1);
@@ -318,14 +350,18 @@
     if (chat.l.diplome == null) return demander('diplome');
     if (chat.l.besoins == null) return demander('besoins');
     const l = Object.assign({ service: '' }, chat.l);
-    chat.lignes.push(l); chat.l = null;
+    chat.lignes.push(l); chat.l = null; majProgres();
+    return chargement(`Je cherche les formations pour ${l.poste}…`, 700, () => montrerPoste(l));
+  }
+  function montrerPoste(l) {
     const props = proposer(l, $('#plan-secteur').value), obs = obligationsPoste(l);
     bulle('bot', `<p><strong>${esc(l.poste)}</strong> : ${props.length ? props.map(p => `<a href="${esc(p.f.url)}">${esc(p.f.ref)}</a>`).join(', ') + ' dans notre catalogue.' : 'sur-mesure hors catalogue, ESME peut le construire.'}</p>${obs.length ? `<p class="msg-loi">Obligatoire selon la loi : ${obs.map(o => esc(o.titre)).join(', ')}.</p>` : ''}`);
     prochainDetail();
   }
-  function bilan() {
+  function bilan(pret) {
     majRecap();
     if (!chat.lignes.length) return demander('postes');
+    if (!pret) { majProgres(); return chargement('Je prépare votre plan : catalogue, formats et formations obligatoires selon la loi…', 1200, () => bilan(true)); }
     afficher(chat.lignes, { sansFocus: true });
     const cat = resultat.filter(x => x.props.length).length, obl = resultat.filter(x => x.obligs.length);
     bulle('bot', `<p>Votre plan compte <strong>${pluriel(chat.lignes.length, 'poste')}</strong> : ${cat} avec des formations de notre catalogue, ${chat.lignes.length - cat} en sur-mesure.</p>${obl.length ? `<p class="msg-loi">Formations obligatoires selon la loi repérées pour : ${obl.map(x => esc(x.l.poste)).join(', ')}.</p>` : ''}<p>Le détail, poste par poste, s’affiche sous l’assistant, avec les obligations pour toute l’entreprise. <a href="#plan-titre-resultat">Voir le détail</a></p>`);
@@ -333,7 +369,7 @@
   }
   function repondre(valeur, texte) {
     const t = String(texte == null ? valeur : texte).trim();
-    if (!t && chat.etape !== 'besoins') return;
+    if (chat.occupe || (!t && chat.etape !== 'besoins')) return;
     bulle('moi', esc(t || 'Déterminez pour moi'));
     rapides.innerHTML = '';
     const e = chat.etape, v = String(valeur).trim();
@@ -347,22 +383,23 @@
     if (e === 'postes') {
       const ps = lirePostes(v);
       if (!ps.length) { bulle('bot', 'Indiquez au moins un intitulé de poste.'); return demander('postes'); }
-      chat.file = chat.file.concat(ps); majRecap();
+      chat.file = chat.file.concat(ps); chat.tour.liste = true; chat.tour.postes += ps.length; majRecap();
       bulle('bot', `J’ai noté ${pluriel(ps.length, 'poste')} : ${ps.map(p => `<strong>${esc((p.nombre ? p.nombre + ' × ' : '') + p.poste)}</strong>`).join(', ')}.`);
       return demander('precision');
     }
     if (e === 'precision') {
+      if (v === 'direct' || v === 'detail') chat.tour.mode = v;
       if (v === 'direct') { chat.lignes = chat.lignes.concat(chat.file.map(l => Object.assign({ service: '', anciennete: '', diplome: '', besoins: '' }, l))); chat.file = []; return bilan(); }
       if (v === 'detail') return prochainDetail();
       bulle('bot', 'Choisissez une des réponses proposées.'); return demander('precision');
     }
     if (e === 'suite') {
-      if (v === 'ajouter') return demander('postes');
+      if (v === 'ajouter') { chat.tour = { debut: chat.lignes.length, liste: false, mode: null, postes: 0 }; return demander('postes'); }
       if (v === 'voir') { afficher(chat.lignes); return demander('suite'); }
       if (v === 'envoyer') { afficher(chat.lignes, { sansFocus: true }); envoyer(); return demander('suite'); }
-      if (v === 'recommencer') { chat.lignes = []; chat.file = []; chat.l = null; majRecap(); $('#plan-resultat').hidden = true; return demander('postes'); }
+      if (v === 'recommencer') { chat.lignes = []; chat.file = []; chat.l = null; chat.tour = { debut: 0, liste: false, mode: null, postes: 0 }; majRecap(); $('#plan-resultat').hidden = true; return demander('postes'); }
       const ps = lirePostes(v);
-      if (ps.length) { chat.etape = 'postes'; rapides.innerHTML = ''; fil.lastChild.remove(); return repondre(v, t); }
+      if (ps.length) { chat.tour = { debut: chat.lignes.length, liste: false, mode: null, postes: 0 }; chat.etape = 'postes'; rapides.innerHTML = ''; fil.lastChild.remove(); return repondre(v, t); }
       bulle('bot', 'Choisissez une des réponses proposées.'); return demander('suite');
     }
     if (!chat.l) return suivante();

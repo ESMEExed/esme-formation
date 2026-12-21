@@ -109,3 +109,10 @@ Cartes Formation, Recrutement et Dispositifs de l’accueil : sans image, à la 
 - Obligations pour toute l'entreprise : formation à la sécurité (L4141-2), secourisme selon les travaux dangereux (R4224-15, secteurs énergie, BTP, industrie), formation des élus du CSE à partir de 11 salariés.
 - Textes vérifiés le 21/12/2026 sur code.travail.gouv.fr et Légifrance. Le repérage est indicatif et à confirmer selon les tâches réelles. Ces formations ne sont pas dans le catalogue ESME ; certaines doivent être dispensées par un organisme agréé ou autorisé.
 - Recette : 110 pages, 0 problème ; 0 lien cassé ; axe 0 règle en échec ; 0 erreur JavaScript ; simulateur 16/16 ; 48 PDF.
+
+## 12. Progression de l'assistant, menus, mise en avant du plan (21/12/2026)
+
+- Assistant : barre de progression sous la conversation (« Étape 3 sur 3 : poste 1 sur 2, question 1 sur 3 · encore 6 questions environ ») et courte barre de chargement pendant la recherche des formations et des obligations.
+- Barre du haut : la liste « Vous êtes : » a été retirée (les profils restent dans le menu « Vous êtes »).
+- Menus déroulants redessinés : panneau arrondi, groupe titré (ex. « Domaines », avec le nombre de formations de chaque domaine) et, à part, une colonne d'accès rapides en gras sur fond crème.
+- « Construire mon plan de compétences » ne figure plus dans « Vous êtes » (ce n'est pas un profil) : il est dans Formations > Accès rapide, en encart en haut de la page Entreprise ou RH, et en encart sur l'accueil, juste après les domaines.

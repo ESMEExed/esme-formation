@@ -79,22 +79,29 @@ const construites = new Set(); // chemins générés, pour signaler les liens ve
 const lienPage = (p, texte, attrs = '') => `<a href="${u(p)}"${attrs}>${texte}</a>`;
 
 /* ---------- Pages prévues (arborescence validée à l'étape 1) ---------- */
+const nbDomaine = id => DF.formations.filter(f => f.domaine === id).length;
+/* Menus : un groupe principal titré, et à part (colonne de droite, en gras) les accès directs */
 const NAV = [
-  { libelle: 'Formations', id: 'formations', items: [
-    ...DF.domaines.map(d => ({ libelle: d.nom, url: urlDomaine(d.id) })),
-    { libelle: 'Toutes les formations', url: 'formations/' }, { libelle: 'Calendrier des sessions', url: 'formations/calendrier/' }, { libelle: 'Catalogue PDF', url: 'formations/catalogue-pdf/' }] },
-  { libelle: 'Recrutement', id: 'recrutement', items: [
-    { libelle: 'La POEI en bref', url: 'recrutement/' }, { libelle: 'Je recrute', url: 'recrutement/#je-recrute' }, { libelle: 'Je cherche un emploi', url: 'recrutement/#je-cherche' }] },
-  { libelle: 'Dispositifs', id: 'dispositifs', items: [
-    { libelle: 'Inter-entreprises', url: 'dispositifs/inter-entreprises/' }, { libelle: 'Intra-entreprise', url: 'dispositifs/intra-entreprise/' }, { libelle: 'Sur-mesure', url: 'dispositifs/sur-mesure/' }, { libelle: 'POEI', url: 'dispositifs/poei/' }, { libelle: 'Comparer les dispositifs', url: 'dispositifs/comparateur/' }] },
-  { libelle: 'Financement', id: 'financement', items: [
-    { libelle: 'Simulateur de financement', url: 'financement/simulateur/' }, { libelle: 'OPCO', url: 'financement/opco/' }, { libelle: 'Plan de développement des compétences', url: 'financement/plan-de-developpement-des-competences/' }, { libelle: 'France Travail', url: 'financement/france-travail/' }, { libelle: 'Indépendants et particuliers', url: 'financement/independants-et-particuliers/' }, { libelle: 'Questions fréquentes', url: 'financement/questions-frequentes/' }] },
-  { libelle: 'Vous êtes', id: 'profils', items: [
-    { libelle: 'Entreprise ou RH', url: 'vous-etes/entreprise-rh/' }, { libelle: 'Construire mon plan de compétences', url: 'plan-de-developpement-des-competences/' }, { libelle: 'Manager', url: 'vous-etes/manager/' }, { libelle: 'Salarié', url: 'vous-etes/salarie/' }, { libelle: 'Demandeur d’emploi', url: 'vous-etes/demandeur-emploi/' }, { libelle: 'Indépendant ou particulier', url: 'vous-etes/independant-particulier/' }] },
-  { libelle: 'Ressources', id: 'ressources', items: [
-    { libelle: 'Blog', url: 'ressources/blog/' }, { libelle: 'Webinaires', url: 'ressources/webinaires/' }, { libelle: 'Observatoire de l’ingénieur', url: 'ressources/observatoire-ingenieur/' }, { libelle: 'Guides', url: 'ressources/guides/' }, { libelle: 'FAQ', url: 'ressources/faq/' }] },
-  { libelle: 'À propos', id: 'apropos', items: [
-    { libelle: 'Qui sommes-nous', url: 'a-propos/qui-sommes-nous/' }, { libelle: 'Notre pédagogie', url: 'a-propos/pedagogie/' }, { libelle: 'Nos formateurs', url: 'a-propos/formateurs/' }, { libelle: 'Qualité et Qualiopi', url: 'a-propos/qualite-qualiopi/' }, { libelle: 'Handicap et accessibilité', url: 'a-propos/handicap/' }, { libelle: 'Partenaires', url: 'a-propos/partenaires/' }] },
+  { libelle: 'Formations', id: 'formations', groupe: 'Domaines', apartTitre: 'Accès rapide', items: [
+    ...DF.domaines.map(d => ({ libelle: d.nom, url: urlDomaine(d.id), desc: `${nbDomaine(d.id)} formation${nbDomaine(d.id) > 1 ? 's' : ''}` })),
+    { libelle: 'Construire mon plan de compétences', url: 'plan-de-developpement-des-competences/', apart: 1 }, { libelle: 'Toutes les formations', url: 'formations/', apart: 1 }, { libelle: 'Calendrier des sessions', url: 'formations/calendrier/', apart: 1 }, { libelle: 'Catalogue PDF', url: 'formations/catalogue-pdf/', apart: 1 }] },
+  { libelle: 'Recrutement', id: 'recrutement', groupe: 'Recruter avec la POEI', apartTitre: 'Comprendre', items: [
+    { libelle: 'Je recrute', url: 'recrutement/#je-recrute', desc: 'Former un candidat avant de l’embaucher' }, { libelle: 'Je cherche un emploi', url: 'recrutement/#je-cherche', desc: 'Se former pour un poste qui recrute' },
+    { libelle: 'La POEI en bref', url: 'recrutement/', apart: 1 }] },
+  { libelle: 'Dispositifs', id: 'dispositifs', groupe: 'Formats de formation', apartTitre: 'Vous hésitez ?', items: [
+    { libelle: 'Inter-entreprises', url: 'dispositifs/inter-entreprises/', desc: 'Les sessions du calendrier' }, { libelle: 'Intra-entreprise', url: 'dispositifs/intra-entreprise/', desc: 'Pour vos seuls salariés' }, { libelle: 'Sur-mesure', url: 'dispositifs/sur-mesure/', desc: 'Une formation construite avec vous' }, { libelle: 'POEI', url: 'dispositifs/poei/', desc: 'Former avant d’embaucher' },
+    { libelle: 'Comparer les dispositifs', url: 'dispositifs/comparateur/', apart: 1 }] },
+  { libelle: 'Financement', id: 'financement', groupe: 'Les financements', apartTitre: 'Outils', items: [
+    { libelle: 'OPCO', url: 'financement/opco/', desc: 'L’opérateur de compétences de votre branche' }, { libelle: 'Plan de développement des compétences', url: 'financement/plan-de-developpement-des-competences/', desc: 'Les formations décidées par l’employeur' }, { libelle: 'France Travail', url: 'financement/france-travail/', desc: 'Pour les demandeurs d’emploi' }, { libelle: 'Indépendants et particuliers', url: 'financement/independants-et-particuliers/', desc: 'Les fonds d’assurance formation' },
+    { libelle: 'Simulateur de financement', url: 'financement/simulateur/', apart: 1 }, { libelle: 'Questions fréquentes', url: 'financement/questions-frequentes/', apart: 1 }] },
+  { libelle: 'Vous êtes', id: 'profils', groupe: 'Votre profil', items: [
+    { libelle: 'Entreprise ou RH', url: 'vous-etes/entreprise-rh/', desc: 'Former vos équipes, construire votre plan' }, { libelle: 'Manager', url: 'vous-etes/manager/', desc: 'Vous former et faire monter votre équipe' }, { libelle: 'Salarié', url: 'vous-etes/salarie/', desc: 'Développer vos compétences' }, { libelle: 'Demandeur d’emploi', url: 'vous-etes/demandeur-emploi/', desc: 'Se former pour un poste qui recrute' }, { libelle: 'Indépendant ou particulier', url: 'vous-etes/independant-particulier/', desc: 'Formations et financements possibles' }] },
+  { libelle: 'Ressources', id: 'ressources', groupe: 'S’informer', apartTitre: 'Une question ?', items: [
+    { libelle: 'Blog', url: 'ressources/blog/' }, { libelle: 'Webinaires', url: 'ressources/webinaires/' }, { libelle: 'Observatoire de l’ingénieur', url: 'ressources/observatoire-ingenieur/' }, { libelle: 'Guides', url: 'ressources/guides/' },
+    { libelle: 'FAQ', url: 'ressources/faq/', apart: 1 }] },
+  { libelle: 'À propos', id: 'apropos', groupe: 'ESME Executive Education', apartTitre: 'Engagements', items: [
+    { libelle: 'Qui sommes-nous', url: 'a-propos/qui-sommes-nous/' }, { libelle: 'Notre pédagogie', url: 'a-propos/pedagogie/' }, { libelle: 'Nos formateurs', url: 'a-propos/formateurs/' }, { libelle: 'Partenaires', url: 'a-propos/partenaires/' },
+    { libelle: 'Qualité et Qualiopi', url: 'a-propos/qualite-qualiopi/', apart: 1 }, { libelle: 'Handicap et accessibilité', url: 'a-propos/handicap/', apart: 1 }] },
   { libelle: 'Contact', id: 'contact', url: 'contact/' },
 ];
 const LEGAL = [['Mentions légales', 'mentions-legales/'], ['Confidentialité', 'confidentialite/'], ['Cookies', 'cookies/'], ['CGV', 'cgv/'], ['Règlement intérieur', 'reglement-interieur/'], ['Handicap', 'a-propos/handicap/'], ['Réclamations', 'reclamations/'], ['Qualité', 'a-propos/qualite-qualiopi/'], ['Accessibilité : non conforme', 'accessibilite/'], ['Plan du site', 'plan-du-site/']];
@@ -107,12 +114,14 @@ function entete(section) {
   const items = NAV.map(n => {
     if (!n.items) return `<li><a class="nav-lien" href="${u(n.url)}"${section === n.id ? ' aria-current="page"' : ''}>${n.libelle}</a></li>`;
     return `<li><button class="nav-lien" type="button" aria-expanded="false" aria-controls="menu-${n.id}">${n.libelle}</button>
-      <ul class="sous-menu" id="menu-${n.id}" hidden>${n.items.map(i => `<li><a href="${u(i.url)}">${i.libelle}</a></li>`).join('')}</ul></li>`;
+      <div class="sous-menu${n.items.some(i => i.apart) ? '' : ' sous-menu--seul'}" id="menu-${n.id}" hidden>
+        <div class="sm-principal"><p class="sm-titre">${n.groupe}</p><ul class="sm-liste${n.items.filter(i => !i.apart).length > 4 ? ' sm-liste--2' : ''}">${n.items.filter(i => !i.apart).map(i => `<li><a href="${u(i.url)}"><span class="sm-libelle">${i.libelle}</span>${i.desc ? `<span class="sm-desc">${i.desc}</span>` : ''}</a></li>`).join('')}</ul></div>
+        ${n.items.some(i => i.apart) ? `<div class="sm-apart"><p class="sm-titre">${n.apartTitre}</p><ul>${n.items.filter(i => i.apart).map(i => `<li><a href="${u(i.url)}">${i.libelle}</a></li>`).join('')}</ul></div>` : ''}
+      </div></li>`;
   }).join('');
   return `<a class="lien-evitement" href="#contenu">Aller au contenu</a>
 ${C.preview ? `<div class="bandeau-preview" role="note"><strong>Version de travail, non publiée.</strong> Les formulations neutres sont listées dans docs/formulations-neutres.md.</div>` : ''}
 <div class="barre-outils"><div class="conteneur">
-  <ul><li class="libelle">Vous êtes :</li>${NAV.find(n => n.id === 'profils').items.map(i => `<li><a href="${u(i.url)}">${i.libelle}</a></li>`).join('')}</ul>
   <ul><li><a href="tel:${O.telephoneIntl}">${O.telephone}</a></li><li><a href="${u('financement/simulateur/')}">Simuler mon financement</a></li><li>${btnRdv('rdv', 'Réserver un temps d’échange')}</li></ul>
 </div></div>
 <header class="entete">
@@ -286,6 +295,27 @@ function faqHtml(faq) {
 const ldFaq = faq => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.r.replace(/<[^>]+>/g, '') } })) });
 
 /* ---------- Accueil ---------- */
+/* Encart de mise en avant de l'outil « plan de développement des compétences » (accueil, page entreprise) */
+function encartPlan(titreId, niveau = 'h2') {
+  return `<div class="encart-plan">
+  <div class="encart-plan-texte">
+    <p class="encart-plan-sur">Pour les entreprises · outil gratuit</p>
+    <${niveau} id="${titreId}">Construisez le plan de développement des compétences de votre entreprise</${niveau}>
+    <ul class="encart-plan-points">
+      <li><strong>Listez vos postes</strong>, en discutant avec l’assistant, dans un formulaire ou avec notre modèle Excel.</li>
+      <li><strong>Recevez des propositions</strong> : formations du catalogue en inter ou en intra, sinon sur-mesure.</li>
+      <li><strong>Repérez les formations obligatoires</strong> selon la loi, poste par poste, avec les textes cités.</li>
+    </ul>
+    <div class="groupe-btn"><a class="btn btn--framboise" href="${u('plan-de-developpement-des-competences/')}">Construire mon plan</a><a class="btn btn--contour-blanc" href="${u('assets/modeles/ESME-EE_modele-plan-developpement-competences.xlsx')}" download>Télécharger le modèle Excel</a></div>
+  </div>
+  <ol class="encart-plan-etapes" aria-label="Les 3 étapes">
+    <li><span>1</span>Votre entreprise<small>taille, secteur, format</small></li>
+    <li><span>2</span>Vos postes<small>autant que nécessaire</small></li>
+    <li><span>3</span>Votre plan<small>formations et obligations</small></li>
+  </ol>
+</div>`;
+}
+
 function accueil() {
   pageCourante = '/';
   const sessions = DF.formations.flatMap(f => prochaines(f).map(s => ({ f, s }))).sort((a, b) => a.s.debut.localeCompare(b.s.debut)).slice(0, 6);
@@ -330,6 +360,8 @@ function accueil() {
       <ul>${d.sous.map(s => `<li>${esc(s)} (${DF.formations.filter(f => f.domaine === d.id && f.sousDomaine === s).length})</li>`).join('')}</ul></div></article>`;
   }).join('')}</div>
 </div></section>
+
+<section class="section section--plan" aria-labelledby="titre-plan-accueil"><div class="conteneur">${encartPlan('titre-plan-accueil')}</div></section>
 
 <section class="section section--creme" aria-labelledby="titre-entrees"><div class="conteneur">
   <p class="surtitre">Trois façons de travailler avec nous</p><h2 id="titre-entrees">Former, recruter, choisir le bon format</h2>
@@ -711,7 +743,7 @@ function pageArticle(a) {
 
 /* ---------- Génération ---------- */
 const ctx = { articleVisible, C, O, DF, DA, DB, TVA, AUJ, esc, tbc, val, u, abs, euros, MOIS, dLong, dCourt, periode, heuresTxt, joursTxt, domaine, urlDomaine, urlFiche, urlArticle, prochaines, villes, nomPdf,
-  btnRdv, ariane, ldAriane, page, indexRecherche, formRecherche, prixHT, carteFormation, champs, finFormulaire, formulaireContact, faqHtml, ldFaq, OPT_PROFIL, LEGAL, NAV,
+  btnRdv, encartPlan, ariane, ldAriane, page, indexRecherche, formRecherche, prixHT, carteFormation, champs, finFormulaire, formulaireContact, faqHtml, ldFaq, OPT_PROFIL, LEGAL, NAV,
   setPage: p => { pageCourante = p; } };
 accueil();
 const domainesAConstruire = TOUT ? DF.domaines : DF.domaines.filter(d => d.id === C.domaineEtape2);
