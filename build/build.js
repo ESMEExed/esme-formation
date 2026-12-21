@@ -161,15 +161,18 @@ ${C.preview ? `<div class="bandeau-preview" role="note"><strong>Version de trava
 </div></div>
 <header class="entete">
   <div class="conteneur entete-haut">
-    <a class="logo" href="${u('')}"><img src="${u('assets/img/logo-bleu.svg')}" alt="ESME Executive Education, retour à l’accueil" width="104" height="142"></a>
-    ${formRecherche('recherche-entete')}
-    <div class="entete-actions"><a class="btn btn--bleu btn--petit" href="${u('contact/')}">Nous contacter</a></div>
-    <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+    <a class="logo" href="${u('')}"><img src="${u('assets/img/logo-nuit.svg')}" alt="ESME Executive Education, retour à l’accueil" width="104" height="142"></a>
+    <nav class="nav-principale" id="navigation" aria-label="Navigation principale"><div class="conteneur">
+      <button class="bouton-menu fermer-menu" type="button">Fermer</button>
+      <ul>${items}</ul>
+    </div></nav>
+    <div class="entete-outils">
+      <button class="bouton-recherche" type="button" aria-expanded="false" aria-controls="panneau-recherche"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sr-only">Rechercher une formation</span></button>
+      <div class="entete-actions"><a class="btn btn--petit" href="${u('contact/')}">Nous contacter</a></div>
+      <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+    </div>
   </div>
-  <nav class="nav-principale" id="navigation" aria-label="Navigation principale"><div class="conteneur">
-    <button class="bouton-menu fermer-menu" type="button">Fermer</button>
-    <ul>${items}</ul>
-  </div></nav>
+  <div class="panneau-recherche" id="panneau-recherche" hidden><div class="conteneur">${formRecherche('recherche-entete')}</div></div>
   <div class="voile" hidden></div>
 </header>`;
 }

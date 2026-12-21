@@ -16,7 +16,7 @@
 
   /* ---------- Navigation ---------- */
   const nav = $('.nav-principale');
-  const boutonMenu = $('.bouton-menu');
+  const boutonMenu = $('.bouton-menu[aria-controls]');
   const voile = $('.voile');
   const fermerSousMenus = sauf => $$('.nav-principale button[aria-expanded]').forEach(b => {
     if (b !== sauf) { b.setAttribute('aria-expanded', 'false'); const m = document.getElementById(b.getAttribute('aria-controls')); if (m) m.hidden = true; }
@@ -53,6 +53,20 @@
       if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
       else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
     });
+  }
+
+  /* ---------- Recherche de l'en-tête : panneau ouvert par l'icône loupe ---------- */
+  const boutonRecherche = $('.bouton-recherche');
+  const panneauRecherche = $('#panneau-recherche');
+  if (boutonRecherche && panneauRecherche) {
+    const basculerRecherche = ouvrir => {
+      panneauRecherche.hidden = !ouvrir;
+      boutonRecherche.setAttribute('aria-expanded', String(ouvrir));
+      if (ouvrir) $('input', panneauRecherche).focus();
+    };
+    boutonRecherche.addEventListener('click', () => basculerRecherche(panneauRecherche.hidden));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panneauRecherche.hidden) { basculerRecherche(false); boutonRecherche.focus(); } });
+    document.addEventListener('click', e => { if (!panneauRecherche.hidden && !panneauRecherche.contains(e.target) && !boutonRecherche.contains(e.target)) basculerRecherche(false); });
   }
 
   /* ---------- Recherche avec suggestions ---------- */
