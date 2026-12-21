@@ -116,3 +116,11 @@ Cartes Formation, Recrutement et Dispositifs de l’accueil : sans image, à la 
 - Barre du haut : la liste « Vous êtes : » a été retirée (les profils restent dans le menu « Vous êtes »).
 - Menus déroulants redessinés : panneau arrondi, groupe titré (ex. « Domaines », avec le nombre de formations de chaque domaine) et, à part, une colonne d'accès rapides en gras sur fond crème.
 - « Construire mon plan de compétences » ne figure plus dans « Vous êtes » (ce n'est pas un profil) : il est dans Formations > Accès rapide, en encart en haut de la page Entreprise ou RH, et en encart sur l'accueil, juste après les domaines.
+
+## 13. Photos et pictos sur tout le site (21/12/2026)
+
+À la demande de la cliente (« mets les images sur le site »), les photos de la médiathèque esme.fr sont remises, sur la version actuelle du site (style catalogue 2027, plan de compétences, assistant IA conservés) :
+- en-têtes photo des pages de contenu, des fiches (photo du sous-domaine), des articles ; bandeau photo par sous-domaine sur les pages domaine ; photo sur les cartes d'articles (accueil et blog). Correspondances dans `build/build.js` : `PHOTO_SOUS`, `PHOTO_PAGE` (cadrage facultatif « nom|position »), `PHOTO_ARTICLE`. Pages ajoutées : indépendants et particuliers, questions fréquentes du financement, plan de développement des compétences, handicap, blog, FAQ, calendrier ;
+- accueil : photo de fond discrète sous « Pourquoi ESME Executive Education » et « Parlons de votre projet », photos sur les cartes Qualiopi et Handicap, pictos de la charte (ampoule, échange, atome, cerveau) sur les cartes Formation / Recrutement / Dispositifs et sur les chiffres clés ; l'atome flotte au-dessus de la paume de la main robotique ;
+- effets : fondu puis zoom lent des en-têtes, zoom au survol des cartes, coupés si l'utilisateur demande moins d'animations ;
+- les pages légales et les outils (simulateur, catalogue PDF) gardent un fond de couleur.
