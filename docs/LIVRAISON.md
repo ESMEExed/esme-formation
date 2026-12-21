@@ -93,3 +93,11 @@ Cartes Formation, Recrutement et Dispositifs de l’accueil : sans image, à la 
 - Rappels légaux vérifiés le 18/12/2026 : entretien de parcours professionnel (première année, puis tous les 4 ans, état des lieux à 8 ans, art. L6315-1 modifié par la loi du 24 octobre 2025), abondement correctif de 3 000 € à partir de 50 salariés (L6323-13, R6323-3), contribution formation 0,55 % / 1 % (L6331-1, L6331-3), CSE.
 - Export Excel du plan avec les propositions, et envoi à ESME par le formulaire de devis pré-rempli.
 - Le rapprochement est indicatif : les propositions sont à valider avec le client (public, prérequis).
+
+## 10. Plan de compétences : assistant, formulaire, format inter / intra (21/12/2026)
+
+- Trois façons d'indiquer les postes : discuter avec l'assistant, remplir un formulaire (poste, nombre, ancienneté, diplôme, compétences facultatives), ou déposer le modèle Excel.
+- Compétences facultatives : si le champ reste vide, les propositions sont déterminées à partir de l'intitulé du poste.
+- Format souhaité : inter (affiche les prochaines sessions du catalogue et le prix), intra (devis pour le groupe), ou « pas de préférence » (intra conseillé à partir de 4 salariés sur un poste, sinon inter).
+- L'assistant est un assistant guidé, qui suit des règles et s'appuie uniquement sur le catalogue. Ce n'est pas une IA générative. Le chatbot IA arrivera avec la base de connaissances.
+- Recette : 110 pages, 0 problème ; axe 0 règle en échec (y compris le parcours de l'assistant, à 375 px et à 1366 px) ; 0 erreur JavaScript.

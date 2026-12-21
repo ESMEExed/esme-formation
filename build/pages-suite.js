@@ -277,8 +277,9 @@ ${regles}` });
     { id: '300+', libelle: '300 salariés et plus', points: ['Contribution à la formation professionnelle : 1 % de la masse salariale.', 'Le plan est financé par l’entreprise : les fonds mutualisés des OPCO sont réservés aux entreprises de moins de 50 salariés. Certains OPCO proposent des aides spécifiques.', ENTRETIEN, 'Si un salarié n’a eu ni les entretiens prévus ni au moins une formation non obligatoire en 8 ans, l’employeur doit verser 3 000 € sur son CPF.', 'Le CSE est consulté chaque année, notamment sur la politique sociale, qui inclut la formation.'] },
   ];
   const donneesPlan = {
-    secteurs: SECTEURS.map(({ id, domaines }) => ({ id, domaines })), tailles: TAILLES, urlSurMesure: u('dispositifs/sur-mesure/'),
+    secteurs: SECTEURS.map(({ id, domaines }) => ({ id, domaines })), tailles: TAILLES, diplomes: ['Sans diplôme', 'CAP / BEP', 'Bac', 'Bac+2', 'Bac+3', 'Bac+5 / ingénieur', 'Doctorat'], urlSurMesure: u('dispositifs/sur-mesure/'),
     formations: DF.formations.map(f => ({ ref: f.ref, titre: f.titre, url: u(urlFiche(f)), domaine: f.domaine, sousDomaine: f.sousDomaine || '', public: f.public || '',
+      sessions: (f.sessions || []).filter(x => x.debut >= new Date().toISOString().slice(0, 10)).map(x => ({ debut: x.debut, ville: x.ville })),
       duree: f.dureeTexte || '', prix: f.tarifInterHT != null ? eur(f.tarifInterHT) + ' HT par participant en inter' : '',
       texte: [f.accroche, f.objectifGeneral, liste(f.objectifs), f.lesPlus, liste(f.programme)].join(' ') })),
     exemple: [
@@ -291,13 +292,13 @@ ${regles}` });
   };
   const MODELE = 'assets/modeles/ESME-EE_modele-plan-developpement-competences';
   simple({ chemin: 'plan-de-developpement-des-competences/', h1: 'Construire votre plan de développement des compétences', titre: 'Construire votre plan de développement des compétences : outil pour les entreprises',
-    chapo: 'Listez vos postes dans notre modèle, choisissez votre secteur et la taille de votre entreprise : nous vous proposons, poste par poste, les formations adaptées. Si rien ne correspond dans le catalogue, ESME peut construire la formation sur-mesure.',
+    chapo: 'Expliquez-nous quels salariés former, en discutant avec notre assistant, dans un formulaire ou avec notre modèle Excel : nous vous proposons, poste par poste, les formations adaptées, en inter ou en intra. Si rien ne correspond dans le catalogue, ESME peut construire la formation sur-mesure.',
     description: 'Outil gratuit : déposez la liste de vos postes, recevez des propositions de formation par poste et les obligations légales selon la taille de votre entreprise.',
     section: 'profils', ar: [['Accueil', ''], ['Plan de développement des compétences', 'plan-de-developpement-des-competences/']], brut: true,
     donnees: dlgDevisGeneral + `<script type="application/json" id="plan-donnees">${JSON.stringify(donneesPlan).replace(/</g, '\\u003c')}</script>`,
     scripts: ['assets/js/vendor/xlsx.mini.min.js', 'assets/js/plan.js'],
     faq: [
-      { q: 'Mon fichier est-il envoyé à ESME ?', r: 'Non. Le fichier est lu dans votre navigateur et n’est transmis à personne. Il n’est envoyé que si vous cliquez sur « Envoyer ma demande à ESME » et validez le formulaire. N’y mettez pas de noms de salariés : l’intitulé du poste suffit.' },
+      { q: 'Mes réponses ou mon fichier sont-ils envoyés à ESME ?', r: 'Non. L’assistant, le formulaire et le fichier fonctionnent dans votre navigateur : rien n’est transmis. Il n’est envoyé que si vous cliquez sur « Envoyer ma demande à ESME » et validez le formulaire. N’y mettez pas de noms de salariés : l’intitulé du poste suffit.' },
       { q: 'Les propositions sont-elles définitives ?', r: 'Non, elles sont indicatives. Elles rapprochent vos intitulés de poste et vos besoins du contenu de nos fiches. Nous les affinons avec vous lors d’un échange : public, prérequis, format et calendrier.' },
       { q: 'Et si aucune formation du catalogue ne correspond ?', r: 'Nous pouvons construire une formation sur-mesure, y compris sur un sujet absent de notre catalogue, à partir de vos besoins et de vos cas réels.' },
       { q: 'Nos formations sont-elles certifiantes ?', r: 'Non. Elles ne délivrent ni diplôme ni certification et ne sont pas finançables par le CPF. Elles relèvent du plan de développement des compétences de l’entreprise. Chaque participant reçoit une attestation de fin de formation et un certificat de réalisation.' },
@@ -305,22 +306,42 @@ ${regles}` });
     corps: () => `
 ${K.bande('blanc', `
   ${K.surTitre('Votre plan en 3 étapes')}
-  <h2>Déposez vos postes, recevez nos propositions</h2>
+  <h2>Vos salariés à former, nos propositions</h2>
   ${K.etapes([
-    { titre: 'Téléchargez le modèle', texte: 'Un tableau Excel : intitulé du poste, nombre de salariés, ancienneté, diplôme, besoins.' },
-    { titre: 'Remplissez vos postes', texte: 'Une ligne par poste. Pas de nom de salarié : l’intitulé suffit.' },
-    { titre: 'Déposez le fichier', texte: 'Avec votre secteur et votre taille : les propositions s’affichent aussitôt.' },
+    { titre: 'Décrivez votre entreprise', texte: 'Taille, secteur et format souhaité : inter, intra, ou sans préférence.' },
+    { titre: 'Indiquez vos postes', texte: 'En discutant avec l’assistant, dans un formulaire, ou avec notre modèle Excel.' },
+    { titre: 'Recevez nos propositions', texte: 'Formations du catalogue, dates des sessions, sinon sur-mesure hors catalogue.' },
   ], { titre: 'Les 3 étapes de l’outil' })}
   <div class="groupe-btn" style="margin-top:1.5rem"><a class="btn btn--bleu" href="${u(MODELE + '.xlsx')}" download>Télécharger le modèle Excel</a><a class="btn btn--contour" href="${u(MODELE + '.csv')}" download>Modèle au format CSV</a></div>
   <div id="outil-plan" class="outil-plan">
     <form id="plan-form" class="formulaire" aria-labelledby="t-plan-form" novalidate>
-      <h3 id="t-plan-form">Déposer mon tableau</h3>
-      <div class="ligne">${champs('plan', [
+      <h3 id="t-plan-form">1. Votre entreprise</h3>
+      <div class="ligne ligne--3">${champs('plan', [
         { n: 'taille', l: 'Taille de l’entreprise', t: 'select', req: 1, o: [['', 'Choisir…'], ['moins-11', 'Moins de 11 salariés'], ['11-49', 'De 11 à 49 salariés'], ['50-299', 'De 50 à 299 salariés'], ['300+', '300 salariés et plus']] },
-        { n: 'secteur', l: 'Secteur d’activité', t: 'select', req: 1, o: [['', 'Choisir…'], ...SECTEURS.map(s => [s.id, s.nom])] }])}</div>
-      <div class="champ"><label for="plan-fichier">Votre tableau des postes <span class="obligatoire" aria-hidden="true">*</span></label><span class="aide" id="plan-fichier-aide">Excel (.xlsx) ou CSV. Le fichier est lu dans votre navigateur : il n’est envoyé à personne.</span><input id="plan-fichier" name="fichier" type="file" accept=".xlsx,.xls,.csv" aria-describedby="plan-fichier-aide" required></div>
+        { n: 'secteur', l: 'Secteur d’activité', t: 'select', req: 1, o: [['', 'Choisir…'], ...SECTEURS.map(s => [s.id, s.nom])] },
+        { n: 'format', l: 'Format souhaité', t: 'select', o: [['indifferent', 'Pas de préférence : conseillez-moi'], ['inter', 'Inter-entreprises (sessions du calendrier)'], ['intra', 'Intra-entreprise (pour vos seuls salariés)']] }])}</div>
+      <fieldset class="plan-modes"><legend>2. Vos postes : comment voulez-vous les indiquer ?</legend>
+        <div class="choix choix--ligne">
+          <label><input type="radio" name="plan-mode" value="assistant" checked><span>En discutant avec l’assistant</span></label>
+          <label><input type="radio" name="plan-mode" value="saisie"><span>En remplissant un formulaire</span></label>
+          <label><input type="radio" name="plan-mode" value="fichier"><span>En déposant un fichier Excel</span></label>
+        </div>
+      </fieldset>
+      <div data-mode="assistant" class="plan-chat">
+        <div class="plan-chat-tete"><span class="pastille-chat" aria-hidden="true">E</span><div><p class="plan-chat-nom">Assistant ESME</p><p class="plan-chat-note">Assistant automatique : il s’appuie sur notre catalogue. Un conseiller valide ensuite avec vous.</p></div></div>
+        <div id="plan-fil" class="plan-fil" role="log" aria-live="polite" aria-label="Conversation avec l’assistant" tabindex="0"></div>
+        <div id="plan-rapides" class="plan-rapides" role="group" aria-label="Réponses suggérées"></div>
+        <div class="plan-chat-saisie"><label for="plan-chat-texte" class="sr-only">Votre réponse</label><input id="plan-chat-texte" type="text" autocomplete="off" placeholder="Écrivez votre réponse…"><button class="btn btn--bleu" type="button" id="plan-chat-envoyer">Envoyer</button></div>
+      </div>
+      <div data-mode="saisie" hidden>
+        <div id="plan-lignes"></div>
+        <button class="btn btn--contour" type="button" id="plan-ajouter">Ajouter un poste</button>
+      </div>
+      <div data-mode="fichier" hidden>
+        <div class="champ"><label for="plan-fichier">Votre tableau des postes <span class="obligatoire" aria-hidden="true">*</span></label><span class="aide" id="plan-fichier-aide">Excel (.xlsx) ou CSV, à partir du modèle ci-dessus. Le fichier est lu dans votre navigateur : il n’est envoyé à personne.</span><input id="plan-fichier" name="fichier" type="file" accept=".xlsx,.xls,.csv" aria-describedby="plan-fichier-aide"></div>
+      </div>
       <p id="plan-erreur" class="message-erreur" role="alert" hidden></p>
-      <div class="groupe-btn"><button class="btn btn--bleu" type="submit">Voir mes propositions</button><button class="btn btn--contour" type="button" id="plan-exemple">Essayer avec un exemple</button></div>
+      <div class="groupe-btn"><button class="btn btn--bleu" type="submit" id="plan-voir">Voir mes propositions</button><button class="btn btn--contour" type="button" id="plan-exemple">Voir un exemple de résultat</button></div>
     </form>
     <section id="plan-resultat" class="plan-resultat" aria-labelledby="plan-titre-resultat" hidden></section>
   </div>`)}

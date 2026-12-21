@@ -905,3 +905,31 @@ dialog::backdrop { background: rgba(22, 34, 89, .55); }
 .bande--nuit .grille > div svg { flex: none; width: 30px; height: 30px; }
 .bande--nuit .grille h3 { font-size: 1.05rem; margin: 0; }
 .bande--nuit .grille p { font-size: .95rem; margin: .3rem 0 0; }
+
+/* Outil plan : modes, assistant, saisie (21/12/2026) */
+.plan-modes { border: 0; padding: 0; margin: 1.5rem 0 .5rem; }
+.plan-modes legend { font-weight: 700; font-size: 1.15rem; color: var(--nuit); margin-bottom: .8rem; padding: 0; }
+.plan-chat { background: #fff; border: 1px solid var(--trait); border-radius: var(--rayon); overflow: hidden; box-shadow: var(--ombre-s); margin-bottom: 1rem; }
+.plan-chat-tete { display: flex; gap: .8rem; align-items: center; padding: .9rem 1.2rem; background: var(--trame) 0 0 / 22px 22px, var(--bleu); color: #fff; }
+.pastille-chat { width: 40px; height: 40px; border-radius: 50%; background: var(--framboise); color: var(--nuit); display: grid; place-items: center; font-weight: 800; flex: none; }
+.plan-chat-nom { margin: 0; font-weight: 700; color: #fff; }
+.plan-chat-note { margin: 0; font-size: .85rem; color: #dfe6f6; }
+.plan-fil { height: 380px; overflow-y: auto; padding: 1.2rem; display: flex; flex-direction: column; gap: .7rem; background: var(--creme); }
+.msg { max-width: 85%; padding: .75rem 1rem; border-radius: 18px; line-height: 1.5; }
+.msg p { margin: 0 0 .5rem; } .msg p:last-child { margin: 0; }
+.msg ul { margin: .3rem 0 .5rem; padding-left: 1.2rem; }
+.msg--bot { align-self: flex-start; background: #fff; border: 1px solid var(--trait); border-bottom-left-radius: 6px; }
+.msg--moi { align-self: flex-end; background: var(--bleu); color: #fff; border-bottom-right-radius: 6px; }
+.plan-rapides { display: flex; flex-wrap: wrap; gap: .5rem; padding: .8rem 1.2rem 0; }
+.plan-rapides:empty { display: none; }
+.puce { border: 2px solid var(--bleu); background: #fff; color: var(--bleu); border-radius: 999px; padding: .45rem 1rem; font: inherit; font-weight: 700; font-size: .92rem; cursor: pointer; min-height: 40px; }
+.puce:hover { background: var(--bleu); color: #fff; }
+.plan-chat-saisie { display: flex; gap: .6rem; padding: 1rem 1.2rem 1.2rem; }
+.plan-chat-saisie input { flex: 1; min-width: 0; }
+.plan-ligne { border: 1px solid var(--trait); border-radius: var(--rayon); background: #fff; padding: 1rem 1.2rem 1.2rem; margin: 0 0 1rem; }
+.plan-ligne legend { font-weight: 800; color: var(--bleu); padding: 0 .4rem; }
+.plan-formations li .format { flex-basis: 100%; font-size: .9rem; color: var(--nuit); }
+.plan-conseil { margin: .7rem 0 0; font-weight: 700; color: var(--bleu); }
+.plan-chat-saisie input { font: inherit; color: var(--nuit); border: 2px solid #6b7499; border-radius: var(--rayon-s); padding: .65rem .8rem; background: #fff; min-height: 48px; }
+.plan-chat-saisie input:focus-visible { outline: 3px solid var(--framboise); outline-offset: 1px; border-color: var(--bleu); }
+.plan-chat-tete .pastille-chat { line-height: 1; }

@@ -1,6 +1,6 @@
 # Étape 4 : recette
 
-Générée le 2026-12-18 par `node build/recette.js` sur 110 pages. Contrôles en échec : 0. Points d’attention : 1.
+Générée le 2026-12-21 par `node build/recette.js` sur 110 pages. Contrôles en échec : 0. Points d’attention : 1.
 
 ## 1. Fiches formation
 
