@@ -368,7 +368,7 @@ function accueil() {
   ];
   const corps = `
 <section class="hero hero--accueil hero--plein" aria-labelledby="titre-accueil">
-  <div class="hero-plein-fond" aria-hidden="true"><img src="${photo('pratique-atelier')}" srcset="${photo('pratique-atelier-800')} 800w, ${photo('pratique-atelier')} 1600w" sizes="100vw" alt="" width="1600" height="1067" fetchpriority="high"></div>
+  <div class="hero-plein-fond" aria-hidden="true"><img src="${photo('leadership-groupe')}" srcset="${photo('leadership-groupe-800')} 800w, ${photo('leadership-groupe')} 1600w" sizes="100vw" alt="" width="1600" height="844" fetchpriority="high"></div>
   <span class="hero-plein-bande" aria-hidden="true"></span><span class="hero-plein-cercle" aria-hidden="true"></span><span class="hero-plein-point" aria-hidden="true"></span>
   <div class="conteneur hero-plein-contenu">
     <p class="hero-kicker">ESME Executive Education</p>
