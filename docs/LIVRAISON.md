@@ -124,3 +124,7 @@ Cartes Formation, Recrutement et Dispositifs de l’accueil : sans image, à la 
 - accueil : photo de fond discrète sous « Pourquoi ESME Executive Education » et « Parlons de votre projet », photos sur les cartes Qualiopi et Handicap, pictos de la charte (ampoule, échange, atome, cerveau) sur les cartes Formation / Recrutement / Dispositifs et sur les chiffres clés ; l'atome flotte au-dessus de la paume de la main robotique ;
 - effets : fondu puis zoom lent des en-têtes, zoom au survol des cartes, coupés si l'utilisateur demande moins d'animations ;
 - les pages légales et les outils (simulateur, catalogue PDF) gardent un fond de couleur.
+
+## 14. Haut de l'accueil épuré (21/12/2026)
+
+À la demande de la cliente : la main robotique, l'atome et la vignette sont retirés. Le haut de l'accueil devient une photo (ingénieurs et robot collaboratif, médiathèque esme.fr) en fondu à droite sur le fond nuit, avec le texte, la recherche et les boutons à gauche, et une ligne de repères en bas (formations, domaines, villes, 1905). Fondu à l'apparition puis zoom lent, coupés si l'utilisateur demande moins d'animations. Sur téléphone, la photo passe en fond discret au-dessus du texte. Classe `hero--v3` dans `assets/css/site.css`.
