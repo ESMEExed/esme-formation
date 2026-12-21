@@ -933,3 +933,30 @@ dialog::backdrop { background: rgba(22, 34, 89, .55); }
 .plan-chat-saisie input { font: inherit; color: var(--nuit); border: 2px solid #6b7499; border-radius: var(--rayon-s); padding: .65rem .8rem; background: #fff; min-height: 48px; }
 .plan-chat-saisie input:focus-visible { outline: 3px solid var(--framboise); outline-offset: 1px; border-color: var(--bleu); }
 .plan-chat-tete .pastille-chat { line-height: 1; }
+/* Plan : plusieurs postes, obligations légales (21/12/2026) */
+.plan-ligne { padding: .8rem 1rem 1rem; margin-bottom: .8rem; }
+.plan-ligne-champs { display: grid; grid-template-columns: 2fr 1fr 1fr 1.2fr 2fr; gap: .4rem .8rem; align-items: end; }
+.plan-ligne-champs .champ { margin: 0; }
+.plan-ligne-champs label { font-size: .88rem; }
+.plan-ligne .plan-suppr { margin-top: .6rem; }
+@media (max-width: 1000px) { .plan-ligne-champs { grid-template-columns: 1fr 1fr; } .plan-ligne-champs .champ--poste, .plan-ligne-champs .champ--besoins { grid-column: 1 / -1; } }
+@media (max-width: 520px) { .plan-ligne-champs { grid-template-columns: 1fr; } }
+.plan-saisie-aide { margin: 0 0 .8rem; }
+.plan-ajout { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin: 0 0 1rem; }
+.plan-recap { padding: .8rem 1.2rem 0; }
+.plan-recap-titre { margin: 0 0 .4rem; font-weight: 800; color: var(--nuit); }
+.plan-recap ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.plan-recap li { display: inline-flex; align-items: center; gap: .3rem; background: #e6ecf6; color: var(--nuit); border-radius: 999px; padding: .3rem .4rem .3rem .8rem; font-size: .9rem; font-weight: 600; }
+.plan-recap li:not(:has(button)) { padding-right: .8rem; }
+.plan-recap-suppr { border: 0; background: #fff; color: var(--bleu); width: 28px; height: 28px; border-radius: 50%; font: inherit; font-weight: 800; cursor: pointer; line-height: 1; }
+.plan-recap-suppr:hover, .plan-recap-suppr:focus-visible { background: var(--bleu); color: #fff; }
+.plan-etiquette--loi { background: var(--nuit); color: #fff; }
+.plan-obligatoire { border-left: 4px solid var(--framboise); background: #fff; padding: .2rem 1rem .6rem; margin: .8rem 0; border-radius: 0 var(--rayon-s) var(--rayon-s) 0; }
+.plan-obligatoire ul { margin: .3rem 0 .5rem; padding-left: 1.1rem; }
+.plan-obligatoire li { margin-bottom: .4rem; }
+.source-loi { font-size: .85rem; color: #4a5478; }
+.source-loi a { color: var(--bleu); }
+.msg-loi { font-weight: 700; color: var(--prune); }
+.titre-obligatoires { margin-top: 2.5rem; }
+.encadre-taille .source-loi { color: #dfe6f6; }
+.encadre-taille .source-loi a { color: #fff; }

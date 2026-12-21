@@ -101,3 +101,11 @@ Cartes Formation, Recrutement et Dispositifs de l’accueil : sans image, à la 
 - Format souhaité : inter (affiche les prochaines sessions du catalogue et le prix), intra (devis pour le groupe), ou « pas de préférence » (intra conseillé à partir de 4 salariés sur un poste, sinon inter).
 - L'assistant est un assistant guidé, qui suit des règles et s'appuie uniquement sur le catalogue. Ce n'est pas une IA générative. Le chatbot IA arrivera avec la base de connaissances.
 - Recette : 110 pages, 0 problème ; axe 0 règle en échec (y compris le parcours de l'assistant, à 375 px et à 1366 px) ; 0 erreur JavaScript.
+
+## 11. Plan pour toute l'entreprise et formations obligatoires (21/12/2026)
+
+- Plusieurs postes en une fois : l'assistant accepte une liste (« 3 chefs de projet, 2 électriciens, 4 caristes »), propose de préciser poste par poste ou de proposer tout de suite, et affiche un récapitulatif des postes du plan (avec retrait possible). Le formulaire démarre avec 3 lignes compactes, avec « + Ajouter un poste » sans limite.
+- Formations obligatoires selon la loi, repérées à partir de l'intitulé du poste : habilitation électrique (R4544-9, R4544-10), conduite d'engins et levage (R4323-55, R4323-56), manutention manuelle (R4541-8), échafaudages (R4323-69), EPI (R4323-106), agents CMR et amiante (R4412-87, R4412-117), élus du CSE (L2315-18, L2315-63), conducteurs routiers FIMO/FCO (Code des transports, R3314-1 et suivants), hygiène alimentaire en restauration commerciale (Code rural, L233-4), travaux à proximité des réseaux (Code de l'environnement, R554-31).
+- Obligations pour toute l'entreprise : formation à la sécurité (L4141-2), secourisme selon les travaux dangereux (R4224-15, secteurs énergie, BTP, industrie), formation des élus du CSE à partir de 11 salariés.
+- Textes vérifiés le 21/12/2026 sur code.travail.gouv.fr et Légifrance. Le repérage est indicatif et à confirmer selon les tâches réelles. Ces formations ne sont pas dans le catalogue ESME ; certaines doivent être dispensées par un organisme agréé ou autorisé.
+- Recette : 110 pages, 0 problème ; 0 lien cassé ; axe 0 règle en échec ; 0 erreur JavaScript ; simulateur 16/16 ; 48 PDF.

@@ -122,21 +122,34 @@
     return `<li><a href="${esc(f.url)}"><span class="ref">${esc(f.ref)}</span> ${esc(f.titre)}</a><span class="infos">${esc(f.duree)}</span><span class="format">${infosFormat(f, l)}</span></li>`;
   }
 
+  /* ---------- Obligations légales de formation ---------- */
+  const OBL = (D.obligations || []).map(o => Object.assign({}, o, { re: new RegExp(o.motif) }));
+  const obligationsPoste = l => { const t = norm([l.poste, l.service, l.besoins].join(' ')); return OBL.filter(o => o.re.test(t)); };
+  const sourcesHtml = src => src.map(([t, u]) => `<a href="${esc(u)}" rel="noopener">${esc(t)}</a>`).join(', ');
+  const obligEntreprise = () => (D.obligEntreprise || []).filter(o => (!o.secteurs || o.secteurs.includes($('#plan-secteur').value)) && (!o.tailles || o.tailles.includes($('#plan-taille').value)));
+  const blocObligations = obs => obs.length ? `<div class="plan-obligatoire"><p class="plan-etiquette plan-etiquette--loi">Formation obligatoire selon la loi</p><ul>${obs.map(o => `<li><strong>${esc(o.titre)}</strong> : ${esc(o.texte)} <span class="source-loi">Source : ${sourcesHtml(o.sources)}.</span></li>`).join('')}</ul><p class="aide">Repérée à partir de l’intitulé du poste : à confirmer selon les tâches réelles et votre évaluation des risques. Ces formations ne figurent pas dans notre catalogue ; certaines doivent être dispensées par un organisme agréé ou autorisé.</p></div>` : '';
+
   /* ---------- Résultat ---------- */
   let resultat = [];
   const LIB_FORMAT = { inter: 'Inter-entreprises', intra: 'Intra-entreprise', indifferent: 'Pas de préférence' };
-  function afficher(lignes) {
+  const pluriel = (n, m) => n + ' ' + m + (n > 1 ? 's' : '');
+  function afficher(lignes, opts) {
+    opts = opts || {};
     const taille = $('#plan-taille').value, secteur = $('#plan-secteur').value;
-    resultat = lignes.map(l => ({ l, props: proposer(l, secteur), rappels: rappelsPoste(l, taille) }));
+    resultat = lignes.map(l => ({ l, props: proposer(l, secteur), rappels: rappelsPoste(l, taille), obligs: obligationsPoste(l) }));
     const couverts = resultat.filter(x => x.props.length).length;
+    const nbObl = resultat.filter(x => x.obligs.length).length;
+    const total = resultat.reduce((s, x) => s + (nombre(x.l.nombre) || 1), 0);
     const info = D.tailles.find(t => t.id === taille);
+    const oe = obligEntreprise();
     $('#plan-resultat').innerHTML = `
-      <h2 id="plan-titre-resultat" tabindex="-1">Vos propositions : ${lignes.length} poste${lignes.length > 1 ? 's' : ''}</h2>
-      <p class="chapeau">${couverts} poste${couverts > 1 ? 's' : ''} avec au moins une formation du catalogue, ${lignes.length - couverts} à construire en sur-mesure. Format demandé : ${esc(LIB_FORMAT[formatChoisi()])}. Ces propositions sont indicatives : nous les affinons avec vous.</p>
-      ${info ? `<div class="encadre-taille"><h3>Votre entreprise : ${esc(info.libelle)}</h3><ul>${info.points.map(p => `<li>${p}</li>`).join('')}</ul></div>` : ''}
-      <ol class="plan-postes">${resultat.map(({ l, props, rappels }) => `
+      <h2 id="plan-titre-resultat" tabindex="-1">Votre plan : ${pluriel(lignes.length, 'poste')}, ${pluriel(total, 'salarié')}</h2>
+      <p class="chapeau">${couverts} poste${couverts > 1 ? 's' : ''} avec au moins une formation du catalogue, ${lignes.length - couverts} à construire en sur-mesure${nbObl ? `, ${nbObl} avec une formation obligatoire selon la loi` : ''}. Format demandé : ${esc(LIB_FORMAT[formatChoisi()])}. Ces propositions sont indicatives : nous les affinons avec vous.</p>
+      <div class="encadre-taille"><h3>Obligations de formation pour toute l’entreprise</h3><ul>${oe.map(o => `<li>${esc(o.texte)} <span class="source-loi">Source : ${sourcesHtml(o.sources)}.</span></li>`).join('')}${info ? info.points.map(p => `<li>${p}</li>`).join('') : ''}</ul></div>
+      <ol class="plan-postes">${resultat.map(({ l, props, rappels, obligs }) => `
         <li class="plan-poste">
-          <div class="plan-poste-tete"><h3>${esc(l.poste)}</h3><p>${[l.service, l.nombre && (l.nombre + ' salarié' + (nombre(l.nombre) > 1 ? 's' : '')), l.anciennete && (l.anciennete + ' an' + (nombre(l.anciennete) > 1 ? 's' : '') + ' d’ancienneté'), l.diplome].filter(Boolean).map(esc).join(' · ')}</p>${l.besoins ? `<p class="besoins">Besoin exprimé : ${esc(l.besoins)}</p>` : '<p class="besoins">Besoins déterminés à partir du poste.</p>'}</div>
+          <div class="plan-poste-tete"><h3>${esc(l.poste)}</h3><p>${[l.service, l.nombre && pluriel(nombre(l.nombre) || 1, 'salarié'), l.anciennete && (l.anciennete + ' an' + (nombre(l.anciennete) > 1 ? 's' : '') + ' d’ancienneté'), l.diplome].filter(Boolean).map(esc).join(' · ')}</p>${l.besoins ? `<p class="besoins">Besoin exprimé : ${esc(l.besoins)}</p>` : '<p class="besoins">Besoins déterminés à partir du poste.</p>'}</div>
+          ${blocObligations(obligs)}
           ${props.length ? `<p class="plan-etiquette plan-etiquette--catalogue">Dans notre catalogue</p><ul class="plan-formations">${props.map(p => carteFormation(p.f, l)).join('')}</ul>
             ${conseilFormat(l) ? `<p class="plan-conseil">${conseilFormat(l)}</p>` : ''}
             <p class="aide">Vérifiez le public et les prérequis sur chaque fiche.</p>`
@@ -146,16 +159,17 @@
       <div class="encadre encadre--cta"><h2>Et maintenant ?</h2><p>Téléchargez votre plan complété, ou envoyez-le-nous : nous vous proposons un programme, un calendrier et un devis, avec les pistes de financement.</p>
         <div class="groupe-btn"><button class="btn btn--bleu" type="button" id="plan-export">Télécharger mon plan (Excel)</button><button class="btn btn--framboise" type="button" id="plan-envoyer">Envoyer ma demande à ESME</button><a class="btn btn--contour" href="${esc(D.urlSurMesure)}">La formation sur-mesure</a></div></div>`;
     $('#plan-resultat').hidden = false;
-    $('#plan-titre-resultat').focus();
+    if (!opts.sansFocus) $('#plan-titre-resultat').focus();
     $('#plan-export').addEventListener('click', exporter);
     $('#plan-envoyer').addEventListener('click', envoyer);
   }
-  const resume = () => resultat.map(({ l, props }) => `- ${l.poste}${l.nombre ? ' (' + l.nombre + ')' : ''} : ${props.length ? props.map(p => p.f.ref).join(', ') + ' en ' + formatPour(l) : 'sur-mesure à construire'}${l.besoins ? ' ; besoins : ' + l.besoins : ''}`).join('\n');
+  const resume = () => resultat.map(({ l, props, obligs }) => `- ${l.poste}${l.nombre ? ' (' + l.nombre + ')' : ''} : ${props.length ? props.map(p => p.f.ref).join(', ') + ' en ' + formatPour(l) : 'sur-mesure à construire'}${l.besoins ? ' ; besoins : ' + l.besoins : ''}${obligs.length ? ' ; obligatoire : ' + obligs.map(o => o.titre).join(', ') : ''}`).join('\n');
   function exporter() {
-    const lignes = [['Intitulé du poste', 'Service ou métier', 'Nombre de salariés', 'Ancienneté (années)', 'Diplôme', 'Besoins', 'Proposition ESME', 'Format', 'Formations proposées', 'Rappels légaux']]
-      .concat(resultat.map(({ l, props, rappels }) => [l.poste, l.service, l.nombre, l.anciennete, l.diplome, l.besoins || 'À déterminer à partir du poste', props.length ? 'Catalogue' : 'Sur-mesure hors catalogue', props.length ? LIB_FORMAT[formatPour(l)] : 'Sur-mesure', props.map(p => p.f.ref + ' : ' + p.f.titre).join(' | '), rappels.join(' ')]));
+    const lignes = [['Intitulé du poste', 'Service ou métier', 'Nombre de salariés', 'Ancienneté (années)', 'Diplôme', 'Besoins', 'Formations obligatoires (loi)', 'Proposition ESME', 'Format', 'Formations proposées', 'Rappels légaux']]
+      .concat(resultat.map(({ l, props, rappels, obligs }) => [l.poste, l.service, l.nombre, l.anciennete, l.diplome, l.besoins || 'À déterminer à partir du poste', obligs.map(o => o.titre + ' (' + o.sources.map(x => x[0]).join(', ') + ')').join(' | '), props.length ? 'Catalogue' : 'Sur-mesure hors catalogue', props.length ? LIB_FORMAT[formatPour(l)] : 'Sur-mesure', props.map(p => p.f.ref + ' : ' + p.f.titre).join(' | '), rappels.join(' ')]));
+    lignes.push([], ['Obligations pour toute l’entreprise'], ...obligEntreprise().map(o => [o.texte + ' (' + o.sources.map(x => x[0]).join(', ') + ')']));
     const wb = XLSX.utils.book_new(); const ws = XLSX.utils.aoa_to_sheet(lignes);
-    ws['!cols'] = [30, 20, 12, 12, 16, 36, 22, 18, 70, 60].map(w => ({ wch: w }));
+    ws['!cols'] = [30, 20, 12, 12, 16, 36, 50, 22, 18, 70, 60].map(w => ({ wch: w }));
     XLSX.utils.book_append_sheet(wb, ws, 'Plan');
     XLSX.writeFile(wb, 'Plan-developpement-competences_propositions-ESME.xlsx');
   }
@@ -190,15 +204,13 @@
     const i = ++nLignes;
     const fs = document.createElement('fieldset'); fs.className = 'plan-ligne';
     fs.innerHTML = `<legend>Poste</legend>
-      <div class="ligne">
-        <div class="champ"><label for="pl-poste-${i}">Intitulé du poste <span class="obligatoire" aria-hidden="true">*</span></label><input id="pl-poste-${i}" name="poste" required></div>
+      <div class="plan-ligne-champs">
+        <div class="champ champ--poste"><label for="pl-poste-${i}">Intitulé du poste</label><input id="pl-poste-${i}" name="poste" autocomplete="off"></div>
         <div class="champ"><label for="pl-nombre-${i}">Nombre de salariés</label><input id="pl-nombre-${i}" name="nombre" type="number" min="1" inputmode="numeric"></div>
+        <div class="champ"><label for="pl-anc-${i}">Ancienneté (années)</label><input id="pl-anc-${i}" name="anciennete" type="number" min="0" step="0.5" inputmode="decimal"></div>
+        <div class="champ"><label for="pl-dip-${i}">Diplôme</label><select id="pl-dip-${i}" name="diplome">${optDiplomes}</select></div>
+        <div class="champ champ--besoins"><label for="pl-bes-${i}">Compétences souhaitées (facultatif)</label><input id="pl-bes-${i}" name="besoins" placeholder="Vide : nous les déterminons"></div>
       </div>
-      <div class="ligne">
-        <div class="champ"><label for="pl-anc-${i}">Ancienneté moyenne (années)</label><input id="pl-anc-${i}" name="anciennete" type="number" min="0" step="0.5" inputmode="decimal"></div>
-        <div class="champ"><label for="pl-dip-${i}">Diplôme le plus élevé</label><select id="pl-dip-${i}" name="diplome">${optDiplomes}</select></div>
-      </div>
-      <div class="champ"><label for="pl-bes-${i}">Compétences souhaitées</label><span class="aide" id="pl-bes-${i}-aide">Facultatif : laissez vide, nous déterminons les besoins à partir du poste.</span><input id="pl-bes-${i}" name="besoins" aria-describedby="pl-bes-${i}-aide"></div>
       <button class="btn btn--contour btn--petit plan-suppr" type="button">Retirer ce poste</button>`;
     fs.querySelector('.plan-suppr').addEventListener('click', () => { fs.remove(); numeroter(); const p = $('#plan-lignes input[name="poste"]'); (p || $('#plan-ajouter')).focus(); });
     $('#plan-lignes').appendChild(fs); numeroter();
@@ -207,8 +219,9 @@
   function numeroter() {
     const fss = racine.querySelectorAll('.plan-ligne');
     fss.forEach((fs, k) => { fs.querySelector('legend').textContent = 'Poste ' + (k + 1); fs.querySelector('.plan-suppr').hidden = fss.length === 1; });
+    const c = $('#plan-compteur'); if (c) c.textContent = fss.length + ' ligne' + (fss.length > 1 ? 's' : '');
   }
-  ajouterLigne();
+  ajouterLigne(); ajouterLigne(); ajouterLigne();
   $('#plan-ajouter').addEventListener('click', () => ajouterLigne().querySelector('input').focus());
   const lignesSaisies = () => [...racine.querySelectorAll('.plan-ligne')].map(fs => {
     const v = n => fs.querySelector(`[name="${n}"]`).value.trim();
@@ -221,7 +234,7 @@
     if (!entrepriseOk()) return;
     if (mode() === 'saisie') {
       const lignes = lignesSaisies();
-      if (!lignes.length) { montrerErreur('Indiquez au moins un intitulé de poste.'); $('#plan-lignes input[name="poste"]').focus(); return; }
+      if (!lignes.length) { montrerErreur('Indiquez au moins un intitulé de poste : une ligne par poste.'); $('#plan-lignes input[name="poste"]').focus(); return; }
       return afficher(lignes);
     }
     const f = $('#plan-fichier').files[0];
@@ -242,8 +255,8 @@
   });
 
   /* ---------- Assistant : la conversation ---------- */
-  const fil = $('#plan-fil'), saisie = $('#plan-chat-texte'), rapides = $('#plan-rapides');
-  const chat = { etape: '', l: {}, lignes: [] };
+  const fil = $('#plan-fil'), saisie = $('#plan-chat-texte'), rapides = $('#plan-rapides'), recap = $('#plan-recap');
+  const chat = { etape: '', l: null, file: [], lignes: [] };
   function bulle(qui, html) {
     const d = document.createElement('div'); d.className = 'msg msg--' + qui;
     d.innerHTML = `<span class="sr-only">${qui === 'bot' ? 'Assistant ESME :' : 'Vous :'}</span>${html}`;
@@ -253,42 +266,69 @@
     rapides.innerHTML = liste.map(([v, t]) => `<button type="button" class="puce" data-v="${esc(v)}">${esc(t)}</button>`).join('');
     rapides.querySelectorAll('button').forEach(b => b.addEventListener('click', () => repondre(b.dataset.v, b.textContent)));
   }
+  /* Récapitulatif des postes du plan, toujours visible sous la conversation */
+  function majRecap() {
+    const tous = chat.lignes.concat(chat.l ? [chat.l] : [], chat.file);
+    if (!tous.length) { recap.hidden = true; return; }
+    recap.hidden = false;
+    recap.querySelector('ul').innerHTML = tous.map((l, k) => `<li>${esc((l.nombre ? l.nombre + ' × ' : '') + l.poste)}${k < chat.lignes.length ? ` <button type="button" class="plan-recap-suppr" data-k="${k}" aria-label="Retirer ${esc(l.poste)} du plan">×</button>` : ''}</li>`).join('');
+    recap.querySelector('.plan-recap-titre').textContent = `Votre plan : ${pluriel(tous.length, 'poste')}`;
+    recap.querySelectorAll('.plan-recap-suppr').forEach(b => b.addEventListener('click', () => {
+      const [l] = chat.lignes.splice(+b.dataset.k, 1); majRecap();
+      bulle('bot', `J’ai retiré <strong>${esc(l.poste)}</strong> du plan.`);
+      if (chat.lignes.length && !$('#plan-resultat').hidden) afficher(chat.lignes, { sansFocus: true });
+      saisie.focus();
+    }));
+  }
   const optionsDe = sel => [...$(sel).options].filter(o => o.value).map(o => [o.value, o.text]);
   const ANC = [['0.5', 'Moins d’un an'], ['2', '1 à 3 ans'], ['5', '3 à 7 ans'], ['8', 'Plus de 7 ans'], ['', 'Je ne sais pas']];
+  const nomPoste = () => chat.l ? `<strong>${esc(chat.l.poste)}</strong>` : '';
   function demander(etape) {
     chat.etape = etape;
     const Q = {
       taille: ['Pour commencer, quelle est la taille de votre entreprise ?', optionsDe('#plan-taille')],
       secteur: ['Dans quel secteur travaillez-vous ?', optionsDe('#plan-secteur')],
-      poste: ['Quel salarié voulez-vous former ? Indiquez son poste, par exemple « chef de projet » ou « 3 techniciens de maintenance ».', []],
-      nombre: ['Combien de salariés occupent ce poste ?', [['1', '1'], ['2', '2'], ['3', '3'], ['5', '5'], ['10', '10 ou plus']]],
-      anciennete: ['Depuis combien de temps, en moyenne ?', ANC],
-      diplome: ['Quel est leur diplôme le plus élevé ?', [...D.diplomes.map(d => [d, d]), ['', 'Je ne sais pas']]],
-      besoins: ['Quelles compétences souhaitez-vous développer ? Si vous ne savez pas, je les détermine à partir du poste.', [['', 'Déterminez pour moi']]],
-      suite: ['Que voulez-vous faire maintenant ?', [['ajouter', 'Ajouter un autre poste'], ['plan', 'Voir mon plan complet'], ['envoyer', 'Envoyer ma demande à ESME']]],
+      postes: [chat.lignes.length ? 'Quels autres postes voulez-vous ajouter ? Vous pouvez en écrire plusieurs, séparés par des virgules.' : 'Quels postes voulez-vous inclure dans votre plan ? Écrivez-les tous en une fois, séparés par des virgules. Par exemple : « 3 chefs de projet, 2 comptables, 10 techniciens de maintenance ».', []],
+      precision: ['Voulez-vous préciser l’ancienneté, le diplôme et les compétences poste par poste, ou que je vous propose tout de suite des formations ?', [['detail', 'Préciser poste par poste'], ['direct', 'Proposer tout de suite']]],
+      nombre: [`Combien de salariés occupent le poste ${nomPoste()} ?`, [['1', '1'], ['2', '2'], ['3', '3'], ['5', '5'], ['10', '10 ou plus']]],
+      anciennete: [`${nomPoste()} : depuis combien de temps, en moyenne ?`, ANC],
+      diplome: [`${nomPoste()} : quel est leur diplôme le plus élevé ?`, [...D.diplomes.map(d => [d, d]), ['', 'Je ne sais pas']]],
+      besoins: [`${nomPoste()} : quelles compétences souhaitez-vous développer ? Si vous ne savez pas, je les détermine à partir du poste.`, [['', 'Déterminez pour moi']]],
+      suite: ['Que voulez-vous faire maintenant ?', [['ajouter', 'Ajouter d’autres postes'], ['voir', 'Voir le détail du plan'], ['envoyer', 'Envoyer ma demande à ESME'], ['recommencer', 'Recommencer']]],
     }[etape];
-    bulle('bot', esc(Q[0])); proposerReponses(Q[1]);
+    bulle('bot', /<strong>/.test(Q[0]) ? Q[0] : esc(Q[0])); proposerReponses(Q[1]);
   }
-  function suivante() {
-    if (!$('#plan-taille').value) return demander('taille');
-    if (!$('#plan-secteur').value) return demander('secteur');
-    if (!chat.l.poste) return demander('poste');
-    if (chat.l.nombre == null) return demander('nombre');
+  /* Découpe « 3 chefs de projet, 2 comptables et 5 techniciens » en postes */
+  function lirePostes(v) {
+    const debut = /^(je (veux|voudrais|souhaite)|nous (voulons|voudrions|souhaitons)|j aimerais|on (veut|voudrait))\s+(former|faire former)\s*(:\s*)?/i;
+    return v.replace(/[’']/g, ' ').replace(debut, '').split(/\s*(?:[,;\n+]|\set\s(?=\d)|\bpuis\b)\s*/i).map(x => x.trim()).filter(Boolean).map(x => {
+      const m = x.match(/^(\d+)\s*(x|×)?\s*/i), nb = m ? m[1] : '';
+      let p = x.replace(/^(\d+)\s*(x|×)?\s*/i, '').replace(/^(un|une|des|nos|mes|le|la|les|l)\s+/i, '').trim();
+      if (!m) { const m2 = p.match(/\(?\s*(\d+)\s*\)?$/); if (m2) { p = p.replace(/\(?\s*\d+\s*\)?$/, '').trim(); return { poste: maj(p), nombre: m2[1] }; } }
+      return p ? { poste: maj(p), nombre: nb } : null;
+    }).filter(Boolean);
+  }
+  const maj = p => p.charAt(0).toUpperCase() + p.slice(1);
+  function prochainDetail() {
+    if (!chat.l) chat.l = chat.file.shift() || null;
+    if (!chat.l) return bilan();
+    majRecap();
+    if (!chat.l.nombre) return demander('nombre');
     if (chat.l.anciennete == null) return demander('anciennete');
     if (chat.l.diplome == null) return demander('diplome');
     if (chat.l.besoins == null) return demander('besoins');
-    conclure();
+    const l = Object.assign({ service: '' }, chat.l);
+    chat.lignes.push(l); chat.l = null;
+    const props = proposer(l, $('#plan-secteur').value), obs = obligationsPoste(l);
+    bulle('bot', `<p><strong>${esc(l.poste)}</strong> : ${props.length ? props.map(p => `<a href="${esc(p.f.url)}">${esc(p.f.ref)}</a>`).join(', ') + ' dans notre catalogue.' : 'sur-mesure hors catalogue, ESME peut le construire.'}</p>${obs.length ? `<p class="msg-loi">Obligatoire selon la loi : ${obs.map(o => esc(o.titre)).join(', ')}.</p>` : ''}`);
+    prochainDetail();
   }
-  function conclure() {
-    const l = { poste: chat.l.poste, service: '', nombre: chat.l.nombre, anciennete: chat.l.anciennete, diplome: chat.l.diplome, besoins: chat.l.besoins };
-    chat.lignes.push(l); chat.l = {};
-    const props = proposer(l, $('#plan-secteur').value), n = nombre(l.nombre) || 1;
-    if (props.length) {
-      bulle('bot', `<p>Pour ${n > 1 ? n + ' postes' : 'le poste'} de <strong>${esc(l.poste)}</strong>, je vous propose :</p><ul>${props.map(p => `<li><a href="${esc(p.f.url)}">${esc(p.f.ref)} · ${esc(p.f.titre)}</a> (${esc(p.f.duree)}). ${infosFormat(p.f, l)}</li>`).join('')}</ul>${conseilFormat(l) ? `<p>${conseilFormat(l)}</p>` : ''}<p>Vérifiez le public et les prérequis sur chaque fiche : un conseiller ESME valide ensuite avec vous.</p>`);
-    } else {
-      bulle('bot', `<p>Je n’ai pas trouvé de formation adaptée au poste de <strong>${esc(l.poste)}</strong> dans notre catalogue.</p><p>Ce n’est pas un problème : ESME peut construire une formation sur-mesure, même hors catalogue, à partir de vos besoins.</p>`);
-    }
-    rappelsPoste(l, $('#plan-taille').value).forEach(r => bulle('bot', esc(r)));
+  function bilan() {
+    majRecap();
+    if (!chat.lignes.length) return demander('postes');
+    afficher(chat.lignes, { sansFocus: true });
+    const cat = resultat.filter(x => x.props.length).length, obl = resultat.filter(x => x.obligs.length);
+    bulle('bot', `<p>Votre plan compte <strong>${pluriel(chat.lignes.length, 'poste')}</strong> : ${cat} avec des formations de notre catalogue, ${chat.lignes.length - cat} en sur-mesure.</p>${obl.length ? `<p class="msg-loi">Formations obligatoires selon la loi repérées pour : ${obl.map(x => esc(x.l.poste)).join(', ')}.</p>` : ''}<p>Le détail, poste par poste, s’affiche sous l’assistant, avec les obligations pour toute l’entreprise. <a href="#plan-titre-resultat">Voir le détail</a></p>`);
     demander('suite');
   }
   function repondre(valeur, texte) {
@@ -302,12 +342,31 @@
       const o = [...sel.options].find(o => o.value && (o.value === v || norm(o.text).includes(norm(v))));
       if (!o) { bulle('bot', 'Je n’ai pas compris : choisissez une des réponses proposées.'); return demander(e); }
       sel.value = o.value;
-    } else if (e === 'poste') {
-      const m = v.match(/\d+/);
-      if (m) chat.l.nombre = m[0];
-      let p = v.replace(/^(je (veux|voudrais|souhaite)|nous (voulons|souhaitons)|j aimerais)\s+(former|faire former)\s*/i, '').replace(/\d+/, '').replace(/^\s*(un|une|des|nos|mes|le|la|les)\s+/i, '').trim();
-      chat.l.poste = p ? p.charAt(0).toUpperCase() + p.slice(1) : v;
-    } else if (e === 'nombre') {
+      return suivante();
+    }
+    if (e === 'postes') {
+      const ps = lirePostes(v);
+      if (!ps.length) { bulle('bot', 'Indiquez au moins un intitulé de poste.'); return demander('postes'); }
+      chat.file = chat.file.concat(ps); majRecap();
+      bulle('bot', `J’ai noté ${pluriel(ps.length, 'poste')} : ${ps.map(p => `<strong>${esc((p.nombre ? p.nombre + ' × ' : '') + p.poste)}</strong>`).join(', ')}.`);
+      return demander('precision');
+    }
+    if (e === 'precision') {
+      if (v === 'direct') { chat.lignes = chat.lignes.concat(chat.file.map(l => Object.assign({ service: '', anciennete: '', diplome: '', besoins: '' }, l))); chat.file = []; return bilan(); }
+      if (v === 'detail') return prochainDetail();
+      bulle('bot', 'Choisissez une des réponses proposées.'); return demander('precision');
+    }
+    if (e === 'suite') {
+      if (v === 'ajouter') return demander('postes');
+      if (v === 'voir') { afficher(chat.lignes); return demander('suite'); }
+      if (v === 'envoyer') { afficher(chat.lignes, { sansFocus: true }); envoyer(); return demander('suite'); }
+      if (v === 'recommencer') { chat.lignes = []; chat.file = []; chat.l = null; majRecap(); $('#plan-resultat').hidden = true; return demander('postes'); }
+      const ps = lirePostes(v);
+      if (ps.length) { chat.etape = 'postes'; rapides.innerHTML = ''; fil.lastChild.remove(); return repondre(v, t); }
+      bulle('bot', 'Choisissez une des réponses proposées.'); return demander('suite');
+    }
+    if (!chat.l) return suivante();
+    if (e === 'nombre') {
       const m = v.match(/\d+/); if (!m) { bulle('bot', 'Indiquez un nombre, par exemple 2.'); return demander('nombre'); }
       chat.l.nombre = m[0];
     } else if (e === 'anciennete') {
@@ -316,18 +375,18 @@
       const d = D.diplomes.find(x => norm(x) === norm(v)) || D.diplomes.find(x => norm(v).includes(norm(x).split(' ')[0])); chat.l.diplome = d || '';
     } else if (e === 'besoins') {
       chat.l.besoins = v;
-    } else if (e === 'suite') {
-      if (v === 'ajouter') return demander('poste');
-      if (v === 'plan') { afficher(chat.lignes); return demander('suite'); }
-      if (v === 'envoyer') { afficher(chat.lignes); envoyer(); return demander('suite'); }
-      bulle('bot', 'Choisissez une des réponses proposées.'); return demander('suite');
     }
-    suivante();
+    prochainDetail();
+  }
+  function suivante() {
+    if (!$('#plan-taille').value) return demander('taille');
+    if (!$('#plan-secteur').value) return demander('secteur');
+    return demander('postes');
   }
   function envoyerTexte() { const t = saisie.value; if (!t.trim() && chat.etape !== 'besoins') return; saisie.value = ''; repondre(t, t); saisie.focus(); }
   $('#plan-chat-envoyer').addEventListener('click', envoyerTexte);
   saisie.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); envoyerTexte(); } });
-  bulle('bot', 'Bonjour ! Je vous aide à trouver les formations adaptées à vos salariés. Je m’appuie sur le catalogue d’ESME Executive Education ; un conseiller valide ensuite avec vous.');
+  bulle('bot', 'Bonjour ! Je vous aide à construire le plan de développement des compétences de toute votre entreprise : indiquez vos postes, je vous propose des formations de notre catalogue et je repère les formations obligatoires selon la loi. Un conseiller ESME valide ensuite avec vous.');
   suivante();
   changerMode();
 })();

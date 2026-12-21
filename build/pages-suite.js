@@ -276,8 +276,39 @@ ${regles}` });
     { id: '50-299', libelle: 'de 50 à 299 salariés', points: ['Contribution à la formation professionnelle : 1 % de la masse salariale.', 'Le plan est financé par l’entreprise : les fonds mutualisés des OPCO sont réservés aux entreprises de moins de 50 salariés. Certains OPCO proposent des aides spécifiques.', ENTRETIEN, 'Si un salarié n’a eu ni les entretiens prévus ni au moins une formation non obligatoire en 8 ans, l’employeur doit verser 3 000 € sur son CPF.', 'Le CSE est consulté chaque année, notamment sur la politique sociale, qui inclut la formation.'] },
     { id: '300+', libelle: '300 salariés et plus', points: ['Contribution à la formation professionnelle : 1 % de la masse salariale.', 'Le plan est financé par l’entreprise : les fonds mutualisés des OPCO sont réservés aux entreprises de moins de 50 salariés. Certains OPCO proposent des aides spécifiques.', ENTRETIEN, 'Si un salarié n’a eu ni les entretiens prévus ni au moins une formation non obligatoire en 8 ans, l’employeur doit verser 3 000 € sur son CPF.', 'Le CSE est consulté chaque année, notamment sur la politique sociale, qui inclut la formation.'] },
   ];
+  /* Formations rendues obligatoires par un texte, repérées à partir de l'intitulé du poste (textes vérifiés le 21/12/2026).
+     motif : expression appliquée au texte normalisé (minuscules, sans accents). Aucune n'est dans le catalogue ESME. */
+  const CTU = a => `https://code.travail.gouv.fr/code-du-travail/${a.toLowerCase()}`;
+  const OBLIGATIONS = [
+    { id: 'electrique', titre: 'Habilitation électrique', texte: 'Les opérations sur les installations électriques ou dans leur voisinage sont réservées aux travailleurs habilités par l’employeur, après une formation théorique et pratique aux risques électriques.', sources: [['Code du travail, art. R4544-9', CTU('R4544-9')], ['art. R4544-10', CTU('R4544-10')]],
+      motif: '\\b(electri\\w*|electrotech\\w*|electromeca\\w*|cableur|photovolta\\w*|irve|bornes? de recharge|haute tension|basse tension|hta|htb|poste source|automaticien|technicien de maintenance|agent de maintenance)\\b' },
+    { id: 'engins', titre: 'Conduite d’engins et d’appareils de levage', texte: 'La conduite des engins mobiles automoteurs (chariots, nacelles, engins de chantier) et des appareils de levage est réservée aux travailleurs formés. Pour certains équipements, l’employeur délivre en plus une autorisation de conduite.', sources: [['Code du travail, art. R4323-55', CTU('R4323-55')], ['art. R4323-56', CTU('R4323-56')]],
+      motif: '\\b(cariste\\w*|chariots?|grutier\\w*|grues?|nacelles?|conducteurs? d engins?|engins?|pelleteur|magasinier\\w*|preparateurs? de commandes?|logisticien\\w*)\\b' },
+    { id: 'manutention', titre: 'Gestes et postures (manutention manuelle)', texte: 'Les salariés dont l’activité comporte des manutentions manuelles reçoivent une information sur les risques et une formation pratique à la sécurité de ces opérations.', sources: [['Code du travail, art. R4541-8', CTU('R4541-8')]],
+      motif: '\\b(manutention\\w*|manutentionnaire\\w*|magasinier\\w*|preparateurs? de commandes?|agents? de quai|demenageur\\w*|livreur\\w*|manoeuvres?|ouvrier\\w*|aides? soignant\\w*)\\b' },
+    { id: 'echafaudage', titre: 'Montage et démontage d’échafaudages', texte: 'Les échafaudages ne peuvent être montés, démontés ou modifiés que par des travailleurs ayant reçu une formation adéquate et spécifique, sous la direction d’une personne compétente.', sources: [['Code du travail, art. R4323-69', CTU('R4323-69')]],
+      motif: '\\b(echafaud\\w*|couvreur\\w*|facadier\\w*|macon\\w*|charpentier\\w*|cordiste\\w*)\\b' },
+    { id: 'epi', titre: 'Port des équipements de protection individuelle', texte: 'Les salariés qui doivent utiliser un équipement de protection individuelle (harnais antichute, masque, etc.) reçoivent une formation adéquate, avec si besoin un entraînement au port de l’équipement.', sources: [['Code du travail, art. R4323-106', CTU('R4323-106')]],
+      motif: '\\b(couvreur\\w*|cordiste\\w*|elagueur\\w*|echafaud\\w*|monteurs? reseaux?|soudeur\\w*|peintre\\w*|ouvrier\\w*|compagnon\\w*)\\b' },
+    { id: 'cmr', titre: 'Exposition à des agents chimiques dangereux (CMR), amiante', texte: 'Les salariés susceptibles d’être exposés à des agents cancérogènes, mutagènes ou toxiques pour la reproduction, dont l’amiante, reçoivent une information et une formation à la sécurité. Pour l’amiante, la formation est validée par une attestation de compétence.', sources: [['Code du travail, art. R4412-87', CTU('R4412-87')], ['art. R4412-117', CTU('R4412-117')]],
+      motif: '\\b(amiante|desamiant\\w*|chimist\\w*|laborantin\\w*|laboratoire\\w*|plombier\\w*)\\b' },
+    { id: 'cse', titre: 'Formation des élus du CSE', texte: 'Les membres de la délégation du personnel du CSE et le référent harcèlement reçoivent une formation en santé, sécurité et conditions de travail : 5 jours au premier mandat, 3 jours en cas de renouvellement (5 jours pour la commission santé, sécurité et conditions de travail à partir de 300 salariés). Elle est financée par l’employeur. À partir de 50 salariés, les titulaires élus pour la première fois ont aussi droit à une formation économique de 5 jours au plus, financée par le CSE.', sources: [['Code du travail, art. L2315-18', CTU('L2315-18')], ['art. L2315-63', CTU('L2315-63')]],
+      motif: '\\b(cse|elus?|elues?|delegues? du personnel|representants? du personnel|referent harcelement|cssct)\\b' },
+    { id: 'conducteur', titre: 'Qualification des conducteurs routiers (FIMO, FCO)', texte: 'Les conducteurs de véhicules de transport de marchandises de plus de 3,5 tonnes ou de transport de voyageurs suivent une formation initiale avant de conduire, puis une formation continue de 35 heures tous les 5 ans. Elles sont dispensées par des centres agréés.', sources: [['Code des transports, art. R3314-1 et suivants', 'https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000023086525/LEGISCTA000033450425']],
+      motif: '\\b(chauffeur\\w*|conducteurs? routiers?|poids lourds?|conducteurs? de (bus|car|autocar)\\w*|transport de marchandises)\\b' },
+    { id: 'hygiene', titre: 'Hygiène alimentaire en restauration commerciale', texte: 'Un établissement de restauration commerciale doit compter au moins une personne formée à l’hygiène alimentaire (formation dispensée par un organisme autorisé par le préfet), sauf diplôme ou expérience reconnus.', sources: [['Code rural, art. L233-4', 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000022657498']],
+      motif: '\\b(cuisin\\w*|restaura\\w*|commis|chefs? de rang|serveu\\w*|traiteur\\w*|plongeur\\w*)\\b' },
+    { id: 'reseaux', titre: 'Travaux à proximité des réseaux (AIPR)', texte: 'Le responsable des travaux s’assure de la formation et de la qualification de ceux qui interviennent à proximité des réseaux enterrés ou aériens et, le cas échéant, de leur autorisation d’intervention (AIPR).', sources: [['Code de l’environnement, art. R554-31', 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000036017377']],
+      motif: '\\b(terrassier\\w*|canalisateur\\w*|conducteurs? d engins?|conducteurs? de travaux|chefs? de chantier|vrd|voirie|elagueur\\w*|monteurs? reseaux?)\\b' },
+  ];
+  /* Obligations qui valent pour toute l'entreprise, affichées dans le bilan */
+  const OBLIG_ENTREPRISE = [
+    { id: 'securite', texte: 'Formation pratique et appropriée à la sécurité pour chaque salarié embauché, qui change de poste ou de technique, chaque intérimaire, et à la demande du médecin du travail après un arrêt d’au moins 21 jours.', sources: [['Code du travail, art. L4141-2', CTU('L4141-2')]] },
+    { id: 'secouriste', secteurs: ['energie', 'btp', 'industrie'], texte: 'Dans chaque atelier où sont réalisés des travaux dangereux, et sur les chantiers de 20 travailleurs ou plus pendant plus de 15 jours avec des travaux dangereux : au moins un membre du personnel formé au secourisme.', sources: [['Code du travail, art. R4224-15', CTU('R4224-15')]] },
+    { id: 'cse', tailles: ['11-49', '50-299', '300+'], texte: 'Formation des élus du CSE en santé, sécurité et conditions de travail : 5 jours au premier mandat, financés par l’employeur.', sources: [['Code du travail, art. L2315-18', CTU('L2315-18')]] },
+  ];
   const donneesPlan = {
-    secteurs: SECTEURS.map(({ id, domaines }) => ({ id, domaines })), tailles: TAILLES, diplomes: ['Sans diplôme', 'CAP / BEP', 'Bac', 'Bac+2', 'Bac+3', 'Bac+5 / ingénieur', 'Doctorat'], urlSurMesure: u('dispositifs/sur-mesure/'),
+    secteurs: SECTEURS.map(({ id, domaines }) => ({ id, domaines })), tailles: TAILLES, obligations: OBLIGATIONS, obligEntreprise: OBLIG_ENTREPRISE, diplomes: ['Sans diplôme', 'CAP / BEP', 'Bac', 'Bac+2', 'Bac+3', 'Bac+5 / ingénieur', 'Doctorat'], urlSurMesure: u('dispositifs/sur-mesure/'),
     formations: DF.formations.map(f => ({ ref: f.ref, titre: f.titre, url: u(urlFiche(f)), domaine: f.domaine, sousDomaine: f.sousDomaine || '', public: f.public || '',
       sessions: (f.sessions || []).filter(x => x.debut >= new Date().toISOString().slice(0, 10)).map(x => ({ debut: x.debut, ville: x.ville })),
       duree: f.dureeTexte || '', prix: f.tarifInterHT != null ? eur(f.tarifInterHT) + ' HT par participant en inter' : '',
@@ -293,13 +324,14 @@ ${regles}` });
   const MODELE = 'assets/modeles/ESME-EE_modele-plan-developpement-competences';
   simple({ chemin: 'plan-de-developpement-des-competences/', h1: 'Construire votre plan de développement des compétences', titre: 'Construire votre plan de développement des compétences : outil pour les entreprises',
     chapo: 'Expliquez-nous quels salariés former, en discutant avec notre assistant, dans un formulaire ou avec notre modèle Excel : nous vous proposons, poste par poste, les formations adaptées, en inter ou en intra. Si rien ne correspond dans le catalogue, ESME peut construire la formation sur-mesure.',
-    description: 'Outil gratuit : déposez la liste de vos postes, recevez des propositions de formation par poste et les obligations légales selon la taille de votre entreprise.',
+    description: 'Outil gratuit : listez vos postes, recevez des propositions de formation et les formations obligatoires selon la loi, selon votre taille.',
     section: 'profils', ar: [['Accueil', ''], ['Plan de développement des compétences', 'plan-de-developpement-des-competences/']], brut: true,
     donnees: dlgDevisGeneral + `<script type="application/json" id="plan-donnees">${JSON.stringify(donneesPlan).replace(/</g, '\\u003c')}</script>`,
     scripts: ['assets/js/vendor/xlsx.mini.min.js', 'assets/js/plan.js'],
     faq: [
       { q: 'Mes réponses ou mon fichier sont-ils envoyés à ESME ?', r: 'Non. L’assistant, le formulaire et le fichier fonctionnent dans votre navigateur : rien n’est transmis. Il n’est envoyé que si vous cliquez sur « Envoyer ma demande à ESME » et validez le formulaire. N’y mettez pas de noms de salariés : l’intitulé du poste suffit.' },
       { q: 'Les propositions sont-elles définitives ?', r: 'Non, elles sont indicatives. Elles rapprochent vos intitulés de poste et vos besoins du contenu de nos fiches. Nous les affinons avec vous lors d’un échange : public, prérequis, format et calendrier.' },
+      { q: 'L’outil repère-t-il les formations obligatoires ?', r: 'Oui, à partir de l’intitulé de chaque poste : habilitation électrique, conduite d’engins, gestes et postures, échafaudages, équipements de protection, agents chimiques et amiante, élus du CSE, conducteurs routiers, hygiène alimentaire, travaux près des réseaux. Il rappelle aussi les obligations qui valent pour toute l’entreprise, comme la formation à la sécurité à l’embauche. Ce repérage est indicatif : vérifiez-le selon les tâches réelles et votre évaluation des risques. Ces formations ne font pas partie de notre catalogue.' },
       { q: 'Et si aucune formation du catalogue ne correspond ?', r: 'Nous pouvons construire une formation sur-mesure, y compris sur un sujet absent de notre catalogue, à partir de vos besoins et de vos cas réels.' },
       { q: 'Nos formations sont-elles certifiantes ?', r: 'Non. Elles ne délivrent ni diplôme ni certification et ne sont pas finançables par le CPF. Elles relèvent du plan de développement des compétences de l’entreprise. Chaque participant reçoit une attestation de fin de formation et un certificat de réalisation.' },
     ],
@@ -309,8 +341,8 @@ ${K.bande('blanc', `
   <h2>Vos salariés à former, nos propositions</h2>
   ${K.etapes([
     { titre: 'Décrivez votre entreprise', texte: 'Taille, secteur et format souhaité : inter, intra, ou sans préférence.' },
-    { titre: 'Indiquez vos postes', texte: 'En discutant avec l’assistant, dans un formulaire, ou avec notre modèle Excel.' },
-    { titre: 'Recevez nos propositions', texte: 'Formations du catalogue, dates des sessions, sinon sur-mesure hors catalogue.' },
+    { titre: 'Listez tous vos postes', texte: 'Autant de postes que nécessaire : avec l’assistant, dans un formulaire, ou avec notre modèle Excel.' },
+    { titre: 'Recevez votre plan', texte: 'Formations du catalogue, sur-mesure hors catalogue, et formations obligatoires selon la loi repérées pour chaque poste.' },
   ], { titre: 'Les 3 étapes de l’outil' })}
   <div class="groupe-btn" style="margin-top:1.5rem"><a class="btn btn--bleu" href="${u(MODELE + '.xlsx')}" download>Télécharger le modèle Excel</a><a class="btn btn--contour" href="${u(MODELE + '.csv')}" download>Modèle au format CSV</a></div>
   <div id="outil-plan" class="outil-plan">
@@ -330,12 +362,14 @@ ${K.bande('blanc', `
       <div data-mode="assistant" class="plan-chat">
         <div class="plan-chat-tete"><span class="pastille-chat" aria-hidden="true">E</span><div><p class="plan-chat-nom">Assistant ESME</p><p class="plan-chat-note">Assistant automatique : il s’appuie sur notre catalogue. Un conseiller valide ensuite avec vous.</p></div></div>
         <div id="plan-fil" class="plan-fil" role="log" aria-live="polite" aria-label="Conversation avec l’assistant" tabindex="0"></div>
+        <div id="plan-recap" class="plan-recap" aria-live="polite" hidden><p class="plan-recap-titre">Votre plan</p><ul></ul></div>
         <div id="plan-rapides" class="plan-rapides" role="group" aria-label="Réponses suggérées"></div>
         <div class="plan-chat-saisie"><label for="plan-chat-texte" class="sr-only">Votre réponse</label><input id="plan-chat-texte" type="text" autocomplete="off" placeholder="Écrivez votre réponse…"><button class="btn btn--bleu" type="button" id="plan-chat-envoyer">Envoyer</button></div>
       </div>
       <div data-mode="saisie" hidden>
+        <p class="aide plan-saisie-aide">Une ligne par poste, autant de postes que nécessaire. Seul l’intitulé est utile ; laissez les compétences vides si vous voulez que nous les déterminions.</p>
         <div id="plan-lignes"></div>
-        <button class="btn btn--contour" type="button" id="plan-ajouter">Ajouter un poste</button>
+        <p class="plan-ajout"><button class="btn btn--contour" type="button" id="plan-ajouter">+ Ajouter un poste</button> <span id="plan-compteur" class="aide" aria-live="polite"></span></p>
       </div>
       <div data-mode="fichier" hidden>
         <div class="champ"><label for="plan-fichier">Votre tableau des postes <span class="obligatoire" aria-hidden="true">*</span></label><span class="aide" id="plan-fichier-aide">Excel (.xlsx) ou CSV, à partir du modèle ci-dessus. Le fichier est lu dans votre navigateur : il n’est envoyé à personne.</span><input id="plan-fichier" name="fichier" type="file" accept=".xlsx,.xls,.csv" aria-describedby="plan-fichier-aide"></div>
@@ -356,7 +390,7 @@ ${K.bande('nuit', `
   <div class="pied-bande"><p class="note">Les propositions de l’outil sont indicatives et ne valent pas inscription. Nos formations ne sont pas certifiantes.</p>${btnRdv('btn btn--framboise')}</div>`)}
 ${K.bande('creme', `
   ${K.surTitre('Ce que dit la loi')}
-  <h2>Vos obligations selon la taille de l’entreprise</h2>
+  <h2>Vos obligations de formation : selon la taille et selon les postes</h2>
   <p class="chapeau">Tout employeur doit adapter ses salariés à leur poste et veiller à leur capacité à occuper un emploi (${CT('L6321-1')} du Code du travail). Le reste dépend de votre effectif.</p>
   <div class="tableau-defilant"><table class="tableau-loi"><caption class="sr-only">Obligations de formation selon l’effectif de l’entreprise</caption>
     <thead><tr><th scope="col">Obligation</th><th scope="col">Moins de 11 salariés</th><th scope="col">11 à 49 salariés</th><th scope="col">50 salariés et plus</th></tr></thead>
@@ -367,7 +401,15 @@ ${K.bande('creme', `
       <tr><th scope="row">Abondement correctif du CPF</th><td colspan="2">Non applicable</td><td>3 000 € si, en 8 ans, le salarié n’a eu ni les entretiens prévus ni au moins une formation non obligatoire (${CT('L6323-13')} et ${CT('R6323-3')})</td></tr>
       <tr><th scope="row">Comité social et économique (CSE)</th><td>Pas de CSE</td><td>CSE obligatoire ; il peut faire des propositions sur la formation</td><td>CSE consulté chaque année, notamment sur la politique sociale, qui inclut la formation</td></tr>
     </tbody></table></div>
-  <p class="aide">Règles relevées le 18/12/2026 sur Légifrance, code.travail.gouv.fr, travail-emploi.gouv.fr, service-public.gouv.fr et le BOSS. Les formations obligatoires liées au poste (sécurité, habilitations) restent à prévoir dans votre plan. Un accord de branche ou d’entreprise peut prévoir des règles plus favorables.</p>
+  <h3 class="titre-obligatoires">Les formations obligatoires selon le poste</h3>
+  <p>Certaines formations sont imposées par un texte, selon les tâches du salarié. L’outil les repère à partir de l’intitulé du poste ; c’est à confirmer selon les tâches réelles et votre évaluation des risques. Elles ne figurent pas dans notre catalogue, et certaines doivent être dispensées par un organisme agréé ou autorisé.</p>
+  <div class="tableau-defilant"><table class="tableau-loi"><caption class="sr-only">Formations obligatoires selon le poste</caption>
+    <thead><tr><th scope="col">Formation</th><th scope="col">Qui est concerné, ce que dit le texte</th><th scope="col">Source</th></tr></thead>
+    <tbody>
+      ${OBLIG_ENTREPRISE.filter(o => o.id !== 'cse').map(o => `<tr><th scope="row">${o.id === 'securite' ? 'Formation à la sécurité' : 'Secourisme'}</th><td>${esc(o.texte)}</td><td>${o.sources.map(([t, h]) => ext(h, esc(t))).join(', ')}</td></tr>`).join('')}
+      ${OBLIGATIONS.map(o => `<tr><th scope="row">${esc(o.titre)}</th><td>${esc(o.texte)}</td><td>${o.sources.map(([t, h]) => ext(h, esc(t))).join(', ')}</td></tr>`).join('')}
+    </tbody></table></div>
+  <p class="aide">Règles relevées le 18/12/2026 sur Légifrance, code.travail.gouv.fr, travail-emploi.gouv.fr, service-public.gouv.fr et le BOSS. Formations obligatoires selon le poste vérifiées le 21/12/2026 sur code.travail.gouv.fr et Légifrance. Un accord de branche ou d’entreprise peut prévoir des règles plus favorables.</p>
   <p>Pour aller plus loin : ${lien('financement/plan-de-developpement-des-competences/', 'le plan de développement des compétences et son financement')} · ${lien('financement/opco/', 'l’OPCO')}</p>`)}` });
 
   /* ===================== VOUS ÊTES ===================== */
