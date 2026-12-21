@@ -24,20 +24,10 @@
 </div></div>
 <header class="entete">
   <div class="conteneur entete-haut">
-    <a class="logo" href="/"><img src="/assets/img/logo-bleu.svg" alt="ESME Executive Education, retour à l’accueil" width="104" height="142"></a>
-    <form class="recherche" role="search" aria-label="Recherche rapide" action="/formations/" data-contact="/contact/">
-    <label for="recherche-entete">Rechercher une formation</label>
-    <input id="recherche-entete" name="q" type="search" autocomplete="off" placeholder="Rechercher : IA, photovoltaïque, projet, HTA…" role="combobox" aria-expanded="false" aria-controls="recherche-entete-liste" aria-autocomplete="list">
-    <button class="btn btn--framboise" type="submit">Rechercher</button>
-    <ul class="suggestions" id="recherche-entete-liste" role="listbox" hidden></ul>
-    <p class="sr-only statut-recherche" role="status" aria-live="polite"></p>
-  </form>
-    <div class="entete-actions"><a class="btn btn--bleu btn--petit" href="/contact/">Nous contacter</a></div>
-    <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
-  </div>
-  <nav class="nav-principale" id="navigation" aria-label="Navigation principale"><div class="conteneur">
-    <button class="bouton-menu fermer-menu" type="button">Fermer</button>
-    <ul><li><button class="nav-lien" type="button" aria-expanded="false" aria-controls="menu-formations">Formations</button>
+    <a class="logo" href="/"><img src="/assets/img/logo-nuit.svg" alt="ESME Executive Education, retour à l’accueil" width="104" height="142"></a>
+    <nav class="nav-principale" id="navigation" aria-label="Navigation principale"><div class="conteneur">
+      <button class="bouton-menu fermer-menu" type="button">Fermer</button>
+      <ul><li><button class="nav-lien" type="button" aria-expanded="false" aria-controls="menu-formations">Formations</button>
       <div class="sous-menu" id="menu-formations" hidden>
         <div class="sm-principal"><p class="sm-titre">Domaines</p><ul class="sm-liste"><li><a href="/formations/energies-services/"><span class="sm-libelle">Énergies & services</span><span class="sm-desc">12 formations</span></a></li><li><a href="/formations/industrie/"><span class="sm-libelle">Industrie</span><span class="sm-desc">4 formations</span></a></li><li><a href="/formations/numerique/"><span class="sm-libelle">Numérique</span><span class="sm-desc">10 formations</span></a></li><li><a href="/formations/management-transformation/"><span class="sm-libelle">Management de la transformation</span><span class="sm-desc">22 formations</span></a></li></ul></div>
         <div class="sm-apart"><p class="sm-titre">Accès rapide</p><ul><li><a href="/plan-de-developpement-des-competences/">Construire mon plan de compétences</a></li><li><a href="/formations/">Toutes les formations</a></li><li><a href="/formations/calendrier/">Calendrier des sessions</a></li><li><a href="/formations/catalogue-pdf/">Catalogue PDF</a></li></ul></div>
@@ -66,7 +56,20 @@
         <div class="sm-principal"><p class="sm-titre">ESME Executive Education</p><ul class="sm-liste"><li><a href="/a-propos/qui-sommes-nous/"><span class="sm-libelle">Qui sommes-nous</span></a></li><li><a href="/a-propos/pedagogie/"><span class="sm-libelle">Notre pédagogie</span></a></li><li><a href="/a-propos/formateurs/"><span class="sm-libelle">Nos formateurs</span></a></li><li><a href="/a-propos/partenaires/"><span class="sm-libelle">Partenaires</span></a></li></ul></div>
         <div class="sm-apart"><p class="sm-titre">Engagements</p><ul><li><a href="/a-propos/qualite-qualiopi/">Qualité et Qualiopi</a></li><li><a href="/a-propos/handicap/">Handicap et accessibilité</a></li></ul></div>
       </div></li><li><a class="nav-lien" href="/contact/" aria-current="page">Contact</a></li></ul>
-  </div></nav>
+    </div></nav>
+    <div class="entete-outils">
+      <button class="bouton-recherche" type="button" aria-expanded="false" aria-controls="panneau-recherche"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sr-only">Rechercher une formation</span></button>
+      <div class="entete-actions"><a class="btn btn--petit" href="/contact/">Nous contacter</a></div>
+      <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+    </div>
+  </div>
+  <div class="panneau-recherche" id="panneau-recherche" hidden><div class="conteneur"><form class="recherche" role="search" aria-label="Recherche rapide" action="/formations/" data-contact="/contact/">
+    <label for="recherche-entete">Rechercher une formation</label>
+    <input id="recherche-entete" name="q" type="search" autocomplete="off" placeholder="Rechercher : IA, photovoltaïque, projet, HTA…" role="combobox" aria-expanded="false" aria-controls="recherche-entete-liste" aria-autocomplete="list">
+    <button class="btn btn--framboise" type="submit">Rechercher</button>
+    <ul class="suggestions" id="recherche-entete-liste" role="listbox" hidden></ul>
+    <p class="sr-only statut-recherche" role="status" aria-live="polite"></p>
+  </form></div></div>
   <div class="voile" hidden></div>
 </header>
 <main id="contenu" tabindex="-1">

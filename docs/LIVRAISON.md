@@ -148,3 +148,13 @@ Remplace l'arche (section 15), à la demande de la cliente, sur le modèle de la
 Mise à jour (21/12/2026) : la photo du haut de l'accueil devient une formatrice qui anime devant un groupe (`leadership-groupe`, choisie par la cliente parmi six propositions plus « formation »), même mise en forme.
 
 Mise à jour (21/12/2026) : le haut de l'accueil occupe toute la hauteur de l'écran sous l'en-tête, pour qu'aucune bande blanche n'apparaisse en arrivant sur le site. La hauteur de l'en-tête (et du bandeau de version de travail) est mesurée par `assets/js/site.js` ; sans JavaScript, une valeur par défaut est utilisée. Sur les écrans d'ordinateur peu hauts, le titre est un peu plus petit pour que les boutons restent visibles.
+
+## 17. En-tête retravaillé (21/12/2026)
+
+À la demande de la cliente (trop épais, couleur à revoir). L'en-tête passe d'environ 175 px à 98 px sur ordinateur :
+- une ligne fine d'outils (téléphone, simulateur, prise de rendez-vous en rose), sur un nuit plus sombre ;
+- une seule ligne avec le logo en version claire (`assets/img/logo-nuit.svg` : lettres blanches, mentions roses), la navigation, une loupe et le bouton « Nous contacter » en framboise ;
+- fond nuit profond (celui du haut de l'accueil) au lieu du bleu nuit, avec un fin liseré dégradé bleu vers framboise en bas ;
+- la barre de recherche s'ouvre sous l'en-tête en cliquant sur la loupe (Échap ou clic à côté pour la fermer), avec les mêmes suggestions qu'avant.
+
+Entre 1121 et 1320 px de large, le bouton « Nous contacter » est masqué (« Contact » reste dans le menu). Sur téléphone et tablette : logo, loupe et bouton Menu, sur 60 px de haut. La recette navigateur (`build/recette.js`) passe : aucun débordement, aucune erreur JavaScript, menu mobile au clavier conforme.
