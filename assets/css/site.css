@@ -1189,7 +1189,7 @@ dialog::backdrop { background: rgba(22, 34, 89, .55); }
    Haut de l'accueil (21/12/2026) : photo pleine largeur en duotone
    bleu, violet et prune, rayures et cercle roses à droite, texte à gauche.
    ========================================================== */
-.hero--plein { background: var(--nuit-profond); color: #fff; min-height: clamp(520px, 72vh, 640px); display: flex; align-items: center; isolation: isolate; }
+.hero--plein { background: var(--nuit-profond); color: #fff; min-height: calc(100vh - var(--haut-avant-hero, 186px)); min-height: calc(100svh - var(--haut-avant-hero, 186px)); display: flex; align-items: center; isolation: isolate; }
 .hero--plein::before { content: ""; position: absolute; inset: 0; z-index: 0; width: auto; height: auto; border-radius: 0; filter: none; animation: none; pointer-events: none;
   background: radial-gradient(rgba(209, 217, 232, .22) 1.5px, transparent 1.7px) 0 0 / 26px 26px;
   -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 45%); mask-image: linear-gradient(90deg, #000 0%, transparent 45%); }
@@ -1213,13 +1213,19 @@ dialog::backdrop { background: rgba(22, 34, 89, .55); }
 .btn--blanc { background: #fff; color: var(--nuit); border-color: #fff; }
 .btn--blanc:hover { background: var(--rose); border-color: var(--rose); color: var(--nuit); }
 @media (max-width: 900px) {
-  .hero--plein { min-height: 0; }
   .hero-plein-fond img { object-position: 60% 30%; }
   .hero-plein-fond::after { background: linear-gradient(180deg, var(--nuit) 0%, var(--violet) 70%, var(--prune) 100%); }
   .hero-plein-bande { width: 50%; }
   .hero-plein-cercle { width: 240px; height: 240px; right: -70px; top: auto; bottom: -60px; transform: none; }
   .hero-plein-point { right: 150px; top: auto; bottom: 150px; width: 14px; height: 14px; }
   .hero--plein::before { -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 40%); mask-image: linear-gradient(180deg, #000 0%, transparent 40%); }
+}
+/* Écrans peu hauts (portables) : le texte et les boutons tiennent dans la hauteur visible */
+@media (min-width: 901px) and (max-height: 820px) {
+  .hero-plein-contenu { padding-block: 1.75rem; }
+  .hero--plein h1 { font-size: clamp(2.2rem, 3.6vw, 2.9rem); max-width: 18ch; margin-bottom: .8rem; }
+  .hero--plein .chapo { font-size: 1.05rem; }
+  .hero--plein .groupe-btn { margin-top: 1.3rem; }
 }
 @media (prefers-reduced-motion: reduce) { .hero--plein h1 em { animation: none; } }
 /* SudrIA : conversation vocale mains libres */

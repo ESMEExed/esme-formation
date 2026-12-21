@@ -7,6 +7,13 @@
   const json = id => { const el = document.getElementById(id); return el ? JSON.parse(el.textContent) : null; };
   window.ESME = { $, $$, normaliser, json };
 
+  /* ---------- Haut de l'accueil : remplit l'écran sous l'en-tête, sans bande blanche ---------- */
+  const heroPlein = $('.hero--plein');
+  if (heroPlein) {
+    const caler = () => document.documentElement.style.setProperty('--haut-avant-hero', Math.max(0, heroPlein.getBoundingClientRect().top + window.scrollY) + 'px');
+    caler(); window.addEventListener('resize', caler); window.addEventListener('load', caler);
+  }
+
   /* ---------- Navigation ---------- */
   const nav = $('.nav-principale');
   const boutonMenu = $('.bouton-menu');
