@@ -367,9 +367,10 @@ function accueil() {
     { q: 'Je suis en situation de handicap : qui contacter ?', r: `Notre référente handicap, ${O.referenteHandicap}, étudie avec vous les adaptations possibles avant votre inscription : <a href="mailto:${O.emailHandicap}">${O.emailHandicap}</a>.` },
   ];
   const corps = `
-<section class="hero hero--accueil hero--arche" aria-labelledby="titre-accueil">
-  <div class="conteneur hero-arche-grille">
-  <div class="hero-texte">
+<section class="hero hero--accueil hero--plein" aria-labelledby="titre-accueil">
+  <div class="hero-plein-fond" aria-hidden="true"><img src="${photo('pratique-atelier')}" srcset="${photo('pratique-atelier-800')} 800w, ${photo('pratique-atelier')} 1600w" sizes="100vw" alt="" width="1600" height="1067" fetchpriority="high"></div>
+  <span class="hero-plein-bande" aria-hidden="true"></span><span class="hero-plein-cercle" aria-hidden="true"></span><span class="hero-plein-point" aria-hidden="true"></span>
+  <div class="conteneur hero-plein-contenu">
     <p class="hero-kicker">ESME Executive Education</p>
     <h1 id="titre-accueil">Les compétences pour piloter <em>les transformations techniques</em></h1>
     <p class="chapo">Formations courtes en énergie, industrie, numérique et management, par une école d’ingénieurs fondée en 1905.</p>
@@ -378,12 +379,7 @@ function accueil() {
       <a class="btn btn--contour-blanc" href="${u('vous-etes/entreprise-rh/')}">Former mes équipes</a>
     </div>
   </div>
-  <div class="hero-arche" aria-hidden="true">
-    <span class="hero-arche-anneau"></span><span class="hero-arche-cercle"></span>
-    <div class="hero-arche-photo"><img src="${photo('pratique-atelier')}" srcset="${photo('pratique-atelier-800')} 800w, ${photo('pratique-atelier')} 1600w" sizes="(max-width: 900px) 90vw, 460px" alt="" width="1600" height="1067" fetchpriority="high"></div>
-    <p class="hero-arche-badge"><strong>${DF.formations.length}</strong>formations · ${[...new Set(DF.formations.flatMap(villes))].join(', ')}</p>
-  </div>
-</div></section>
+</section>
 
 <section class="section" aria-labelledby="titre-domaines"><div class="conteneur">
   <div class="entete-section"><div><p class="surtitre">Nos formations</p><h2 id="titre-domaines">4 domaines, ${DF.formations.length} formations</h2></div><a class="btn btn--contour" href="${u('formations/')}">Toutes les formations</a></div>
