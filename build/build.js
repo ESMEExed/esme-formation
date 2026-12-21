@@ -112,6 +112,8 @@ function casse(t) { // titre en capitales -> casse de phrase, sigles conservés
   return bas.charAt(0).toLocaleUpperCase('fr-FR') + bas.slice(1);
 }
 const nomPdf = f => `ESME-EE_Fiche-programme_${f.ref.replace(/\s+/g, '-')}.pdf`;
+/* Fiche programme officielle ESME (PDF fourni, adresse nominative remplacée) si présente, sinon le PDF généré depuis la page */
+const lienPdf = f => { const off = `assets/programmes/ESME-EE_Programme_${f.ref.replace(/\s+/g, '-')}.pdf`; return fs.existsSync(path.join(__dirname, '..', off)) ? off : 'assets/pdf/' + nomPdf(f); };
 const construites = new Set(); // chemins générés, pour signaler les liens vers des pages à venir
 const lienPage = (p, texte, attrs = '') => `<a href="${u(p)}"${attrs}>${texte}</a>`;
 
@@ -667,7 +669,7 @@ function ficheProgramme(f) {
     <div class="groupe-btn">
       ${f.intraSeulement ? '' : '<button class="btn btn--framboise" type="button" data-ouvrir="dlg-inscription">S’inscrire</button>'}
       <button class="btn btn--bleu" type="button" data-ouvrir="dlg-devis">Demander un devis</button>
-      <a class="btn btn--contour btn--pdf" href="${u('assets/pdf/' + nomPdf(f))}" download><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>Télécharger le programme<span class="sr-only"> (PDF)</span></a>
+      <a class="btn btn--contour btn--pdf" href="${u(lienPdf(f))}" download><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>Télécharger le programme<span class="sr-only"> (PDF)</span></a>
     </div>
     <dl>
       <dt>Durée</dt><dd>${joursTxt(f.dureeJours)}${f.consecutifs ? ' consécutifs' : ''} · ${heuresTxt(f.dureeHeures)}</dd>
@@ -834,7 +836,7 @@ function pageArticle(a) {
 }
 
 /* ---------- Génération ---------- */
-const ctx = { PHOTO_ARTICLE, PHOTO_PAGE, styleNom, photo, articleVisible, C, O, DF, DA, DB, TVA, AUJ, esc, tbc, val, u, abs, euros, MOIS, dLong, dCourt, periode, heuresTxt, joursTxt, domaine, urlDomaine, urlFiche, urlArticle, prochaines, villes, nomPdf,
+const ctx = { PHOTO_ARTICLE, PHOTO_PAGE, styleNom, photo, articleVisible, C, O, DF, DA, DB, TVA, AUJ, esc, tbc, val, u, abs, euros, MOIS, dLong, dCourt, periode, heuresTxt, joursTxt, domaine, urlDomaine, urlFiche, urlArticle, prochaines, villes, nomPdf, lienPdf,
   btnRdv, encartPlan, ariane, ldAriane, page, indexRecherche, formRecherche, prixHT, carteFormation, CHAMP_TRI, champs, finFormulaire, formulaireContact, faqHtml, ldFaq, OPT_PROFIL, LEGAL, NAV,
   setPage: p => { pageCourante = p; } };
 accueil();

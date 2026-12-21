@@ -7,7 +7,7 @@ const K = require('./composants');
 
 module.exports = function (X) {
   const { C, O, DF, DA, DB, TVA, AUJ, esc, tbc, u, abs, euros, MOIS, dLong, dCourt, periode, heuresTxt, joursTxt, domaine, urlDomaine, urlFiche, urlArticle,
-    prochaines, villes, nomPdf, btnRdv, ariane, ldAriane, page, indexRecherche, carteFormation, CHAMP_TRI, champs, finFormulaire, formulaireContact, faqHtml, ldFaq,
+    prochaines, villes, nomPdf, lienPdf, btnRdv, ariane, ldAriane, page, indexRecherche, carteFormation, CHAMP_TRI, champs, finFormulaire, formulaireContact, faqHtml, ldFaq,
     OPT_PROFIL, LEGAL, NAV, setPage } = X;
   const FT = 'https://www.francetravail.fr/';
   const ext = (url, texte) => `<a href="${esc(url)}" rel="noopener">${texte}</a>`;
@@ -105,7 +105,7 @@ ${faq ? `<section class="section section--creme" aria-labelledby="titre-faq-page
     ${C.preview ? '<p class="aide">Le catalogue PDF contient des erreurs relevées à l’étape 1 (adresse, copier-coller de programmes). À remplacer par une version corrigée : ' + tbc('catalogue PDF corrigé') + '</p>' : ''}</div>
   <h2>Fiches programmes</h2>
   <p>Chaque fiche reprend le contenu de la page de la formation : objectifs, programme, modalités, tarifs, accessibilité. Nommage provisoire, en attente du modèle de fiche ESME ${C.preview ? tbc('modèle et nommage des fiches PDF') : ''}.</p>
-  ${DF.domaines.map(d => `<h3>${esc(d.nom)}</h3><ul class="liste-pdf">${DF.formations.filter(f => f.domaine === d.id).map(f => `<li><a href="${u('assets/pdf/' + nomPdf(f))}" download>${esc(f.ref)} – ${esc(f.titre)}<span class="sr-only"> (PDF)</span></a></li>`).join('')}</ul>`).join('')}` });
+  ${DF.domaines.map(d => `<h3>${esc(d.nom)}</h3><ul class="liste-pdf">${DF.formations.filter(f => f.domaine === d.id).map(f => `<li><a href="${u(lienPdf(f))}" download>${esc(f.ref)} – ${esc(f.titre)}<span class="sr-only"> (PDF)</span></a></li>`).join('')}</ul>`).join('')}` });
 
   /* ===================== FORMATION ET RECRUTEMENT ===================== */
   const formRecrute = `<form class="formulaire" data-formulaire="poei-recruteur" aria-labelledby="t-recrute" id="je-recrute">
