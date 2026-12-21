@@ -367,26 +367,22 @@ function accueil() {
     { q: 'Je suis en situation de handicap : qui contacter ?', r: `Notre référente handicap, ${O.referenteHandicap}, étudie avec vous les adaptations possibles avant votre inscription : <a href="mailto:${O.emailHandicap}">${O.emailHandicap}</a>.` },
   ];
   const corps = `
-<section class="hero hero--accueil hero--v3" aria-labelledby="titre-accueil">
-  <img class="hero-fond" src="${photo('formations-labo')}" srcset="${photo('formations-labo-800')} 800w, ${photo('formations-labo')} 1600w" sizes="(max-width: 900px) 100vw, 70vw" alt="" width="1600" height="900" fetchpriority="high">
-  <div class="conteneur hero-contenu">
+<section class="hero hero--accueil hero--arche" aria-labelledby="titre-accueil">
+  <div class="conteneur hero-arche-grille">
   <div class="hero-texte">
-    <p class="surtitre">Formation continue · Groupe IONIS</p>
+    <p class="hero-kicker">ESME Executive Education</p>
     <h1 id="titre-accueil">Les compétences pour piloter <em>les transformations techniques</em></h1>
-    <p class="chapo">Énergie, industrie, numérique, management : des formations courtes, en inter-entreprises, en intra-entreprise ou sur-mesure, conçues par une école d’ingénieurs fondée en 1905.</p>
-    ${formRecherche('recherche-accueil')}
-    <p class="mots-cles"><span>Recherches fréquentes :</span> ${[['IA 200', 'IA et appels d’offres'], ['CYB 300', 'Cybersécurité'], ['PROJ 100', 'Projets complexes'], ['PV 100', 'Photovoltaïque']].map(([r, l]) => { const f = DF.formations.find(x => x.ref === r); return `<a href="${u(urlFiche(f))}">${l}</a>`; }).join(' ')}</p>
+    <p class="chapo">Formations courtes en énergie, industrie, numérique et management, par une école d’ingénieurs fondée en 1905.</p>
     <div class="groupe-btn">
-      <a class="btn btn--bleu" href="${u('vous-etes/salarie/')}">Me former</a>
-      <a class="btn btn--contour" href="${u('vous-etes/entreprise-rh/')}">Former mes équipes</a>
+      <a class="btn btn--blanc" href="${u('formations/')}">Voir les formations</a>
+      <a class="btn btn--contour-blanc" href="${u('vous-etes/entreprise-rh/')}">Former mes équipes</a>
     </div>
   </div>
-  <ul class="hero-reperes" aria-label="En bref">
-    <li><strong>${DF.formations.length}</strong><span>formations courtes</span></li>
-    <li><strong>${DF.domaines.length}</strong><span>domaines d’expertise</span></li>
-    <li><strong>${[...new Set(DF.formations.flatMap(villes))].length}</strong><span>villes : ${[...new Set(DF.formations.flatMap(villes))].join(', ')}</span></li>
-    <li><strong>1905</strong><span>une école d’ingénieurs</span></li>
-  </ul>
+  <div class="hero-arche" aria-hidden="true">
+    <span class="hero-arche-anneau"></span><span class="hero-arche-cercle"></span>
+    <div class="hero-arche-photo"><img src="${photo('expertise-robotique')}" srcset="${photo('expertise-robotique-800')} 800w, ${photo('expertise-robotique')} 1024w" sizes="(max-width: 900px) 90vw, 460px" alt="" width="1024" height="576" fetchpriority="high"></div>
+    <p class="hero-arche-badge"><strong>${DF.formations.length}</strong>formations · ${[...new Set(DF.formations.flatMap(villes))].join(', ')}</p>
+  </div>
 </div></section>
 
 <section class="section" aria-labelledby="titre-domaines"><div class="conteneur">

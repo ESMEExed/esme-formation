@@ -128,3 +128,13 @@ Cartes Formation, Recrutement et Dispositifs de l’accueil : sans image, à la 
 ## 14. Haut de l'accueil épuré (21/12/2026)
 
 À la demande de la cliente : la main robotique, l'atome et la vignette sont retirés. Le haut de l'accueil devient une photo (ingénieurs et robot collaboratif, médiathèque esme.fr) en fondu à droite sur le fond nuit, avec le texte, la recherche et les boutons à gauche, et une ligne de repères en bas (formations, domaines, villes, 1905). Fondu à l'apparition puis zoom lent, coupés si l'utilisateur demande moins d'animations. Sur téléphone, la photo passe en fond discret au-dessus du texte. Classe `hero--v3` dans `assets/css/site.css`.
+
+## 15. Haut de l'accueil en arche (21/12/2026)
+
+Remplace la version précédente (section 14), sur maquette validée par la cliente (option B). Le haut de l'accueil est réduit à l'essentiel :
+- à gauche, le surtitre « ESME Executive Education », le titre, une phrase et deux boutons (« Voir les formations », « Former mes équipes ») ;
+- la barre de recherche et les mots-clés sont retirés de ce bloc (la recherche reste dans l'en-tête) ;
+- à droite, la photo ingénieurs et robot collaboratif dans une arche, en duotone bleu, violet et framboise, avec un rond framboise, un anneau rose et une carte « 48 formations · Paris, Lyon, Lille » ;
+- « les transformations techniques » a la brillance animée d'origine, en rose (#F4ABBF), blanc et framboise. Elle est coupée si l'utilisateur demande moins d'animations.
+
+Sur téléphone, l'arche passe sous le texte. Classe `hero--arche` dans `assets/css/site.css`.
