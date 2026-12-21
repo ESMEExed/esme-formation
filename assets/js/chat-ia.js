@@ -57,7 +57,19 @@
   var boutonParler = el('button', { type: 'button', class: 'chat-ia-bouton-voix', 'aria-controls': 'chat-ia' });
   var ICONE_MICRO = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
   var ICONE_HP = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path class="ondes" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
-  boutonParler.innerHTML = ICONE_MICRO + '<span>Parler à SudrIA</span>';
+  boutonParler.innerHTML = '<span class="sudria-lib">Parler à SudrIA</span>' +
+    '<span class="sudria-orbe" aria-hidden="true"><span class="sudria-aurore"></span><span class="sudria-anneau"></span><span class="sudria-sphere"></span><span class="sudria-onde"></span><span class="sudria-onde sudria-onde--2"></span>' + ICONE_MICRO + '</span>';
+  /* Reflet qui suit le pointeur : effet de sphère « vivante ». */
+  boutonParler.addEventListener('pointermove', function (e) {
+    var r = boutonParler.querySelector('.sudria-orbe').getBoundingClientRect();
+    var x = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2 + 60)));
+    var y = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2 + 60)));
+    boutonParler.style.setProperty('--mx', (50 + x * 22).toFixed(1) + '%');
+    boutonParler.style.setProperty('--my', (40 + y * 22).toFixed(1) + '%');
+    boutonParler.style.setProperty('--rx', (-y * 10).toFixed(1) + 'deg');
+    boutonParler.style.setProperty('--ry', (x * 10).toFixed(1) + 'deg');
+  });
+  boutonParler.addEventListener('pointerleave', function () { ['--mx', '--my', '--rx', '--ry'].forEach(function (v) { boutonParler.style.removeProperty(v); }); });
   lanceur.appendChild(bouton); lanceur.appendChild(boutonParler);
   var panneau = el('div', { id: 'chat-ia', class: 'chat-ia', role: 'dialog', 'aria-modal': 'false', 'aria-labelledby': 'chat-ia-titre', hidden: '' });
   panneau.innerHTML =
