@@ -161,7 +161,7 @@ ${C.preview ? `<div class="bandeau-preview" role="note"><strong>Version de trava
 </div></div>
 <header class="entete">
   <div class="conteneur entete-haut">
-    <a class="logo" href="${u('')}"><img src="${u('assets/img/logo-nuit.svg')}" alt="ESME Executive Education, retour à l’accueil" width="104" height="142"></a>
+    <a class="logo" href="${u('')}"><img src="${u('assets/img/logo-blanc.svg')}" alt="ESME Executive Education, retour à l’accueil" width="104" height="142"></a>
     <nav class="nav-principale" id="navigation" aria-label="Navigation principale"><div class="conteneur">
       <button class="bouton-menu fermer-menu" type="button">Fermer</button>
       <ul>${items}</ul>

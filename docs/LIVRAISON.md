@@ -158,3 +158,5 @@ Mise à jour (21/12/2026) : le haut de l'accueil occupe toute la hauteur de l'é
 - la barre de recherche s'ouvre sous l'en-tête en cliquant sur la loupe (Échap ou clic à côté pour la fermer), avec les mêmes suggestions qu'avant.
 
 Entre 1121 et 1320 px de large, le bouton « Nous contacter » est masqué (« Contact » reste dans le menu). Sur téléphone et tablette : logo, loupe et bouton Menu, sur 60 px de haut. La recette navigateur (`build/recette.js`) passe : aucun débordement, aucune erreur JavaScript, menu mobile au clavier conforme.
+
+Mise à jour (21/12/2026) : à la demande de la cliente, l'en-tête passe en clair. Fond blanc, ligne d'outils rose très pâle, logo officiel (`assets/img/logo-blanc.svg` : lettres bleues, mentions roses), menu en nuit, bouton « Nous contacter » bleu (framboise au survol), liseré bleu vers framboise conservé sous l'en-tête. Même structure et même hauteur qu'à la section 17.

@@ -1402,3 +1402,29 @@ dialog::backdrop { background: rgba(22, 34, 89, .55); }
   .entete .bouton-menu { min-height: 40px; padding: .4rem .95rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .06); color: #fff; margin-left: 0; }
   .entete .fermer-menu { background: var(--nuit); color: #fff; border-color: var(--nuit); }
 }
+
+/* En-tête clair (21/12/2026) : blanc, ligne d'outils rose très pâle,
+   logo officiel bleu et rose, texte nuit, accents framboise. */
+.barre-outils { background: #fcf0f5; color: var(--nuit); border-bottom: 1px solid #f6dde8; }
+.barre-outils a { color: var(--nuit); }
+.barre-outils a:hover { color: var(--bleu); }
+.barre-outils li + li::before { background: var(--framboise); opacity: .6; }
+.barre-outils .rdv, .barre-outils .rdv:hover { color: #c2417d; }
+.barre-outils .rdv:hover { color: var(--bleu); }
+.entete::before { background: rgba(255, 255, 255, .96); }
+.entete::after { opacity: .7; }
+.logo img { height: 50px; }
+.bouton-recherche { border-color: var(--gris-bleu); background: #fff; color: var(--nuit); }
+.bouton-recherche:hover, .bouton-recherche[aria-expanded="true"] { background: #fcf0f5; border-color: var(--framboise); color: var(--nuit); }
+.entete-actions .btn { background: var(--bleu); border-color: var(--bleu); color: #fff; }
+.entete-actions .btn:hover { background: var(--framboise); border-color: var(--framboise); color: var(--nuit); }
+.panneau-recherche { background: rgba(255, 255, 255, .98); box-shadow: 0 24px 40px -24px rgba(22, 34, 89, .35); }
+.panneau-recherche .recherche { border: 1.5px solid var(--gris-bleu); }
+@media (min-width: 1121px) {
+  .nav-principale .nav-lien { color: var(--nuit); }
+  .nav-principale .nav-lien:hover, .nav-principale .nav-lien[aria-expanded="true"], .nav-principale .nav-lien[aria-current="page"] { color: var(--bleu); }
+}
+@media (max-width: 1120px) {
+  .logo img { height: 42px; }
+  .entete .bouton-menu { border-color: var(--gris-bleu); background: #fff; color: var(--nuit); }
+}
