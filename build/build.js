@@ -156,12 +156,9 @@ function entete(section) {
   }).join('');
   return `<a class="lien-evitement" href="#contenu">Aller au contenu</a>
 ${C.preview ? `<div class="bandeau-preview" role="note"><strong>Version de travail, non publiée.</strong> Les formulations neutres sont listées dans docs/formulations-neutres.md.</div>` : ''}
-<div class="barre-outils"><div class="conteneur">
-  <ul><li><a href="tel:${O.telephoneIntl}">${O.telephone}</a></li><li><a href="${u('financement/simulateur/')}">Simuler mon financement</a></li><li>${btnRdv('rdv', 'Réserver un temps d’échange')}</li></ul>
-</div></div>
 <header class="entete">
   <div class="conteneur entete-haut">
-    <a class="logo" href="${u('')}"><img src="${u('assets/img/logo-nuit.svg')}" alt="ESME Executive Education, retour à l’accueil" width="104" height="142"></a>
+    <a class="logo" href="${u('')}"><img src="${u('assets/img/logo-blanc.svg')}" alt="ESME Executive Education, retour à l’accueil" width="104" height="142"></a>
     <nav class="nav-principale" id="navigation" aria-label="Navigation principale"><div class="conteneur">
       <button class="bouton-menu fermer-menu" type="button">Fermer</button>
       <ul>${items}</ul>
@@ -380,6 +377,8 @@ function accueil() {
     <div class="groupe-btn">
       <a class="btn btn--blanc" href="${u('formations/')}">Voir les formations</a>
       <a class="btn btn--contour-blanc" href="${u('vous-etes/entreprise-rh/')}">Former mes équipes</a>
+      <a class="btn btn--contour-blanc" href="${u('financement/simulateur/')}">Simuler un financement</a>
+      ${btnRdv('btn btn--contour-blanc')}
     </div>
   </div>
 </section>
@@ -439,12 +438,12 @@ function accueil() {
 <section class="section section--creme" aria-labelledby="titre-qualite"><div class="conteneur">
   <p class="surtitre">Qualité et accessibilité</p><h2 id="titre-qualite">Un organisme certifié Qualiopi, attentif à chaque participant</h2>
   <div class="qualite">
-    <div class="carte carte--illustree"><img class="photo" src="${photo('qualite-validation-800')}" alt="" width="800" height="450" loading="lazy"><h3>Certification qualité Qualiopi</h3>
+    <div class="carte carte--illustree"><img class="photo" src="${photo('financement-dossier-800')}" alt="" width="800" height="450" loading="lazy"><h3>Certification qualité Qualiopi</h3>
       
       <p>La certification qualité a été délivrée au titre de la catégorie d’action suivante : <strong>${O.qualiopi.categorie}</strong>. Elle atteste de la qualité du processus de l’organisme, et non du contenu des formations.</p>
       <p>${O.qualiopi.certificatUrl ? `<a href="${esc(O.qualiopi.certificatUrl)}">Consulter le certificat</a>` : `Certificat délivré par ${esc(O.qualiopi.certificateur)} le 20 août 2026, communiqué sur demande.`}</p>
       <a href="${u('a-propos/qualite-qualiopi/')}">Notre démarche qualité</a></div>
-    <div class="carte carte--illustree"><img class="photo" src="${photo('pratique-atelier-800')}" alt="" width="800" height="450" loading="lazy"><h3>Accessibilité aux personnes en situation de handicap</h3>
+    <div class="carte carte--illustree"><img class="photo" src="${photo('poei-tutorat-800')}" alt="" width="800" height="450" loading="lazy"><h3>Accessibilité aux personnes en situation de handicap</h3>
       <p>Vous avez un besoin particulier ? Notre référente handicap étudie avec vous, avant l’inscription, les adaptations possibles : rythme, supports, accessibilité des locaux, outils.</p>
       <p><strong>${O.referenteHandicap}</strong>, référente handicap<br><a href="mailto:${O.emailHandicap}">${O.emailHandicap}</a> · <a href="tel:${O.telephoneIntl}">${O.telephone}</a></p>
       <a href="${u('a-propos/handicap/')}">En savoir plus</a></div>

@@ -158,3 +158,9 @@ Mise à jour (21/12/2026) : le haut de l'accueil occupe toute la hauteur de l'é
 - la barre de recherche s'ouvre sous l'en-tête en cliquant sur la loupe (Échap ou clic à côté pour la fermer), avec les mêmes suggestions qu'avant.
 
 Entre 1121 et 1320 px de large, le bouton « Nous contacter » est masqué (« Contact » reste dans le menu). Sur téléphone et tablette : logo, loupe et bouton Menu, sur 60 px de haut. La recette navigateur (`build/recette.js`) passe : aucun débordement, aucune erreur JavaScript, menu mobile au clavier conforme.
+
+Mise à jour (21/12/2026) : à la demande de la cliente, l'en-tête passe en clair. Fond blanc, ligne d'outils rose très pâle, logo officiel (`assets/img/logo-blanc.svg` : lettres bleues, mentions roses), menu en nuit, bouton « Nous contacter » bleu (framboise au survol), liseré bleu vers framboise conservé sous l'en-tête. Même structure et même hauteur qu'à la section 17.
+
+Mise à jour (21/12/2026) : à la demande de la cliente, la ligne d'outils rose au-dessus de l'en-tête est supprimée sur tout le site. « Simuler un financement » et « Réserver un temps d'échange » deviennent deux boutons du haut de l'accueil, à côté de « Voir les formations » et « Former mes équipes » (grille de 2 × 2 sur ordinateur, une colonne sur téléphone). Le simulateur reste dans le menu Financement, le rendez-vous et le téléphone restent dans le pied de page, la page Contact et la barre d'actions mobile.
+
+Mise à jour (21/12/2026) : section « Qualité et accessibilité » de l'accueil, nouvelles photos choisies par la cliente : ordinateur et documents validés pour la carte Qualiopi (`financement-dossier`, intitulée « certification-qualiopi » dans la médiathèque esme.fr), entretien individuel pour la carte handicap (`poei-tutorat`).
