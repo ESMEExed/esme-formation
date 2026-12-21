@@ -60,8 +60,43 @@ const joursTxt = j => j === 0.5 ? '½ journée' : `${String(j).replace('.', ',')
 const domaine = id => DF.domaines.find(d => d.id === id);
 /* Photos fournies par ESME Executive Education (dossier sources/photos) */
 const PHOTO_DOMAINE = { 'energies-services': 'eoliennes-solaire', industrie: 'ingenieur-drone', numerique: 'main-ordinateur', 'management-transformation': 'engrenages-equipe' };
+/* Photos de la médiathèque esme.fr (dossier sources/photos/esme-fr) : une par sous-domaine, pour les fiches et les pages domaine */
+const PHOTO_SOUS = {
+  'Smart grids - ENR': 'smart-grid-eoliennes', 'Réseaux et infrastructures': 'reseaux-ingenieure', 'Efficacité énergétique': 'batiment-ville-verte', Datacenter: 'datacenter-ecrans',
+  'Fabrication additive': 'conception-3d',
+  'Intelligence artificielle': 'ia-interface', 'Cybersécurité': 'cyber-protection',
+  Leadership: 'leadership-groupe', Intrapreneuriat: 'intrapreneuriat-atelier', 'Management de projets complexes': 'projet-planning', 'Stratégie': 'strategie-codir', 'Soft skills': 'soft-skills-echange',
+};
+/* Une photo par page de contenu, accordée à son sujet (les pages légales et les outils restent sur fond de couleur) */
+const PHOTO_PAGE = {
+  'formations/': 'formations-labo', 'recrutement/': 'poei-tutorat',
+  'dispositifs/': 'dispositifs-conseil', 'dispositifs/comparateur/': 'formats-equipe', 'dispositifs/inter-entreprises/': 'inter-echanges',
+  'dispositifs/intra-entreprise/': 'intra-presentation', 'dispositifs/sur-mesure/': 'sur-mesure-coconception', 'dispositifs/poei/': 'poei-tutorat',
+  'financement/': 'financement-dossier', 'financement/opco/': 'opco-tablette', 'financement/france-travail/': 'projet-echange',
+  'financement/plan-de-developpement-des-competences/': 'competences-equipe',
+  'a-propos/': 'engrenages-equipe', 'a-propos/qui-sommes-nous/': 'expertise-robotique', 'a-propos/pedagogie/': 'pratique-atelier', 'a-propos/formateurs/': 'formateur-ecrans',
+  'a-propos/qualite-qualiopi/': 'qualite-validation', 'a-propos/partenaires/': 'partenariat-fayat|center 12%',
+  'contact/': 'equipe-bureau',
+  'ressources/': 'ressources-reseau', 'ressources/guides/': 'guide-plans', 'ressources/observatoire-ingenieur/': 'ingenieur-industrie', 'ressources/webinaires/': 'webinaire-ecrans',
+  'vous-etes/': 'profils-groupe', 'vous-etes/entreprise-rh/': 'expertise-atelier', 'vous-etes/manager/': 'projet-plans-equipe', 'vous-etes/salarie/': 'salarie-drone',
+  'vous-etes/demandeur-emploi/': 'poei-tutorat',
+  'financement/independants-et-particuliers/': 'independant-industrie|center 30%', 'financement/questions-frequentes/': 'competences-equipe',
+  'plan-de-developpement-des-competences/': 'projet-plans-equipe', 'a-propos/handicap/': 'soft-skills-echange',
+  'ressources/blog/': 'ia-reseau', 'ressources/faq/': 'equipe-bureau', 'formations/calendrier/': 'projet-planning', 'vous-etes/independant-particulier/': 'independant-industrie',
+};
+/* Une photo par article, accordée à son sujet */
+const PHOTO_ARTICLE = {
+  'comment-financer-une-formation-non-certifiante': 'financement-dossier', 'opco-qui-peut-en-beneficier-comment-faire-sa-demande': 'opco-tablette',
+  'inter-intra-sur-mesure-quel-format-choisir': 'formats-equipe', 'poei-former-un-candidat-avant-de-l-embaucher': 'poei-tutorat',
+  'construire-son-plan-de-developpement-des-competences-2027': 'competences-equipe', 'ia-en-entreprise-competences-par-metier': 'ia-reseau',
+  'cybersecurite-industrielle-former-equipes-techniques': 'cyber-cadenas', 'data-centers-competences-recherchees': 'datacenter-salle',
+  'transition-energetique-metiers-ingenieur': 'transition-plans', 'piloter-un-projet-complexe-competences-cles': 'projet-echange',
+};
 const photo = nom => u('assets/img/photos/' + nom + '.webp');
-const stylePhoto = id => ` style="--photo:url('${photo(PHOTO_DOMAINE[id])}')"`;
+// « nom|position » : cadrage facultatif de la photo dans les en-têtes bas (ex. visages en haut de l'image).
+const styleNom = val => { if (!val) return ''; const [nom, pos] = val.split('|'); return ` style="--photo:url('${photo(nom)}')${pos ? `;--photo-pos:${pos}` : ''}"`; };
+const stylePhoto = id => styleNom(PHOTO_DOMAINE[id]);
+const idSous = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
 const urlDomaine = id => `formations/${id}/`;
 // Un article n'est publié qu'une fois validé (statut « publie ») ; les brouillons ne sont visibles qu'en mode travail
 const articleVisible = a => !!(a && a.corps && (a.statut === 'publie' || C.preview));
@@ -367,9 +402,9 @@ function accueil() {
 <section class="section section--creme" aria-labelledby="titre-entrees"><div class="conteneur">
   <p class="surtitre">Trois façons de travailler avec nous</p><h2 id="titre-entrees">Former, recruter, choisir le bon format</h2>
   <div class="grille grille--3">
-    <article class="carte carte--entree"><div class="contenu"><h3><a href="${u('formations/')}">Formation</a></h3><p>Des sessions inter-entreprises à dates fixes, à Paris, Lyon et Lille, pour développer les compétences de vos équipes ou les vôtres.</p><span class="lien-fleche" aria-hidden="true">Voir les formations</span></div></article>
-    <article class="carte carte--entree"><div class="contenu"><h3><a href="${u('recrutement/')}">Recrutement</a></h3><p>Vous recrutez ? Formez votre futur collaborateur avant son embauche grâce à la préparation opérationnelle à l’emploi individuelle (POEI), avec France Travail.</p><span class="lien-fleche" aria-hidden="true">Découvrir la POEI</span></div></article>
-    <article class="carte carte--entree"><div class="contenu"><h3><a href="${u('dispositifs/comparateur/')}">Dispositifs</a></h3><p>Inter-entreprises, intra-entreprise, sur-mesure ou POEI : comparez les formats et trouvez celui qui convient à votre projet.</p><span class="lien-fleche" aria-hidden="true">Comparer les formats</span></div></article>
+    <article class="carte carte--entree"><div class="contenu"><img class="picto" src="${u('assets/img/picto-ampoule-plante.svg')}" alt="" width="56" height="56"><h3><a href="${u('formations/')}">Formation</a></h3><p>Des sessions inter-entreprises à dates fixes, à Paris, Lyon et Lille, pour développer les compétences de vos équipes ou les vôtres.</p><span class="lien-fleche" aria-hidden="true">Voir les formations</span></div></article>
+    <article class="carte carte--entree"><div class="contenu"><img class="picto" src="${u('assets/img/picto-echange.svg')}" alt="" width="56" height="56"><h3><a href="${u('recrutement/')}">Recrutement</a></h3><p>Vous recrutez ? Formez votre futur collaborateur avant son embauche grâce à la préparation opérationnelle à l’emploi individuelle (POEI), avec France Travail.</p><span class="lien-fleche" aria-hidden="true">Découvrir la POEI</span></div></article>
+    <article class="carte carte--entree"><div class="contenu"><img class="picto" src="${u('assets/img/picto-atome.svg')}" alt="" width="56" height="56"><h3><a href="${u('dispositifs/comparateur/')}">Dispositifs</a></h3><p>Inter-entreprises, intra-entreprise, sur-mesure ou POEI : comparez les formats et trouvez celui qui convient à votre projet.</p><span class="lien-fleche" aria-hidden="true">Comparer les formats</span></div></article>
   </div>
 </div></section>
 
@@ -393,25 +428,25 @@ function accueil() {
   <ol class="etapes-courtes"><li>Votre profil</li><li>Votre situation</li><li>La formation</li><li>Le résultat</li></ol>
 </div></section>
 
-<section class="section section--degrade" aria-labelledby="titre-pourquoi"><div class="conteneur">
+<section class="section section--degrade section--photo" aria-labelledby="titre-pourquoi"${styleNom('expertise-robotique')}><div class="conteneur">
   <p class="surtitre">Pourquoi ESME Executive Education</p><h2 id="titre-pourquoi">Une école d’ingénieurs au service des professionnels</h2>
   <div class="faits" data-compteurs>
-    <div class="fait"><span class="valeur">1905</span><p>L’ESME, école d’ingénieurs, est fondée en 1905.</p><span class="source">Source : catalogue Formations 2027</span></div>
-    <div class="fait"><span class="valeur">18 000</span><p>Plus de 18 000 alumni de l’ESME.</p><span class="source">Source : catalogue Formations 2027, éditorial de la directrice générale ${tbc('chiffre à confirmer')}</span></div>
-    <div class="fait"><span class="valeur">${DF.formations.length}</span><p>Formations en 4 domaines, animées par des intervenants qui exercent dans ces métiers.</p><span class="source">Source : catalogue Formations 2027</span></div>
-    <div class="fait"><span class="valeur">400+</span><p>Ingénieurs, managers, recruteurs et responsables formation interrogés pour l’Observatoire 2026 de l’ingénieur et des compétences stratégiques.</p><span class="source">Source : Observatoire 2026, ESME</span></div>
+    <div class="fait"><img class="picto" src="${u('assets/img/picto-atome.svg')}" alt="" width="48" height="48" loading="lazy"><span class="valeur">1905</span><p>L’ESME, école d’ingénieurs, est fondée en 1905.</p><span class="source">Source : catalogue Formations 2027</span></div>
+    <div class="fait"><img class="picto" src="${u('assets/img/picto-echange.svg')}" alt="" width="48" height="48" loading="lazy"><span class="valeur">18 000</span><p>Plus de 18 000 alumni de l’ESME.</p><span class="source">Source : catalogue Formations 2027, éditorial de la directrice générale ${tbc('chiffre à confirmer')}</span></div>
+    <div class="fait"><img class="picto" src="${u('assets/img/picto-ampoule-plante.svg')}" alt="" width="48" height="48" loading="lazy"><span class="valeur">${DF.formations.length}</span><p>Formations en 4 domaines, animées par des intervenants qui exercent dans ces métiers.</p><span class="source">Source : catalogue Formations 2027</span></div>
+    <div class="fait"><img class="picto" src="${u('assets/img/picto-cerveau.svg')}" alt="" width="48" height="48" loading="lazy"><span class="valeur">400+</span><p>Ingénieurs, managers, recruteurs et responsables formation interrogés pour l’Observatoire 2026 de l’ingénieur et des compétences stratégiques.</p><span class="source">Source : Observatoire 2026, ESME</span></div>
   </div>
 </div></section>
 
 <section class="section section--creme" aria-labelledby="titre-qualite"><div class="conteneur">
   <p class="surtitre">Qualité et accessibilité</p><h2 id="titre-qualite">Un organisme certifié Qualiopi, attentif à chaque participant</h2>
   <div class="qualite">
-    <div class="carte"><h3>Certification qualité Qualiopi</h3>
+    <div class="carte carte--illustree"><img class="photo" src="${photo('qualite-validation-800')}" alt="" width="800" height="450" loading="lazy"><h3>Certification qualité Qualiopi</h3>
       
       <p>La certification qualité a été délivrée au titre de la catégorie d’action suivante : <strong>${O.qualiopi.categorie}</strong>. Elle atteste de la qualité du processus de l’organisme, et non du contenu des formations.</p>
       <p>${O.qualiopi.certificatUrl ? `<a href="${esc(O.qualiopi.certificatUrl)}">Consulter le certificat</a>` : `Certificat délivré par ${esc(O.qualiopi.certificateur)} le 20 août 2026, communiqué sur demande.`}</p>
       <a href="${u('a-propos/qualite-qualiopi/')}">Notre démarche qualité</a></div>
-    <div class="carte"><h3>Accessibilité aux personnes en situation de handicap</h3>
+    <div class="carte carte--illustree"><img class="photo" src="${photo('pratique-atelier-800')}" alt="" width="800" height="450" loading="lazy"><h3>Accessibilité aux personnes en situation de handicap</h3>
       <p>Vous avez un besoin particulier ? Notre référente handicap étudie avec vous, avant l’inscription, les adaptations possibles : rythme, supports, accessibilité des locaux, outils.</p>
       <p><strong>${O.referenteHandicap}</strong>, référente handicap<br><a href="mailto:${O.emailHandicap}">${O.emailHandicap}</a> · <a href="tel:${O.telephoneIntl}">${O.telephone}</a></p>
       <a href="${u('a-propos/handicap/')}">En savoir plus</a></div>
@@ -420,7 +455,7 @@ function accueil() {
 
 ${articles.length || aParaitre.length ? `<section class="section" aria-labelledby="titre-blog"><div class="conteneur">
   <div class="entete-section"><div><p class="surtitre">Ressources</p><h2 id="titre-blog">Derniers articles</h2></div><a class="btn btn--contour" href="${u('ressources/blog/')}">Tous les articles</a></div>
-  <div class="grille grille--3">${articles.slice(0, 3).map(a => `<article class="carte"><p class="badges"><span class="badge">${esc(a.categorie)}</span>${a.statut === 'brouillon' ? '<span class="badge badge--brouillon">Brouillon</span>' : ''}</p>
+  <div class="grille grille--3">${articles.slice(0, 3).map(a => `<article class="carte${PHOTO_ARTICLE[a.slug] ? ' carte--illustree' : ''}">${PHOTO_ARTICLE[a.slug] ? `<img class="photo" src="${photo(PHOTO_ARTICLE[a.slug] + '-800')}" alt="" width="800" height="450" loading="lazy">` : ''}<p class="badges"><span class="badge">${esc(a.categorie)}</span>${a.statut === 'brouillon' ? '<span class="badge badge--brouillon">Brouillon</span>' : ''}</p>
       <h3><a href="${u(urlArticle(a))}">${esc(a.titre)}</a></h3><p>${esc(a.resume)}</p><p class="aide" style="font-size:.88rem">${a.date ? dLong(a.date) : ''}</p></article>`).join('')}
     ${aParaitre.map(a => `<article class="carte"><p class="badges"><span class="badge">${esc(a.categorie)}</span><span class="badge badge--brouillon">À paraître</span></p><h3>${esc(a.titre)}</h3></article>`).join('')}</div>
 </div></section>` : ''}
@@ -430,7 +465,7 @@ ${articles.length || aParaitre.length ? `<section class="section" aria-labelledb
   ${faqHtml(faq)}
 </div></section>
 
-<section class="section section--bleu" aria-labelledby="titre-contact" id="contact-accueil"><div class="conteneur grille grille--2" style="align-items:start">
+<section class="section section--bleu section--photo" aria-labelledby="titre-contact" id="contact-accueil"${styleNom('equipe-bureau')}><div class="conteneur grille grille--2" style="align-items:start">
   <div><p class="surtitre">Contact</p><h2 id="titre-contact">Parlons de votre projet</h2>
     <p class="chapo">Une question sur une formation, un financement ou un projet sur-mesure ? Écrivez-nous, demandez à être rappelé ou réservez directement un créneau.</p>
     <p><a href="mailto:${O.email}">${O.email}</a><br><a href="tel:${O.telephoneIntl}">${O.telephone}</a></p>
@@ -479,7 +514,8 @@ function pageDomaine(d) {
   ${d.sous.map(s => {
     const id = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
     const liste = fs_.filter(f => f.sousDomaine === s);
-    return `<section class="groupe-sous" data-groupe-sous aria-labelledby="${id}" style="margin-bottom:2.5rem"><h2 id="${id}" style="scroll-margin-top:110px">${esc(s)} <span class="badge">${liste.length}</span></h2>
+    const ph = PHOTO_SOUS[s];
+    return `<section class="groupe-sous" data-groupe-sous aria-labelledby="${id}" style="margin-bottom:2.5rem"><div class="sous-entete">${ph ? `<img class="photo" src="${photo(ph + '-800')}" alt="" width="800" height="450" loading="lazy">` : ''}<h2 id="${id}" style="scroll-margin-top:110px">${esc(s)} <span class="badge">${liste.length}</span></h2></div>
       <div class="grille grille--3">${liste.map(f => carteFormation(f)).join('')}</div></section>`;
   }).join('')}
   ${d.enPreparation.length ? `<div class="encadre"><h2 style="font-size:1.2rem">Modules en préparation</h2><p>Ces modules sont annoncés dans le catalogue 2027, sans programme ni date à ce jour :</p><ul>${d.enPreparation.map(m => `<li>${esc(m)}</li>`).join('')}</ul><p>Vous êtes intéressé ? <a href="${u('contact/')}">Faites-le nous savoir</a>.</p></div>` : ''}
@@ -559,7 +595,7 @@ function ficheProgramme(f) {
 
   const optsSessions = [['', ps.length ? 'Choisir une session' : 'Aucune session programmée'], ...ps.map(s => [s.debut + '|' + s.ville, `${periode(s)} – ${s.ville}`])];
   const corps = `
-<div class="fiche-entete hero hero--photo"${stylePhoto(d.id)}><div class="conteneur">
+<div class="fiche-entete hero hero--photo"${styleNom(PHOTO_SOUS[f.sousDomaine] || PHOTO_DOMAINE[d.id])}><div class="conteneur">
   <img class="logo-imprime" src="${u('assets/img/logo-bleu.svg')}" alt="ESME Executive Education" width="104" height="142">
   ${ariane(ar)}
   <p><span class="ref">Réf. ${esc(f.ref)}</span><a href="${u(urlDomaine(d.id))}">${esc(d.nom)}</a> · ${esc(f.sousDomaine)}</p>
@@ -718,7 +754,7 @@ function pageArticle(a) {
   const ar = [['Accueil', ''], ['Ressources', 'ressources/'], ['Blog', 'ressources/blog/'], [a.titre, chemin]];
   const liees = a.formationsLiees.map(r => DF.formations.find(f => f.ref === r)).filter(Boolean);
   const corps = `
-<section class="hero hero--page trame"><div class="conteneur">${ariane(ar)}
+<section class="hero hero--page ${PHOTO_ARTICLE[a.slug] ? 'hero--photo' : 'trame'}"${styleNom(PHOTO_ARTICLE[a.slug])}><div class="conteneur">${ariane(ar)}
   <p><span class="badge badge--rose">${esc(a.categorie)}</span>${a.statut === 'brouillon' ? ' <span class="badge badge--brouillon">Brouillon : en attente de validation, non publié</span>' : ''}</p>
   <h1>${esc(a.titre)}</h1>
   <p class="chapo">${esc(a.resume)}</p>
@@ -743,7 +779,7 @@ function pageArticle(a) {
 }
 
 /* ---------- Génération ---------- */
-const ctx = { articleVisible, C, O, DF, DA, DB, TVA, AUJ, esc, tbc, val, u, abs, euros, MOIS, dLong, dCourt, periode, heuresTxt, joursTxt, domaine, urlDomaine, urlFiche, urlArticle, prochaines, villes, nomPdf,
+const ctx = { PHOTO_ARTICLE, PHOTO_PAGE, styleNom, photo, articleVisible, C, O, DF, DA, DB, TVA, AUJ, esc, tbc, val, u, abs, euros, MOIS, dLong, dCourt, periode, heuresTxt, joursTxt, domaine, urlDomaine, urlFiche, urlArticle, prochaines, villes, nomPdf,
   btnRdv, encartPlan, ariane, ldAriane, page, indexRecherche, formRecherche, prixHT, carteFormation, champs, finFormulaire, formulaireContact, faqHtml, ldFaq, OPT_PROFIL, LEGAL, NAV,
   setPage: p => { pageCourante = p; } };
 accueil();
