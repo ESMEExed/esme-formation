@@ -1186,46 +1186,42 @@ dialog::backdrop { background: rgba(22, 34, 89, .55); }
 @keyframes sudria-ecoute { 0%, 100% { box-shadow: 0 0 0 0 rgba(23, 66, 144, .45); } 50% { box-shadow: 0 0 0 7px rgba(23, 66, 144, 0); } }
 
 /* ==========================================================
-   Haut de l'accueil (21/12/2026) : texte à gauche, photo en arche
-   duotone à droite, brillance rose sur le titre.
+   Haut de l'accueil (21/12/2026) : photo pleine largeur en duotone
+   bleu, violet et prune, rayures et cercle roses à droite, texte à gauche.
    ========================================================== */
-.hero--arche { background: var(--nuit-profond); color: #fff; }
-/* Points sur le fond : grille discrète autour de l'arche, quelques points roses */
-.hero--arche::before, .hero--arche::after { content: ""; position: absolute; inset: 0; z-index: 0; width: auto; height: auto; border-radius: 0; filter: none; animation: none; pointer-events: none; }
-.hero--arche::before { background: radial-gradient(rgba(209, 217, 232, .28) 1.6px, transparent 1.8px) 0 0 / 26px 26px;
-  -webkit-mask-image: radial-gradient(ellipse 60% 75% at 78% 50%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse 60% 75% at 78% 50%, #000 30%, transparent 75%); }
-.hero--arche::after { background: radial-gradient(circle, var(--framboise) 5px, transparent 6px) 36% 92% / 40px 40px no-repeat, radial-gradient(circle, var(--rose) 4px, transparent 5px) 46% 14% / 40px 40px no-repeat,
-  radial-gradient(circle, rgba(244, 171, 191, .7) 3px, transparent 4px) 54% 88% / 40px 40px no-repeat, radial-gradient(circle, var(--framboise) 4px, transparent 5px) 96% 70% / 40px 40px no-repeat; }
-.hero-arche-grille { position: relative; z-index: 1; }
-.hero-arche-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 3rem); align-items: center; padding-block: clamp(3rem, 7vw, 5.5rem); }
+.hero--plein { background: var(--nuit-profond); color: #fff; min-height: clamp(520px, 72vh, 640px); display: flex; align-items: center; isolation: isolate; }
+.hero--plein::before { content: ""; position: absolute; inset: 0; z-index: 0; width: auto; height: auto; border-radius: 0; filter: none; animation: none; pointer-events: none;
+  background: radial-gradient(rgba(209, 217, 232, .22) 1.5px, transparent 1.7px) 0 0 / 26px 26px;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 45%); mask-image: linear-gradient(90deg, #000 0%, transparent 45%); }
+.hero--plein::after { display: none; }
+.hero-plein-fond { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.hero-plein-fond img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 40%; filter: grayscale(1) contrast(1.1) brightness(1.05); display: block; }
+.hero-plein-fond::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, var(--nuit-profond) 0%, var(--nuit) 35%, var(--violet) 70%, var(--prune) 100%); mix-blend-mode: multiply; opacity: .95; }
+.hero-plein-fond::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(135deg, rgba(23, 66, 144, 0), rgba(235, 99, 160, .25)); mix-blend-mode: screen; }
+.hero-plein-bande { position: absolute; right: 0; top: 0; bottom: 0; width: 38%; z-index: 0; background: repeating-linear-gradient(115deg, transparent 0 26px, rgba(244, 171, 191, .12) 26px 28px); pointer-events: none; }
+.hero-plein-cercle { position: absolute; width: 420px; height: 420px; border-radius: 50%; border: 2px solid rgba(244, 171, 191, .5); right: 6%; top: 50%; transform: translateY(-50%); z-index: 0; pointer-events: none; }
+.hero-plein-point { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: var(--framboise); right: calc(6% + 400px); top: 30%; z-index: 0; pointer-events: none; }
+.hero-plein-contenu { position: relative; z-index: 1; padding-block: clamp(3rem, 7vw, 4.5rem); }
 .hero-kicker { display: inline-flex; align-items: center; gap: .6rem; margin: 0; font-weight: 700; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gris-bleu); }
 .hero-kicker::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--framboise); }
-.hero--arche h1 { color: #fff; font-size: clamp(2.3rem, 4.4vw, 3.6rem); max-width: 15ch; margin: .2rem 0 1rem; }
-.hero--arche h1 em { font-style: normal; background: linear-gradient(90deg, var(--rose), #fff, var(--framboise), var(--rose)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: var(--rose); -webkit-text-fill-color: transparent; animation: degrade-anime 8s ease-in-out infinite; }
-.hero--arche .chapo { font-size: 1.15rem; color: rgba(255, 255, 255, .85); max-width: 44ch; margin: 0; }
-.hero--arche .groupe-btn { margin-top: 1.8rem; }
+.hero--plein h1 { color: #fff; font-size: clamp(2.3rem, 4.4vw, 3.6rem); max-width: 15ch; margin: .2rem 0 1rem; }
+.hero--plein h1 em { font-style: normal; background: linear-gradient(90deg, var(--rose), #fff, var(--framboise), var(--rose)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: var(--rose); -webkit-text-fill-color: transparent; animation: degrade-anime 8s ease-in-out infinite; }
+.hero--plein .chapo { font-size: 1.15rem; color: rgba(255, 255, 255, .85); max-width: 44ch; margin: 0; }
+.hero--plein .groupe-btn { margin-top: 1.8rem; }
+.hero--plein .btn { border-radius: 999px; padding-inline: 1.5rem; }
+.hero--plein a.btn::after { display: none; }
 .btn--blanc { background: #fff; color: var(--nuit); border-color: #fff; }
 .btn--blanc:hover { background: var(--rose); border-color: var(--rose); color: var(--nuit); }
-.hero-arche { position: relative; width: 100%; max-width: 460px; margin-left: auto; aspect-ratio: 4 / 5; }
-.hero-arche-photo { position: absolute; inset: 0; overflow: hidden; border-radius: 260px 260px 28px 28px; z-index: 1; }
-.hero-arche-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 45% 40%; filter: grayscale(1) contrast(1.1) brightness(1.05); display: block; }
-.hero-arche-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, var(--bleu), var(--violet) 60%, var(--framboise)); mix-blend-mode: multiply; opacity: .9; }
-.hero-arche-photo::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(135deg, rgba(23, 66, 144, 0), rgba(235, 99, 160, .25)); mix-blend-mode: screen; }
-.hero-arche-cercle { position: absolute; width: 150px; height: 150px; border-radius: 50%; background: var(--framboise); left: -50px; bottom: 60px; }
-.hero-arche-anneau { position: absolute; width: 220px; height: 220px; border-radius: 50%; border: 2px solid rgba(244, 171, 191, .7); right: -60px; top: -40px; }
-.hero-arche-badge { position: absolute; right: -20px; bottom: 28px; z-index: 3; margin: 0; background: #fff; color: var(--nuit); border-radius: 16px; padding: .8rem 1rem; font-size: .85rem; box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .5); }
-.hero-arche-badge strong { display: block; font-size: 1.4rem; color: var(--bleu); line-height: 1.1; }
 @media (max-width: 900px) {
-  .hero-arche-grille { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding-block: 2.5rem 3rem; }
-  .hero-arche { max-width: 340px; margin: 0 auto; aspect-ratio: 1 / 1; }
-  .hero--arche::before { -webkit-mask-image: radial-gradient(ellipse 90% 35% at 50% 82%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse 90% 35% at 50% 82%, #000 30%, transparent 75%); }
-  .hero--arche::after { display: none; }
-  .hero-arche-photo { border-radius: 200px 200px 24px 24px; }
-  .hero-arche-cercle { width: 100px; height: 100px; left: -24px; bottom: 40px; }
-  .hero-arche-anneau { width: 150px; height: 150px; right: -30px; top: -24px; }
-  .hero-arche-badge { right: -8px; bottom: 18px; }
+  .hero--plein { min-height: 0; }
+  .hero-plein-fond img { object-position: 60% 30%; }
+  .hero-plein-fond::after { background: linear-gradient(180deg, var(--nuit) 0%, var(--violet) 70%, var(--prune) 100%); }
+  .hero-plein-bande { width: 50%; }
+  .hero-plein-cercle { width: 240px; height: 240px; right: -70px; top: auto; bottom: -60px; transform: none; }
+  .hero-plein-point { right: 150px; top: auto; bottom: 150px; width: 14px; height: 14px; }
+  .hero--plein::before { -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 40%); mask-image: linear-gradient(180deg, #000 0%, transparent 40%); }
 }
-@media (prefers-reduced-motion: reduce) { .hero--arche h1 em { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .hero--plein h1 em { animation: none; } }
 /* SudrIA : conversation vocale mains libres */
 .chat-ia-form, .chat-ia-pied, .chat-ia-statut { order: 1; }
 .chat-ia-etat { margin: 0; padding: .45rem 1rem; display: flex; align-items: center; gap: .55rem; font-size: .85rem; font-weight: 700; color: var(--nuit); background: #eef2fa; border-top: 1px solid var(--trait); }

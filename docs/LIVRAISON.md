@@ -140,3 +140,7 @@ Remplace la version précédente (section 14), sur maquette validée par la clie
 Sur téléphone, l'arche passe sous le texte. Classe `hero--arche` dans `assets/css/site.css`.
 
 Mise à jour (21/12/2026) : la photo de l'arche devient deux techniciens sur un banc d'essai (`pratique-atelier`, choisie par la cliente parmi six propositions), toujours avec le filtre bleu, violet et framboise. Le fond bleu nuit reçoit une grille de petits points discrets autour de l'arche et quelques points roses et framboise. Sur téléphone, la grille reste autour de l'arche et les points isolés sont retirés pour ne pas gêner la lecture.
+
+## 16. Haut de l'accueil en pleine largeur (21/12/2026)
+
+Remplace l'arche (section 15), à la demande de la cliente, sur le modèle de la maquette C. Les éléments déjà validés sont conservés : surtitre, titre avec la brillance rose animée, phrase, deux boutons, photo des deux techniciens sur banc d'essai (`pratique-atelier`), points sur le fond. La photo occupe maintenant toute la largeur, en duotone nuit, violet et prune, plus sombre à gauche pour la lecture. À droite, des rayures roses fines, un grand cercle rose et un point framboise. Les boutons de ce bloc sont arrondis, sans flèche. Sur téléphone, le cercle passe en bas à droite. Classe `hero--plein` dans `assets/css/site.css`.
