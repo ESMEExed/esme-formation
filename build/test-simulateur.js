@@ -9,7 +9,7 @@ const CAS = [
   { nom: '1. Entreprise < 11 salariés, OPCO Atlas, IA 200 inter × 1', e: { profil: 'entreprise', effectif: 'moins-11', opco: 'atlas', recrutement: 'non', ref: 'IA 200', format: 'inter', participants: '1' },
     attendu: r => r.pistes[0].titre.includes('OPCO') && /confirmer/i.test(r.priseEnChargeTexte) },
   { nom: '2. Entreprise 11-49, OPCO inconnu, PROJ 100 inter × 3', e: { profil: 'entreprise', effectif: '11-49', opco: 'nsp', recrutement: 'non', ref: 'PROJ 100', format: 'inter', participants: '3' },
-    attendu: r => r.pistes[0].titre.includes('OPCO') && /3\s?100|9\s?300/.test(r.coutHTTexte.replace(/\u00a0|\u202f/g, ' ')) },
+    attendu: r => r.pistes[0].titre.includes('OPCO') && /2\s?800|8\s?400/.test(r.coutHTTexte.replace(/\u00a0|\u202f/g, ' ')) },
   { nom: '3. Entreprise 50+, OPCO2i, CYB 300 inter × 10', e: { profil: 'entreprise', effectif: '50-plus', opco: 'opco2i', recrutement: 'non', ref: 'CYB 300', format: 'inter', participants: '10' },
     attendu: r => /entreprise|plan/i.test(r.pistes[0].titre) && !r.pistes.some(p => p.statut === 'principale' && /OPCO/.test(p.titre) && !/aide/i.test(p.titre)) },
   { nom: '4. Entreprise 11-49 qui recrute un demandeur d’emploi (POEI), HT 100', e: { profil: 'entreprise', effectif: '11-49', opco: 'construction', recrutement: 'oui', recruteDE: 'oui', ref: 'HT 100', format: 'inter', participants: '1' },
@@ -34,7 +34,7 @@ const INTERDITS = /\b(certifiant|diplômant|éligible (au )?CPF|RNCP)\b/i;
 const dbTest = JSON.parse(JSON.stringify(DB));
 Object.assign(dbTest.opco.find(o => o.id === 'atlas'), { verifie: true, plafondHoraireHT: 500, plafondActionHT: null, dateVerification: 'TEST', cumulAutorise: [] });
 CAS.push({ nom: '12. Barème FICTIF vérifié (500 €/h) > coût : prise en charge plafonnée au coût réel', e: { profil: 'entreprise', effectif: 'moins-11', opco: 'atlas', recrutement: 'oui', recruteDE: 'non', ref: 'IA 200', format: 'inter', participants: '1' },
-  data: { ...data, baremes: dbTest }, attendu: r => r.priseEnCharge === 990 && r.resteACharge === 0, montantAttendu: true });
+  data: { ...data, baremes: dbTest }, attendu: r => r.priseEnCharge === 700 && r.resteACharge === 0, montantAttendu: true });
 
 CAS.push({ nom: '13. Entreprise 11-49 chez AKTO : alerte sur la suspension 2027', e: { profil: 'entreprise', effectif: '11-49', opco: 'akto', recrutement: 'non', ref: 'IA 200', format: 'inter', participants: '1' },
   attendu: r => r.alertes.some(a => /AKTO/.test(a) && /2027/.test(a)) && /confirmer/i.test(r.priseEnChargeTexte) });
