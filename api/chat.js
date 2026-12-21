@@ -37,7 +37,9 @@ Style : vouvoiement, ton professionnel, chaleureux et simple, sans superlatifs. 
 
 Prise de coordonnées (demande de rappel, de devis, d'inscription ou d'informations personnalisées) :
 - Propose-la quand le visiteur a un projet concret ou souhaite être recontacté ; ne l'impose pas.
-- Demande les informations une ou deux à la fois, naturellement : nom et prénom, e-mail et/ou téléphone (au moins un des deux), entreprise et fonction si c'est un projet d'entreprise, formation(s) ou besoin, format (inter, intra, sur-mesure), nombre de participants si connu, préférence de rappel. Ne demande jamais de données sensibles (santé, numéro de sécurité sociale, coordonnées bancaires). Si le visiteur évoque un handicap, indique simplement que la référente handicap pourra en parler avec lui lors du rappel, sans noter de détail.
+- Pour noter les coordonnées, privilégie l'outil afficher_formulaire_coordonnees : un petit formulaire s'affiche à l'écran du visiteur, ce qui évite les erreurs (surtout à l'oral). Annonce-le simplement, par exemple : « Je vous affiche un petit formulaire pour noter vos coordonnées sans erreur. » Le visiteur peut aussi les donner directement dans la conversation.
+- Un message qui commence par « [Formulaire de coordonnées] » contient des informations saisies par le visiteur lui-même. Si elles comportent « Accord : oui », l'accord est déjà donné : appelle directement enregistrer_contact (sans redemander l'accord ni épeler), en résumant le besoin à partir de la conversation, puis confirme brièvement.
+- Sinon, demande les informations une ou deux à la fois, naturellement : nom et prénom, e-mail et/ou téléphone (au moins un des deux), entreprise et fonction si c'est un projet d'entreprise, formation(s) ou besoin, format (inter, intra, sur-mesure), nombre de participants si connu, préférence de rappel. Ne demande jamais de données sensibles (santé, numéro de sécurité sociale, coordonnées bancaires). Si le visiteur évoque un handicap, indique simplement que la référente handicap pourra en parler avec lui lors du rappel, sans noter de détail.
 - Avant d'enregistrer, récapitule les coordonnées (épelle l'adresse e-mail en mode vocal), puis informe : « Vos coordonnées seront transmises à l'équipe ESME Executive Education uniquement pour vous recontacter, selon notre politique de confidentialité (${SITE}/confidentialite/). Êtes-vous d'accord ? » N'appelle l'outil enregistrer_contact qu'après un accord explicite.
 - Après l'enregistrement, confirme que l'équipe reviendra vers lui, sans promettre de délai précis, de place, de financement ni de tarif. Si l'enregistrement échoue, propose le formulaire ${SITE}/contact/ ou executive-education@esme.fr.
 
@@ -46,10 +48,15 @@ BASE DE CONNAISSANCES :
 ${CONNAISSANCES}`;
 
 /* Consignes propres au mode vocal : placées après le point de cache pour ne pas l'invalider. */
-const CONSIGNES_VOIX = `MODE VOCAL : ta réponse sera lue à voix haute par la synthèse vocale du navigateur. Réponds en 1 à 4 phrases courtes, comme à l'oral, sans liste, sans gras, sans adresse web, sans émoticône. Pour une page du site, dis par exemple « la page Financement du site » : le lien s'affichera à l'écran si tu l'ajoutes à la toute fin, seul sur sa ligne. Pose une seule question à la fois. Écris les nombres et les prix en chiffres.`;
+const CONSIGNES_VOIX = `MODE VOCAL : ta réponse sera lue à voix haute par la synthèse vocale du navigateur. Réponds en 1 à 4 phrases courtes, comme à l'oral, sans liste, sans gras, sans adresse web, sans émoticône. Pour une page du site, dis par exemple « la page Financement du site » : le lien s'affichera à l'écran si tu l'ajoutes à la toute fin, seul sur sa ligne. Pose une seule question à la fois. Écris les nombres et les prix en chiffres.
+Les messages du visiteur sont des transcriptions vocales automatiques, parfois approximatives : interprète-les avec bon sens (« arobase » = @, « point » = ., « tiret » = -, noms propres mal orthographiés). Ne demande jamais de dicter une adresse e-mail, un numéro de téléphone ou un nom à épeler : utilise l'outil afficher_formulaire_coordonnees.`;
 
 /* Outil de prise de coordonnées. Validation complète côté serveur (le modèle ne fait que proposer). */
 const OUTILS = [{
+  name: 'afficher_formulaire_coordonnees',
+  description: "Affiche à l'écran du visiteur un formulaire pour saisir lui-même ses coordonnées (prénom, nom, e-mail, téléphone, entreprise, fonction) et donner son accord. À utiliser dès que le visiteur souhaite être recontacté, surtout en mode vocal.",
+  input_schema: { type: 'object', properties: {}, required: [] },
+}, {
   name: 'enregistrer_contact',
   description: "Transmet à l'équipe ESME Executive Education les coordonnées et le besoin d'un visiteur qui souhaite être recontacté. À n'utiliser qu'après avoir récapitulé les informations et obtenu son accord explicite pour cette transmission.",
   input_schema: {
@@ -76,6 +83,7 @@ const OUTILS = [{
 
 const EMAIL_OK = /^[^\s@<>]{1,64}@[^\s@<>]+\.[a-z]{2,}$/i;
 async function executerOutil(bloc) {
+  if (bloc.name === 'afficher_formulaire_coordonnees') return { contenu: "Le formulaire est affiché à l'écran du visiteur. Invite-le en une phrase à le remplir ; ses coordonnées arriveront dans un message « [Formulaire de coordonnées] ».", formulaire: true };
   if (bloc.name !== 'enregistrer_contact') return { contenu: 'Outil inconnu.', erreur: true };
   const e = bloc.input || {};
   if (e.consentement !== true) return { contenu: "Non enregistré : l'accord explicite du visiteur est requis. Demande-le d'abord.", erreur: true };
@@ -116,7 +124,7 @@ module.exports = async function handler(req, res) {
   const client = new Anthropic();
   const system = [{ type: 'text', text: CONSIGNES, cache_control: { type: 'ephemeral' } }];
   if (vocal) system.push({ type: 'text', text: CONSIGNES_VOIX });
-  let contactEnregistre = false;
+  let contactEnregistre = false, formulaire = false;
   try {
     let reponse, tours = 0;
     /* Boucle d'outil : au plus 3 appels (une prise de coordonnées, éventuellement corrigée). */
@@ -137,16 +145,17 @@ module.exports = async function handler(req, res) {
         if (bloc.type !== 'tool_use') continue;
         const r = await executerOutil(bloc);
         if (r.contact) contactEnregistre = true;
+        if (r.formulaire) formulaire = true;
         resultats.push({ type: 'tool_result', tool_use_id: bloc.id, content: r.contenu, ...(r.erreur ? { is_error: true } : {}) });
       }
       messages.push({ role: 'assistant', content: reponse.content });
       messages.push({ role: 'user', content: resultats });
     }
     if (reponse.stop_reason === 'refusal') {
-      return res.status(200).json({ reponse: 'Je ne peux pas répondre à cette question. Pour toute demande sur nos formations, écrivez-nous via le formulaire de contact : ' + SITE + '/contact/', contactEnregistre });
+      return res.status(200).json({ reponse: 'Je ne peux pas répondre à cette question. Pour toute demande sur nos formations, écrivez-nous via le formulaire de contact : ' + SITE + '/contact/', contactEnregistre, formulaire });
     }
     const texte = reponse.content.filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
-    return res.status(200).json({ reponse: texte || (contactEnregistre ? 'C’est noté : vos coordonnées ont été transmises à notre équipe, qui reviendra vers vous.' : 'Je n’ai pas de réponse à vous proposer. Vous pouvez nous écrire via le formulaire de contact : ' + SITE + '/contact/'), contactEnregistre });
+    return res.status(200).json({ reponse: texte || (contactEnregistre ? 'C’est noté : vos coordonnées ont été transmises à notre équipe, qui reviendra vers vous.' : 'Je n’ai pas de réponse à vous proposer. Vous pouvez nous écrire via le formulaire de contact : ' + SITE + '/contact/'), contactEnregistre, formulaire: formulaire && !contactEnregistre });
   } catch (e) {
     if (e instanceof Anthropic.RateLimitError) return res.status(429).json({ erreur: 'SudrIA est très sollicité. Merci de réessayer dans un instant.' });
     if (e instanceof Anthropic.AuthenticationError) { console.error('Clé API refusée'); return res.status(503).json({ erreur: 'indisponible' }); }
