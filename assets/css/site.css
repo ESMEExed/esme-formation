@@ -1069,3 +1069,41 @@ dialog::backdrop { background: rgba(22, 34, 89, .55); }
 .hero--accueil .hero-chiffres, .hero--accueil .hero-chiffres strong { color: #fff; }
 
 .section--creme, .section--creme:nth-of-type(even) { background: linear-gradient(180deg, #e3e9f3 0%, var(--gris-bleu) 100%); }
+
+/* ===== Assistant IA (bulle flottante) ===== */
+.chat-ia-bouton { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 60; display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.15rem; border: 0; border-radius: 999px; background: linear-gradient(100deg, var(--nuit), var(--bleu)); color: #fff; font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer; box-shadow: 0 14px 30px -12px rgba(16, 24, 63, .6); }
+.chat-ia-bouton svg { width: 22px; height: 22px; }
+.chat-ia-bouton:hover { background: var(--nuit); }
+.chat-ia-ouvert .chat-ia-bouton { display: none; }
+.chat-ia { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 61; width: min(400px, calc(100vw - 2rem)); height: min(600px, calc(100vh - 2.5rem)); display: flex; flex-direction: column; background: #fff; border-radius: var(--rayon); box-shadow: 0 24px 60px -18px rgba(16, 24, 63, .55); border: 1px solid var(--trait); overflow: hidden; }
+.chat-ia[hidden] { display: none; }
+.chat-ia-tete { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .8rem 1rem; background: linear-gradient(100deg, var(--nuit-profond), var(--bleu)); color: #fff; }
+.chat-ia-titre { margin: 0; font-weight: 700; font-size: 1rem; color: #fff; }
+.chat-ia-fermer { width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: #fff; font-size: 1.7rem; line-height: 1; cursor: pointer; }
+.chat-ia-fermer:hover { background: rgba(255, 255, 255, .15); }
+.chat-ia-fermer:focus-visible { outline-color: #fff; }
+.chat-ia-avertissement { margin: 0; padding: .55rem 1rem; font-size: .8rem; line-height: 1.4; color: var(--texte-doux); background: var(--fond); border-bottom: 1px solid var(--trait); }
+.chat-ia-fil { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: .7rem; }
+.chat-ia-msg { max-width: 88%; padding: .6rem .85rem; border-radius: 14px; font-size: .93rem; line-height: 1.5; overflow-wrap: anywhere; }
+.chat-ia-msg p, .chat-ia-msg ul { margin: 0 0 .5em; }
+.chat-ia-msg > :last-child { margin-bottom: 0; }
+.chat-ia-msg ul { padding-left: 1.1rem; }
+.chat-ia-msg--assistant { align-self: flex-start; background: var(--fond); color: var(--texte); border-bottom-left-radius: 4px; }
+.chat-ia-msg--user { align-self: flex-end; background: var(--bleu); color: #fff; border-bottom-right-radius: 4px; }
+.chat-ia-attente { color: var(--texte-doux); font-style: italic; }
+.chat-ia-erreur { background: #fff4f8; border: 1px solid var(--rose); }
+.chat-ia-form { display: flex; gap: .5rem; padding: .7rem; border-top: 1px solid var(--trait); }
+.chat-ia-form textarea { flex: 1; resize: none; font: inherit; font-size: .93rem; padding: .55rem .7rem; border: 1px solid #b7c1d8; border-radius: var(--rayon-s); color: var(--texte); }
+.chat-ia-form textarea:focus-visible { outline: 3px solid var(--bleu); outline-offset: 1px; }
+.chat-ia-envoyer { border: 0; border-radius: var(--rayon-s); padding: 0 1rem; min-height: 44px; background: var(--bleu); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.chat-ia-envoyer:hover { background: var(--nuit); }
+.chat-ia-envoyer:disabled { opacity: .6; cursor: wait; }
+.chat-ia-pied { margin: 0; padding: 0 .9rem .7rem; font-size: .8rem; color: var(--texte-doux); }
+.chat-ia-pied a, .chat-ia-effacer { color: var(--bleu); }
+.chat-ia-effacer { border: 0; background: none; padding: 0; font: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+@media (max-width: 760px) {
+  .chat-ia-bouton { bottom: calc(58px + 1rem); right: 1rem; padding: .75rem; }
+  .chat-ia-bouton span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .chat-ia { right: 0; bottom: 0; width: 100vw; height: 100dvh; border-radius: 0; z-index: 70; }
+}
+@media print { .chat-ia-bouton, .chat-ia { display: none !important; } }

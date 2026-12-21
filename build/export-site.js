@@ -4,7 +4,7 @@
    Sont exclus : build/, data/, docs/, sources/ (documents de travail non destinés au public). */
 const fs = require('fs'), path = require('path');
 const RACINE = path.join(__dirname, '..'), OUT = path.join(RACINE, 'out');
-const EXCLUS = new Set(['build', 'data', 'docs', 'sources', 'out', 'node_modules', '.git', '.github', '.claude', '.vercel']);
+const EXCLUS = new Set(['build', 'data', 'docs', 'sources', 'out', 'api', 'node_modules', '.git', '.github', '.claude', '.vercel']);
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT);
 let n = 0;

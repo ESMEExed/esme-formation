@@ -205,6 +205,7 @@ ${pied()}
 ${donnees}${donnees.includes('index-formations') ? '' : indexRecherche()}
 <script src="${u('assets/js/config.js')}"></script>
 <script src="${u('assets/js/site.js')}" defer></script>
+<script src="${u('assets/js/chat-ia.js')}" defer></script>
 ${scripts.map(s => `<script src="${u(s)}" defer></script>`).join('\n')}
 </body>
 </html>`;

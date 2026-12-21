@@ -20,7 +20,7 @@ Générée le 2026-12-21 par `node build/recette.js` sur 110 pages. Contrôles e
 
 ## 2. Liens internes, ancres et ressources
 
-- ✅ 10792 liens et ressources internes vérifiés sur 110 pages : 0 cassé(s)
+- ✅ 10902 liens et ressources internes vérifiés sur 110 pages : 0 cassé(s)
 - ✅ Ancres (#…) : 0 cible(s) introuvable(s)
 - ✅ Sitemap : 99 URL ; 11 pages volontairement exclues (404 et articles en brouillon) ; 0 page indexable absente 
 
