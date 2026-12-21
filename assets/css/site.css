@@ -1452,3 +1452,123 @@ dialog::backdrop { background: rgba(22, 34, 89, .55); }
 }
 @media (max-width: 1120px) { #menu-formations .sm-liste { display: grid; grid-template-columns: 1fr; } }
 .liste-triee[hidden] { display: none; }
+/* ===== Fiche programme retravaillée : repères, rubriques en cartes, encart tarifs ===== */
+.fiche-reperes { list-style: none; margin: 1.75rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.fiche-reperes li { display: flex; flex-direction: column; gap: .1rem; padding: .6rem 1rem; border-radius: 12px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .22); min-width: 130px; }
+.fiche-reperes span { font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--rose); }
+.fiche-reperes strong { font-size: 1rem; color: #fff; }
+.section--fiche { padding-top: 2.5rem; background: var(--fond); }
+.fiche-grille { grid-template-columns: minmax(0, 1fr) 340px; gap: 2.5rem; }
+.fiche-contenu { min-width: 0; }
+.sommaire-carte { background: #fff; border-radius: var(--rayon); padding: 1.4rem 1.6rem; box-shadow: var(--ombre-s); margin-bottom: 2rem; }
+.sommaire-carte h2 { font-size: 1.1rem; margin: 0 0 1rem; }
+.sommaire-groupes { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1rem 1.5rem; }
+.sommaire-groupe-titre { margin: 0 0 .35rem; font-size: .76rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--prune); }
+.sommaire-groupe ol { margin: 0; padding-left: 1.3rem; font-size: .93rem; }
+.sommaire-groupe li { margin-bottom: .2rem; }
+.sommaire-groupe a { color: var(--bleu); text-underline-offset: 3px; }
+.groupe-rubriques { margin-bottom: 2.25rem; }
+.groupe-rubriques-titre { display: flex; align-items: center; gap: .75rem; margin: 0 0 .9rem; font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--bleu); }
+.groupe-rubriques-titre::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, var(--gris-bleu), transparent); }
+.section--fiche .rubrique { background: #fff; border: 1px solid #e3e8f2; border-radius: var(--rayon); padding: 1.5rem 1.75rem; margin-bottom: 1rem; box-shadow: var(--ombre-s); scroll-margin-top: 110px; }
+.section--fiche .rubrique:last-child { border-bottom: 1px solid #e3e8f2; }
+.section--fiche .rubrique h2 { font-size: 1.3rem; align-items: center; margin: 0 0 .9rem; color: var(--nuit); }
+.section--fiche .rubrique h2 .num { width: 2.1rem; height: 2.1rem; border-radius: 10px; background: var(--fond); color: var(--bleu); border: 1.5px solid var(--gris-bleu); font-weight: 800; transform: none; }
+.rubrique-corps { line-height: 1.65; max-width: 72ch; }
+.rubrique-corps > :first-child { margin-top: 0; }
+.rubrique-corps > :last-child { margin-bottom: 0; }
+.rubrique-corps ul { padding-left: 1.2rem; }
+.rubrique-corps li::marker { color: var(--bleu); }
+.rubrique-sous { font-size: 1.02rem; margin: 1.4rem 0 .5rem; color: var(--bleu); }
+.rubrique--objectifs .rubrique-corps ul { list-style: none; padding: 0; display: grid; gap: .5rem; }
+.rubrique--objectifs .rubrique-corps li { position: relative; padding: .55rem .8rem .55rem 2.4rem; background: var(--fond); border-radius: 10px; margin: 0; }
+.rubrique--objectifs .rubrique-corps li::before { content: "✓"; position: absolute; left: .75rem; top: .6rem; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: var(--bleu); color: #fff; font-size: .7rem; font-weight: 900; display: grid; place-items: center; }
+.rubrique--reconnaissance .rubrique-corps p { padding: .8rem 1rem; border-left: 4px solid var(--bleu); background: var(--fond); border-radius: 0 10px 10px 0; }
+.liens-rubrique { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-weight: 700; }
+.tarifs-fiche { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; margin-bottom: .5rem; }
+.tarif-carte { border-radius: 14px; padding: 1.1rem 1.25rem; border: 1.5px solid var(--gris-bleu); background: var(--fond); }
+.tarif-carte--inter { background: var(--bleu); border-color: var(--bleu); color: #fff; }
+.tarif-type { margin: 0 0 .3rem; font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.tarif-carte--inter .tarif-type { color: var(--rose); }
+.tarif-carte--intra .tarif-type { color: var(--prune); }
+.tarif-montant { margin: 0; font-size: 1.7rem; font-weight: 800; line-height: 1.15; }
+.tarif-montant--texte { font-size: 1.35rem; }
+.tarif-carte--intra .tarif-montant { color: var(--bleu); }
+.tarif-detail { margin: .35rem 0 0; font-size: .9rem; }
+.tarif-carte--inter .tarif-detail { color: #e3e9f7; }
+@media (max-width: 600px) { .tarifs-fiche { grid-template-columns: 1fr; } .section--fiche .rubrique { padding: 1.2rem 1.1rem; } }
+/* Encart : compact, défilant si besoin, jamais sous le lanceur SudrIA */
+.section--fiche .encart { top: 96px; background: #fff; border: 1px solid #e3e8f2; border-top: 5px solid var(--bleu); box-shadow: var(--ombre); padding: 1.25rem 1.35rem; max-height: calc(100vh - 96px - 24px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.encart-titre { font-size: 1.15rem; margin: 0 0 .8rem; }
+.encart-tarifs { display: grid; gap: .5rem; margin-bottom: 1rem; }
+.encart-tarif { margin: 0; display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: .75rem; padding: .7rem .9rem; border-radius: 12px; background: var(--fond); }
+.encart-tarif-type { font-size: .78rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--prune); }
+.encart-tarif-valeur { justify-self: end; font-size: 1.25rem; font-weight: 800; color: var(--bleu); line-height: 1.2; }
+.encart .encart-tarif-valeur.prix { font-size: 1.35rem; }
+.encart-tarif-valeur--texte { font-size: 1.05rem; }
+.encart-tarif-detail { grid-column: 1 / -1; justify-self: end; font-size: .82rem; color: var(--texte-doux); }
+.section--fiche .encart .groupe-btn { gap: .5rem; margin-bottom: 1.1rem; }
+.section--fiche .encart .groupe-btn .btn { width: 100%; justify-content: center; min-height: 46px; padding-block: .55rem; }
+.btn--pdf { display: inline-flex; align-items: center; gap: .5rem; }
+.section--fiche .encart dl { gap: .4rem .8rem; font-size: .9rem; margin-bottom: .8rem; padding-top: .9rem; border-top: 1px solid #e3e8f2; }
+.encart-note { display: block; font-size: .8rem; color: var(--texte-doux); }
+.encart-dates { list-style: none; margin: 0; padding: 0; }
+.encart-dates li { margin-bottom: .15rem; }
+.encart-lien { margin: 0; font-size: .92rem; font-weight: 700; }
+@media (max-width: 980px) { .section--fiche .encart { max-height: none; overflow: visible; box-shadow: var(--ombre-s); } }
+@media print {
+  .section--fiche { background: none; padding-top: 0; }
+  .section--fiche .rubrique { box-shadow: none; border: 0; border-bottom: 1px solid var(--gris-bleu); border-radius: 0; padding: 2.5mm 0; margin: 0; }
+  .section--fiche .rubrique h2 .num { border: 0; }
+  .section--fiche .encart { max-height: none; overflow: visible; box-shadow: none; }
+  .groupe-rubriques { margin: 0; }
+  .tarif-carte--inter { background: var(--fond); color: var(--nuit); border-color: var(--gris-bleu); }
+  .tarif-carte--inter .tarif-detail { color: var(--nuit); }
+  .tarif-carte--inter .tarif-type { color: var(--prune); }
+  .rubrique--objectifs .rubrique-corps li { padding: 1mm 0 1mm 7mm; background: none; }
+  .rubrique--objectifs .rubrique-corps li::before { left: 0; top: 1.2mm; }
+}
+.btn--pdf::after { display: none !important; }
+.rubrique-corps { max-width: none; }
+.rubrique-corps > p { max-width: 75ch; }
+.encart-sudria { margin: 0 0 .9rem; padding: .85rem .9rem; border-radius: 12px; background: linear-gradient(100deg, var(--nuit), var(--violet)); color: #fff; }
+.encart-sudria[hidden] { display: none; }
+.encart-sudria p { margin: 0 0 .55rem; font-weight: 700; font-size: .92rem; }
+.encart-sudria > div { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
+.encart-sudria-btn { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; min-height: 40px; padding: .3rem .5rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .6); background: transparent; color: #fff; font: inherit; font-size: .84rem; font-weight: 700; cursor: pointer; }
+.encart-sudria-btn:hover { background: #fff; color: var(--nuit); }
+.encart-sudria-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+/* Fiches programme (grand écran) : le lanceur flottant SudrIA est remplacé par les boutons de l'encart, pour ne jamais masquer les boutons d'inscription et de téléchargement */
+@media (min-width: 981px) { body:has(.section--fiche .encart-sudria:not([hidden])) .chat-ia-lanceur { display: none; } }
+@media (max-width: 980px) { .encart-sudria { display: none !important; } }
+.encart-sudria-btn { white-space: nowrap; font-size: .8rem; }
+@media (max-width: 980px) { .fiche-grille { grid-template-columns: 1fr; gap: 1.5rem; } .section--fiche .encart { position: static; order: -1; } }
+@media print {
+  .encart-tarifs { grid-template-columns: 1fr 1fr; gap: 3mm; margin-bottom: 3mm; }
+  .encart-tarif { padding: 2mm 3mm; }
+  .section--fiche .encart { border: 1px solid var(--gris-bleu); border-top: 3px solid var(--bleu); }
+  .section--fiche .encart dl { padding-top: 2mm; }
+}
+/* Sommaire des fiches : panneau moderne, une couleur par groupe */
+.sommaire-carte { position: relative; overflow: hidden; padding: 1.6rem 1.6rem 1.7rem; border-radius: 22px; color: #fff; background: radial-gradient(circle at 1px 1px, rgba(255,255,255,.12) 1px, transparent 0) 0 0 / 20px 20px, linear-gradient(130deg, var(--nuit) 0%, var(--bleu) 62%, var(--violet) 100%); box-shadow: 0 26px 50px -28px rgba(22, 34, 89, .75); }
+.sommaire-carte::after { content: ""; position: absolute; width: 260px; height: 260px; right: -80px; top: -120px; border-radius: 50%; background: radial-gradient(circle, rgba(235, 99, 160, .45), transparent 70%); pointer-events: none; }
+.sommaire-carte > * { position: relative; z-index: 1; }
+.sommaire-carte h2 { color: #fff; font-size: 1.25rem; margin: 0 0 1.1rem; display: flex; align-items: center; gap: .6rem; }
+.sommaire-carte h2::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--framboise); box-shadow: 0 0 0 4px rgba(235, 99, 160, .28), 0 0 14px var(--framboise); }
+.sommaire-groupes { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .8rem; }
+.sommaire-groupe { --c: var(--rose); padding: .9rem .9rem .7rem; border-radius: 16px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16); border-top: 3px solid var(--c); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.sommaire-groupe:nth-child(2) { --c: var(--mauve); }
+.sommaire-groupe:nth-child(3) { --c: var(--gris-bleu); }
+.sommaire-groupe:nth-child(4) { --c: var(--framboise); }
+.sommaire-groupe:nth-child(5) { --c: #c9b2d3; }
+.sommaire-groupe:nth-child(6) { --c: #f7c9d6; }
+.sommaire-groupe-titre { color: var(--c); font-size: .74rem; margin: 0 0 .55rem; }
+.sommaire-groupe ol { list-style: none; padding: 0; counter-reset: none; display: grid; gap: .3rem; }
+.sommaire-groupe li { margin: 0; }
+.sommaire-groupe a { display: flex; align-items: center; gap: .6rem; padding: .4rem .5rem; border-radius: 10px; color: #fff; text-decoration: none; font-weight: 600; font-size: .9rem; line-height: 1.3; transition: background .15s ease, transform .15s ease; }
+.sommaire-groupe a::before { content: attr(data-n); flex: none; width: 1.75rem; height: 1.75rem; border-radius: 8px; display: grid; place-items: center; background: var(--c); color: var(--nuit); font-size: .8rem; font-weight: 800; }
+.sommaire-groupe a::after { content: "→"; margin-left: auto; opacity: 0; transform: translateX(-4px); transition: opacity .15s ease, transform .15s ease; color: var(--c); }
+.sommaire-groupe a:hover, .sommaire-groupe a:focus-visible { background: rgba(255, 255, 255, .14); transform: translateX(2px); }
+.sommaire-groupe a:hover::after, .sommaire-groupe a:focus-visible::after { opacity: 1; transform: none; }
+.sommaire-groupe a:focus-visible { outline: 3px solid #fff; outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) { .sommaire-groupe a, .sommaire-groupe a::after { transition: none; } }

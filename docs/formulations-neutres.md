@@ -48,7 +48,6 @@ Généré par build/build.js le 2026-12-17. Décision du 18/12/2026 : chaque [À
 | lien de téléchargement de l’enquête COHDA | rapport complet disponible sur demande | neutre | 1 |
 | médiateur de la consommation désigné (nom, site) | communiqué sur demande | neutre | 1 |
 | modèle et nommage des fiches PDF | (mention retirée) | note interne retirée | 1 |
-| niveau | Voir la rubrique Prérequis | neutre | 47 |
 | nom du contact administratif | équipe ESME Executive Education | neutre | 48 |
 | nom du directeur de la publication | Véronique Bonnet, directrice générale déléguée | esme.fr, mentions légales | 1 |
 | nom du responsable pédagogique | Aude Bosvieux, responsable pédagogique & opérations | esme.fr, page Qualiopi | 48 |

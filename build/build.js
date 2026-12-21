@@ -592,12 +592,25 @@ function ficheProgramme(f) {
     <li>Délai d’accès : ${fp ? esc(FP._meta.delaiAcces) + '.' : tbc('délai minimal entre l’inscription et le début de la session')}</li>
     <li>Une convocation précisant les dates, horaires et lieu est envoyée avant la formation.</li>
     <li>Horaires : ${tbc('horaires des journées ' + f.ref)}</li></ul>`);
-  rub('tarifs', 'Tarifs et modalités de financement', `<ul>
-    ${f.intraSeulement ? '<li>Cette formation est proposée uniquement au format intra-entreprise : tarif sur devis, selon le nombre de participants et l’adaptation du programme.</li>' : `<li>Inter-entreprises : ${f.tarifInterHT != null ? `${euros(f.tarifInterHT)} HT, soit ${euros(ttc)} TTC par participant (TVA ${Math.round(TVA * 100)} %)` : tbc('tarif ' + f.ref)}${C.preview && DF._meta.tarifsAConfirmer && f.tarifInterHT != null ? ' <span class="badge badge--brouillon">tarif repris du Catalogue Inter 2027, à confirmer</span>' : ''}.</li>`}
-    <li>Intra-entreprise et sur-mesure : sur devis.</li>
-    <li>Financements possibles selon votre situation : plan de développement des compétences de l’entreprise, OPCO (entreprises de moins de 50 salariés, selon ses critères), POEI avec France Travail en cas de recrutement, fonds d’assurance formation des indépendants. Aucune prise en charge n’est automatique.</li></ul>
+  const prixInter = f.intraSeulement ? null : f.tarifInterHT != null ? euros(f.tarifInterHT) + ' HT' : null;
+  const tarifsCartes = `<div class="tarifs-fiche">
+    <div class="tarif-carte tarif-carte--inter"><p class="tarif-type">Tarif inter-entreprises</p>
+      ${f.intraSeulement ? '<p class="tarif-montant tarif-montant--texte">Non proposée en inter</p><p class="tarif-detail">Cette formation est organisée uniquement pour les équipes d’une même entreprise.</p>'
+        : prixInter ? `<p class="tarif-montant">${prixInter}</p><p class="tarif-detail">par participant, soit ${euros(ttc)} TTC (TVA&nbsp;${Math.round(TVA * 100)}&nbsp;%)${C.preview && DF._meta.tarifsAConfirmer ? ' <span class="badge badge--brouillon">à confirmer</span>' : ''}</p>`
+        : `<p class="tarif-montant tarif-montant--texte">${tbc('tarif ' + f.ref)}</p>`}</div>
+    <div class="tarif-carte tarif-carte--intra"><p class="tarif-type">Tarif intra-entreprise</p>
+      <p class="tarif-montant tarif-montant--texte">Nous consulter</p><p class="tarif-detail">Devis selon le nombre de participants, le lieu et l’adaptation du programme.</p></div>
+  </div>`;
+  rub('tarifs', 'Tarifs et modalités de financement', `${tarifsCartes}
+    <h3 class="rubrique-sous">Financer la formation</h3>
+    <p>Plusieurs solutions existent selon votre situation. Aucune prise en charge n’est automatique : elle dépend des critères de chaque financeur.</p>
+    <ul>
+      <li><strong>Votre entreprise :</strong> plan de développement des compétences.</li>
+      <li><strong>Son OPCO :</strong> pour les entreprises de moins de 50 salariés, selon ses critères.</li>
+      <li><strong>France Travail :</strong> POEI en cas de recrutement.</li>
+      <li><strong>Travailleurs indépendants :</strong> fonds d’assurance formation.</li></ul>
     <p><strong>Formation non éligible au CPF.</strong></p>
-    <p><a href="${u('financement/simulateur/')}?ref=${encodeURIComponent(f.ref)}">Simuler mon financement pour cette formation</a> · <a href="${u('cgv/')}">Conditions générales de vente</a></p>`);
+    <p class="liens-rubrique"><a href="${u('financement/simulateur/')}?ref=${encodeURIComponent(f.ref)}">Simuler mon financement pour cette formation</a> <a href="${u('cgv/')}">Conditions générales de vente</a></p>`);
   rub('handicap', 'Accessibilité aux personnes en situation de handicap', `<p>Vous avez un besoin spécifique ? Contactez notre référente handicap avant votre inscription : nous étudions ensemble les adaptations possibles (rythme, supports, outils, accessibilité des locaux).</p>
     <p><strong>${O.referenteHandicap}</strong>, référente handicap · <a href="mailto:${O.emailHandicap}">${O.emailHandicap}</a> · <a href="tel:${O.telephoneIntl}">${O.telephone}</a></p>
     <p>Accessibilité des locaux : ${tbc('accessibilité des salles de formation (Paris, Lyon, Lille)')}</p>`);
@@ -611,6 +624,17 @@ function ficheProgramme(f) {
     <p style="margin-top:1rem"><strong>À lire :</strong> ${art ? (!art.corps ? `« ${esc(art.titre)} » (article à paraître)` : `<a href="${u(urlArticle(art))}">${esc(art.titre)}</a>`) : tbc('article de blog lié ' + f.ref)}</p>`);
 
   const optsSessions = [['', ps.length ? 'Choisir une session' : 'Aucune session programmée'], ...ps.map(s => [s.debut + '|' + s.ville, `${periode(s)} – ${s.ville}`])];
+  const GROUPES = [
+    ['La formation en bref', ['public', 'prerequis', 'objectifs']],
+    ['Contenu et pédagogie', ['programme', 'methodes', 'distance', 'formateur']],
+    ['Évaluation et reconnaissance', ['evaluation', 'reconnaissance']],
+    ['Inscription et tarifs', ['acces', 'tarifs', 'handicap']],
+    ['Qualité et contacts', ['indicateurs', 'contact', 'version']],
+    ['Pour aller plus loin', ['associees']]];
+  const numero = id => R.findIndex(r => r.id === id) + 1;
+  const parId = id => R.find(r => r.id === id);
+  const repere = (libelle, valeur) => `<li><span>${libelle}</span><strong>${valeur}</strong></li>`;
+  const datesEncart = ps.slice(0, 3);
   const corps = `
 <div class="fiche-entete hero hero--photo"${styleNom(PHOTO_SOUS[f.sousDomaine] || PHOTO_DOMAINE[d.id])}><div class="conteneur">
   <img class="logo-imprime" src="${u('assets/img/logo-bleu.svg')}" alt="ESME Executive Education" width="104" height="142">
@@ -618,30 +642,44 @@ function ficheProgramme(f) {
   <p><span class="ref">Réf. ${esc(f.ref)}</span><a href="${u(urlDomaine(d.id))}">${esc(d.nom)}</a> · ${esc(f.sousDomaine)}</p>
   <h1>${esc(f.titre)}</h1>
   <p class="chapo">${esc(f.accroche)}.</p>
+  <ul class="fiche-reperes ne-pas-imprimer" aria-label="Repères clés">
+    ${repere('Durée', `${joursTxt(f.dureeJours)} · ${heuresTxt(f.dureeHeures)}`)}
+    ${repere('Format', esc(f.modalites.join(' ou ')))}
+    ${repere('Lieu', f.intraSeulement ? 'Dans vos locaux' : esc(villes(f).join(', ') || 'Sur demande'))}
+    ${repere('Tarif inter', f.intraSeulement ? 'Non proposée' : prixInter || 'À confirmer')}
+  </ul>
   <p class="imprime-seul">${O.nom} · ${O.email} · ${O.telephone}</p>
 </div></div>
-<div class="section" style="padding-top:2.5rem"><div class="conteneur fiche-grille">
-  <div>
-    <nav aria-labelledby="titre-sommaire" class="ne-pas-imprimer"><h2 id="titre-sommaire" style="font-size:1.1rem">Sur cette page</h2><ol class="sommaire-fiche">${R.map(r => `<li><a href="#${r.id}">${r.titre}</a></li>`).join('')}</ol></nav>
-    ${R.map((r, i) => `<section class="rubrique" id="${r.id}" aria-labelledby="t-${r.id}"><h2 id="t-${r.id}"><span class="num" aria-hidden="true">${i + 1}</span>${r.titre}</h2>${r.html}</section>`).join('')}
+<div class="section section--fiche"><div class="conteneur fiche-grille">
+  <div class="fiche-contenu">
+    <nav aria-labelledby="titre-sommaire" class="sommaire-carte ne-pas-imprimer"><h2 id="titre-sommaire">Sur cette page</h2>
+      <div class="sommaire-groupes">${GROUPES.map(([g, ids]) => `<div class="sommaire-groupe"><p class="sommaire-groupe-titre">${g}</p><ol start="${numero(ids[0])}">${ids.map(id => `<li><a href="#${id}" data-n="${numero(id)}">${parId(id).titre}</a></li>`).join('')}</ol></div>`).join('')}</div>
+    </nav>
+    ${GROUPES.map(([g, ids]) => `<div class="groupe-rubriques"><p class="groupe-rubriques-titre ne-pas-imprimer" aria-hidden="true">${g}</p>
+      ${ids.map(id => { const r = parId(id); return `<section class="rubrique rubrique--${r.id}" id="${r.id}" aria-labelledby="t-${r.id}"><h2 id="t-${r.id}"><span class="num" aria-hidden="true">${numero(id)}</span>${r.titre}</h2><div class="rubrique-corps">${r.html}</div></section>`; }).join('')}</div>`).join('')}
   </div>
   <aside class="encart" aria-labelledby="titre-encart">
-    <h2 id="titre-encart" style="font-size:1.2rem">L’essentiel</h2>
-    <dl>
-      <dt>Durée</dt><dd>${heuresTxt(f.dureeHeures)} · ${joursTxt(f.dureeJours)}${f.consecutifs ? ' consécutifs' : ''}</dd>
-      <dt>Modalité</dt><dd>${f.modalites.join(' ou ')}</dd>
-      <dt>Niveau</dt><dd>${val(f.niveau, 'niveau ' + f.ref)}</dd>
-      <dt>Lieu</dt><dd>${f.intraSeulement ? 'Dans vos locaux ou sur un lieu à convenir' : `${villes(f).join(', ') || 'Sur demande'} · adresse : ${val(DF._meta.lieuxPrecis, 'adresse des salles')}`}</dd>
-      <dt>Prochaines dates</dt><dd>${f.intraSeulement ? 'Intra-entreprise uniquement : dates à définir avec vous' : ps.length ? `<ul style="margin:0;padding-left:1rem">${ps.slice(0, 4).map(s => `<li>${periode(s)}, ${esc(s.ville)}</li>`).join('')}</ul>` : 'Sur demande (intra)'}</dd>
-      <dt>Tarif</dt><dd><span class="prix">${f.intraSeulement ? 'Sur devis' : f.tarifInterHT != null ? euros(f.tarifInterHT) + ' HT' : tbc('tarif ' + f.ref)}</span>${ttc ? `<br>${euros(ttc)} TTC par participant` : ''}</dd>
-      <dt>Effectif</dt><dd>${f.effectifMin == null && f.effectifMax == null ? 'Précisé sur demande' : `Minimum ${val(f.effectifMin, 'effectif minimum ' + f.ref)} · maximum ${val(f.effectifMax, 'effectif maximum ' + f.ref)}`}</dd>
-    </dl>
+    <h2 id="titre-encart" class="encart-titre">L’essentiel</h2>
+    <div class="encart-tarifs">
+      <p class="encart-tarif"><span class="encart-tarif-type">Tarif inter</span>${f.intraSeulement ? '<strong class="encart-tarif-valeur encart-tarif-valeur--texte">Non proposée</strong>' : prixInter ? `<strong class="encart-tarif-valeur prix">${prixInter}</strong><span class="encart-tarif-detail">par participant · ${euros(ttc)} TTC</span>` : `<strong class="encart-tarif-valeur">${tbc('tarif ' + f.ref)}</strong>`}</p>
+      <p class="encart-tarif"><span class="encart-tarif-type">Tarif intra</span><strong class="encart-tarif-valeur encart-tarif-valeur--texte">Nous consulter</strong><span class="encart-tarif-detail">devis pour votre équipe</span></p>
+    </div>
     <div class="groupe-btn">
       ${f.intraSeulement ? '' : '<button class="btn btn--framboise" type="button" data-ouvrir="dlg-inscription">S’inscrire</button>'}
       <button class="btn btn--bleu" type="button" data-ouvrir="dlg-devis">Demander un devis</button>
-      <a class="btn btn--contour" href="${u('financement/simulateur/')}?ref=${encodeURIComponent(f.ref)}">Simuler mon financement</a>
-      <a class="btn btn--contour" href="${u('assets/pdf/' + nomPdf(f))}" download>Télécharger le programme PDF<span class="sr-only"> (PDF)</span></a>
+      <a class="btn btn--contour btn--pdf" href="${u('assets/pdf/' + nomPdf(f))}" download><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>Télécharger le programme<span class="sr-only"> (PDF)</span></a>
     </div>
+    <dl>
+      <dt>Durée</dt><dd>${joursTxt(f.dureeJours)}${f.consecutifs ? ' consécutifs' : ''} · ${heuresTxt(f.dureeHeures)}</dd>
+      <dt>Format</dt><dd>${f.modalites.join(' ou ')}</dd>
+      <dt>Lieu</dt><dd>${f.intraSeulement ? 'Dans vos locaux ou sur un lieu à convenir' : `${villes(f).join(', ') || 'Sur demande'}<span class="encart-note">adresse : ${val(DF._meta.lieuxPrecis, 'adresse des salles')}</span>`}</dd>
+      <dt>Dates</dt><dd>${f.intraSeulement ? 'À définir avec vous (intra)' : ps.length ? `<ul class="encart-dates">${datesEncart.map(s => `<li>${periode(s)}, ${esc(s.ville)}</li>`).join('')}</ul>${ps.length > datesEncart.length ? `<span class="encart-note">et ${ps.length - datesEncart.length} autre${ps.length - datesEncart.length > 1 ? 's' : ''} date${ps.length - datesEncart.length > 1 ? 's' : ''} au choix à l’inscription</span>` : ''}` : 'Sur demande (intra)'}</dd>
+      <dt>Effectif</dt><dd>${f.effectifMin == null && f.effectifMax == null ? 'Précisé sur demande' : `Minimum ${val(f.effectifMin, 'effectif minimum ' + f.ref)} · maximum ${val(f.effectifMax, 'effectif maximum ' + f.ref)}`}</dd>
+    </dl>
+    <div class="encart-sudria ne-pas-imprimer" hidden><p>Une question sur cette formation ?</p>
+      <div><button type="button" class="encart-sudria-btn" data-sudria="texte"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>Écrire à SudrIA</button>
+      <button type="button" class="encart-sudria-btn encart-sudria-btn--voix" data-sudria="voix"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg>Parler à SudrIA</button></div></div>
+    <p class="encart-lien ne-pas-imprimer"><a href="${u('financement/simulateur/')}?ref=${encodeURIComponent(f.ref)}">Simuler mon financement</a></p>
     <p class="mention">Formation non certifiante · non éligible au CPF</p>
   </aside>
 </div></div>

@@ -127,6 +127,7 @@
   }
   function sauver() { try { sessionStorage.setItem(CLE, JSON.stringify(historique.slice(-12))); } catch (e) {} }
 
+  var declencheur = null; // bouton de la page qui a ouvert SudrIA (encart des fiches)
   function ouvrir() {
     if (!fil.childNodes.length) accueil();
     panneau.hidden = false; bouton.setAttribute('aria-expanded', 'true'); document.body.classList.add('chat-ia-ouvert');
@@ -135,7 +136,7 @@
   function fermer() {
     arreterVoix();
     panneau.hidden = true; bouton.setAttribute('aria-expanded', 'false'); document.body.classList.remove('chat-ia-ouvert');
-    bouton.focus();
+    (declencheur && declencheur.offsetParent ? declencheur : bouton).focus(); declencheur = null;
   }
 
   bouton.addEventListener('click', function () { panneau.hidden ? ouvrir() : fermer(); });
@@ -341,6 +342,14 @@
   panneau.querySelector('.chat-ia-ecrire').addEventListener('click', raccrocher);
   btnAppeler.addEventListener('click', function () { if (panneau.classList.contains('chat-ia--appel')) raccrocher(); else demarrerConversation(); });
   boutonParler.addEventListener('click', function () { ouvrir(); demarrerConversation(); });
+  /* Boutons SudrIA intégrés à la page (encart des fiches programme, où le lanceur flottant est masqué) */
+  Array.prototype.forEach.call(document.querySelectorAll('.encart-sudria[hidden]'), function (b) { b.hidden = false; });
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-sudria]') : null;
+    if (!t) return;
+    e.preventDefault(); declencheur = t; ouvrir();
+    if (t.getAttribute('data-sudria') === 'voix') demarrerConversation();
+  });
   /* Appelé par l'envoi d'un message une fois la réponse affichée. */
   apresReponse = function (texte, sansEcoute) {
     if (texte) lire(texte, function () { if (conversation && !sansEcoute) setTimeout(ecouter, 250); });

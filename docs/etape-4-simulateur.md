@@ -109,7 +109,7 @@ Saisie : SOFT 110, inter, 1 participant. Résumé affiché : « SOFT 110 – Pre
 
 ## ✅ Indépendant, profession libérale (FIF PL)
 
-Saisie : STRA 300, inter, 1 participant. Résumé affiché : « STRA 300 – Managez en transversal pour coordonner une équipe sans lien hiérarchique, 14 h, inter-entreprises, 1 participant. »
+Saisie : STRA 300, inter, 1 participant. Résumé affiché : « STRA 300 – Gestion de crise, 7 h, inter-entreprises, 1 participant. »
 
 - **Coût pédagogique** : 1 600 € HT (1 920 € TTC)
 - **Prise en charge estimée** : Montant à confirmer avec FIF PL

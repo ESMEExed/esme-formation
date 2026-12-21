@@ -50,8 +50,8 @@ Domaines externes cités (nombre de liens) : outlook.office.com (252), www.esme.
 | sous | Stratégie | 4 | 4 | ✅ |
 | sous | Soft skills | 3 | 3 | ✅ |
 | niveau | Néophyte à intermédiaire | 1 | 1 | ✅ |
-| duree | courte | 19 | 19 | ✅ |
-| duree | moyenne | 24 | 24 | ✅ |
+| duree | courte | 20 | 20 | ✅ |
+| duree | moyenne | 23 | 23 | ✅ |
 | duree | longue | 5 | 5 | ✅ |
 | modalite | présentiel | 48 | 48 | ✅ |
 | modalite | distanciel | 1 | 1 | ✅ |
