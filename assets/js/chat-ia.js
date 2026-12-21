@@ -54,24 +54,38 @@
   bouton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.5 8.5h7M8.5 11.5h4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Demander à SudrIA</span>';
 
   var lanceur = el('div', { class: 'chat-ia-lanceur' });
+  /* Onde de voix animée (barres d'égaliseur) à la place d'une icône de micro. */
+  var ONDE_VOIX = '<span class="sudria-barres" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>';
+  var ICONE_ONDE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   var boutonParler = el('button', { type: 'button', class: 'chat-ia-bouton-voix', 'aria-controls': 'chat-ia' });
-  var ICONE_MICRO = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
   var ICONE_HP = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path class="ondes" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
-  boutonParler.innerHTML = ICONE_MICRO + '<span>Parler à SudrIA</span>';
+  boutonParler.innerHTML = '<span class="sudria-lib">Parler à SudrIA</span>' +
+    '<span class="sudria-orbe" aria-hidden="true"><span class="sudria-aurore"></span><span class="sudria-anneau"></span><span class="sudria-sphere"></span><span class="sudria-onde"></span><span class="sudria-onde sudria-onde--2"></span>' + ONDE_VOIX + '</span>';
+  /* Reflet qui suit le pointeur : effet de sphère « vivante ». */
+  boutonParler.addEventListener('pointermove', function (e) {
+    var r = boutonParler.querySelector('.sudria-orbe').getBoundingClientRect();
+    var x = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2 + 60)));
+    var y = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2 + 60)));
+    boutonParler.style.setProperty('--mx', (50 + x * 22).toFixed(1) + '%');
+    boutonParler.style.setProperty('--my', (40 + y * 22).toFixed(1) + '%');
+    boutonParler.style.setProperty('--rx', (-y * 10).toFixed(1) + 'deg');
+    boutonParler.style.setProperty('--ry', (x * 10).toFixed(1) + 'deg');
+  });
+  boutonParler.addEventListener('pointerleave', function () { ['--mx', '--my', '--rx', '--ry'].forEach(function (v) { boutonParler.style.removeProperty(v); }); });
   lanceur.appendChild(bouton); lanceur.appendChild(boutonParler);
   var panneau = el('div', { id: 'chat-ia', class: 'chat-ia', role: 'dialog', 'aria-modal': 'false', 'aria-labelledby': 'chat-ia-titre', hidden: '' });
   panneau.innerHTML =
     '<div class="chat-ia-tete"><p class="chat-ia-titre" id="chat-ia-titre">SudrIA <span class="chat-ia-sous-titre">assistante ESME Executive Education</span></p>' +
-    '<div class="chat-ia-tete-actions"><button type="button" class="chat-ia-appeler">' + ICONE_MICRO + '<span>Parler</span></button><button type="button" class="chat-ia-voix" aria-pressed="false" hidden>' + ICONE_HP + '<span class="sr-only">Lire les réponses à voix haute</span></button>' +
+    '<div class="chat-ia-tete-actions"><button type="button" class="chat-ia-appeler">' + ICONE_ONDE + '<span>Parler</span></button><button type="button" class="chat-ia-voix" aria-pressed="false" hidden>' + ICONE_HP + '<span class="sr-only">Lire les réponses à voix haute</span></button>' +
     '<button type="button" class="chat-ia-fermer" aria-label="Fermer SudrIA">×</button></div></div>' +
     '<p class="chat-ia-avertissement">Vous échangez avec SudrIA, une assistante IA. Ses réponses sont indicatives et ne remplacent pas un échange avec notre équipe. Si vous souhaitez être recontacté, SudrIA peut transmettre vos coordonnées à notre équipe, avec votre accord.</p>' +
-    '<div class="chat-ia-appel" hidden><div class="chat-ia-orbe" aria-hidden="true"><span></span><span></span><span></span></div>' +
+    '<div class="chat-ia-appel" hidden><div class="chat-ia-orbe" aria-hidden="true"><span></span><span></span><span></span>' + ONDE_VOIX + '</div>' +
     '<p class="chat-ia-appel-etat" aria-live="polite"></p><p class="chat-ia-appel-texte"></p>' +
     '<div class="chat-ia-appel-actions"><button type="button" class="chat-ia-raccrocher">Raccrocher</button><button type="button" class="chat-ia-ecrire">Passer à l’écrit</button></div></div>' +
     '<div class="chat-ia-fil" role="log" aria-live="polite" aria-relevant="additions" tabindex="0" aria-label="Conversation"></div>' +
     '<form class="chat-ia-form"><label for="chat-ia-question" class="sr-only">Votre question</label>' +
     '<textarea id="chat-ia-question" rows="2" maxlength="1200" placeholder="Ex. : comment financer une formation ?" required></textarea>' +
-    '<button type="button" class="chat-ia-micro" aria-pressed="false" hidden>' + ICONE_MICRO + '<span class="sr-only">Parler avec SudrIA (conversation vocale)</span></button>' +
+    '<button type="button" class="chat-ia-micro" aria-pressed="false" hidden>' + ICONE_ONDE + '<span class="sr-only">Parler avec SudrIA (conversation vocale)</span></button>' +
     '<button type="submit" class="chat-ia-envoyer">Envoyer</button></form>' +
     '<p class="chat-ia-etat" hidden></p>' +
     '<p class="chat-ia-statut sr-only" aria-live="assertive"></p>' +
