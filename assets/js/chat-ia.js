@@ -60,20 +60,22 @@
     '<div class="chat-ia-tete"><p class="chat-ia-titre" id="chat-ia-titre">SudrIA <span class="chat-ia-sous-titre">assistant ESME Executive Education</span></p>' +
     '<div class="chat-ia-tete-actions"><button type="button" class="chat-ia-voix" aria-pressed="false" hidden>' + ICONE_HP + '<span class="sr-only">Lire les réponses à voix haute</span></button>' +
     '<button type="button" class="chat-ia-fermer" aria-label="Fermer SudrIA">×</button></div></div>' +
-    '<p class="chat-ia-avertissement">Vous échangez avec SudrIA, un assistant IA. Ses réponses sont indicatives et ne remplacent pas un échange avec notre équipe. N’indiquez pas de données personnelles.</p>' +
+    '<p class="chat-ia-avertissement">Vous échangez avec SudrIA, un assistant IA. Ses réponses sont indicatives et ne remplacent pas un échange avec notre équipe. Si vous souhaitez être recontacté, SudrIA peut transmettre vos coordonnées à notre équipe, avec votre accord.</p>' +
     '<div class="chat-ia-fil" role="log" aria-live="polite" aria-relevant="additions" tabindex="0" aria-label="Conversation"></div>' +
     '<form class="chat-ia-form"><label for="chat-ia-question" class="sr-only">Votre question</label>' +
     '<textarea id="chat-ia-question" rows="2" maxlength="1200" placeholder="Ex. : comment financer une formation ?" required></textarea>' +
-    '<button type="button" class="chat-ia-micro" aria-pressed="false" hidden>' + ICONE_MICRO + '<span class="sr-only">Poser ma question à voix haute</span></button>' +
+    '<button type="button" class="chat-ia-micro" aria-pressed="false" hidden>' + ICONE_MICRO + '<span class="sr-only">Parler avec SudrIA (conversation vocale)</span></button>' +
     '<button type="submit" class="chat-ia-envoyer">Envoyer</button></form>' +
+    '<p class="chat-ia-etat" hidden></p>' +
     '<p class="chat-ia-statut sr-only" aria-live="assertive"></p>' +
-    '<p class="chat-ia-pied"><a href="' + CONTACT + '">Écrire à un conseiller</a> · <button type="button" class="chat-ia-effacer">Effacer la conversation</button></p>';
+    '<p class="chat-ia-pied"><a href="' + CONTACT + '">Écrire à un conseiller</a> · <button type="button" class="chat-ia-effacer">Effacer la conversation</button> · <label>Langue <select class="chat-ia-langue"></select></label></p>';
 
   var fil = panneau.querySelector('.chat-ia-fil');
   var form = panneau.querySelector('form');
   var champ = panneau.querySelector('textarea');
   var envoyer = panneau.querySelector('.chat-ia-envoyer');
   var enCours = false;
+  var apresReponse = function () {}, modeVocal = function () { return false; };
 
   function bulle(role, texte, classe) {
     var b = el('div', { class: 'chat-ia-msg chat-ia-msg--' + role + (classe ? ' ' + classe : '') });
@@ -112,65 +114,108 @@
     var question = champ.value.trim();
     if (!question || enCours) return;
     enCours = true; envoyer.disabled = true; champ.value = '';
-    arreterVoix();
+    arreterLecture();
     bulle('user', question);
     historique.push({ role: 'user', content: question });
     var attente = bulle('assistant', 'Je recherche la réponse…', 'chat-ia-attente');
     fil.setAttribute('aria-busy', 'true');
 
-    fetch('/api/chat/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: historique }) })
+    fetch('/api/chat/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: historique, mode: modeVocal() ? 'voix' : 'texte' }) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, statut: r.status, d: d }; }); })
       .then(function (r) {
         attente.remove();
         if (r.ok && r.d.reponse) {
           historique.push({ role: 'assistant', content: r.d.reponse });
           bulle('assistant', r.d.reponse);
-          lire(r.d.reponse);
+          apresReponse(r.d.reponse);
         } else {
           historique.pop();
           var msg = r.statut === 503 || r.statut === 404
             ? 'SudrIA n’est pas encore disponible. Notre équipe vous répond via le formulaire de contact : ' + location.origin + CONTACT + ' ou à executive-education@esme.fr.'
             : (r.d.erreur || 'SudrIA ne répond pas pour le moment.') + ' Vous pouvez aussi nous écrire : executive-education@esme.fr.';
           bulle('assistant', msg, 'chat-ia-erreur');
+          apresReponse(null);
         }
       })
       .catch(function () {
         attente.remove(); historique.pop();
         bulle('assistant', 'La connexion a échoué. Vérifiez votre réseau ou écrivez-nous : executive-education@esme.fr.', 'chat-ia-erreur');
       })
-      .then(function () { sauver(); enCours = false; envoyer.disabled = false; fil.removeAttribute('aria-busy'); champ.focus(); });
+      .then(function () { sauver(); enCours = false; envoyer.disabled = false; fil.removeAttribute('aria-busy'); if (!modeVocal()) champ.focus(); });
   });
 
-  /* ===== Voix : dictée (reconnaissance vocale du navigateur) et lecture à voix haute ===== */
+  /* ===== Voix (gratuite) : reconnaissance et synthèse vocales du navigateur =====
+     Bouton micro = conversation mains libres : SudrIA écoute, répond à voix haute, puis réécoute. */
   var statut = panneau.querySelector('.chat-ia-statut');
+  var etat = panneau.querySelector('.chat-ia-etat');
   var btnVoix = panneau.querySelector('.chat-ia-voix');
   var btnMicro = panneau.querySelector('.chat-ia-micro');
+  var choixLangue = panneau.querySelector('.chat-ia-langue');
   var synthese = window.speechSynthesis;
-  var lectureActive = false;
+  var Reco = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var lectureActive = false, conversation = false, reco = null, ecoute = false, silences = 0, enLecture = false;
   try { lectureActive = sessionStorage.getItem(CLE + '-voix') === '1'; } catch (e) {}
 
+  var LANGUES = [['fr-FR', 'Français'], ['en-GB', 'English'], ['es-ES', 'Español'], ['de-DE', 'Deutsch'], ['it-IT', 'Italiano'], ['pt-PT', 'Português'], ['nl-NL', 'Nederlands'], ['ar-SA', 'العربية'], ['zh-CN', '中文']];
+  LANGUES.forEach(function (l) { var o = el('option', { value: l[0], lang: l[0] }, l[1]); choixLangue.appendChild(o); });
+  var langue = 'fr-FR';
+  try { langue = sessionStorage.getItem(CLE + '-langue') || ''; } catch (e) {}
+  if (!langue) langue = 'fr-FR';
+  choixLangue.value = langue;
+  choixLangue.addEventListener('change', function () {
+    langue = choixLangue.value;
+    try { sessionStorage.setItem(CLE + '-langue', langue); } catch (e) {}
+    if (reco) reco.lang = langue;
+  });
+
   function annoncer(t) { statut.textContent = ''; setTimeout(function () { statut.textContent = t; }, 50); }
-  function voixFr() {
-    var v = synthese.getVoices().filter(function (x) { return /^fr(-|_|$)/i.test(x.lang); });
-    return v.filter(function (x) { return /fr-FR/i.test(x.lang); })[0] || v[0] || null;
+  function afficherEtat(code, texte) {
+    panneau.setAttribute('data-etat', code || '');
+    etat.hidden = !code; etat.textContent = texte || '';
+  }
+  /* Choix de la voix : la plus naturelle disponible pour la langue (voix « Natural », « Online », « Google », « Premium »…). */
+  function choisirVoix(lang) {
+    var court = lang.slice(0, 2).toLowerCase();
+    var v = synthese.getVoices().filter(function (x) { return (x.lang || '').replace('_', '-').toLowerCase().indexOf(court) === 0; });
+    function score(x) {
+      var n = x.name || '', s = 0;
+      if (/natural|neural|online/i.test(n)) s += 6;
+      if (/premium|enhanced|siri/i.test(n)) s += 5;
+      if (/google/i.test(n)) s += 4;
+      if ((x.lang || '').replace('_', '-').toLowerCase() === lang.toLowerCase()) s += 2;
+      if (/denise|vivienne|eloise|amélie|amelie|audrey|marie|céline|celine|julie|léa|aurelie|sonia|libby|ava|elvira|katja|elsa|francisca|fenna|zariyah|xiaoxiao/i.test(n)) s += 1;
+      return s;
+    }
+    v.sort(function (a, b) { return score(b) - score(a); });
+    return v[0] || null;
   }
   function pourLecture(t) {
-    return t.replace(/\*\*/g, '').replace(/https?:\/\/\S+/g, 'le lien affiché')
-      .replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, 'l’adresse e-mail affichée').replace(/^\s*[-*•]\s+/gm, '');
+    return t.replace(/\*\*/g, '').replace(/https?:\/\/\S+/g, '').replace(/\s*\n\s*(?=\n|$)/g, '')
+      .replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, function (m) { return m.replace('@', ' arobase ').replace(/\./g, ' point '); })
+      .replace(/^\s*[-*•]\s+/gm, '').replace(/\s{2,}/g, ' ').trim();
   }
-  function lire(t) {
-    if (!synthese || !lectureActive) return;
+  /* Lecture par phrases : évite la coupure des longues lectures dans certains navigateurs. */
+  function lire(t, ensuite) {
+    if (!synthese || !lectureActive) { if (ensuite) ensuite(); return; }
     synthese.cancel();
-    var u = new SpeechSynthesisUtterance(pourLecture(t));
-    u.lang = 'fr-FR'; var v = voixFr(); if (v) u.voice = v;
-    u.onstart = function () { btnVoix.classList.add('parle'); };
-    u.onend = u.onerror = function () { btnVoix.classList.remove('parle'); };
-    synthese.speak(u);
+    var phrases = (pourLecture(t).match(/[^.!?…]+[.!?…]*/g) || []).map(function (p) { return p.trim(); }).filter(Boolean);
+    var voix = choisirVoix(langue), i = 0;
+    enLecture = true; btnVoix.classList.add('parle');
+    if (conversation) afficherEtat('parle', 'SudrIA vous répond…');
+    function fin() { enLecture = false; btnVoix.classList.remove('parle'); if (ensuite) ensuite(); }
+    function suivante() {
+      if (!enLecture) return;
+      if (i >= phrases.length) { fin(); return; }
+      var u = new SpeechSynthesisUtterance(phrases[i++]);
+      u.lang = langue; if (voix) u.voice = voix; u.rate = 1.02;
+      u.onend = suivante; u.onerror = function () { fin(); };
+      synthese.speak(u);
+    }
+    suivante();
   }
-  function arreterVoix() {
-    if (synthese) synthese.cancel();
-    if (reco && ecoute) reco.abort();
-  }
+  function arreterLecture() { enLecture = false; if (synthese) synthese.cancel(); btnVoix.classList.remove('parle'); }
+  function arreterVoix() { arreterLecture(); arreterConversation(); }
+
   if (synthese && window.SpeechSynthesisUtterance) {
     btnVoix.hidden = false;
     btnVoix.setAttribute('aria-pressed', String(lectureActive));
@@ -178,41 +223,74 @@
       lectureActive = !lectureActive;
       btnVoix.setAttribute('aria-pressed', String(lectureActive));
       try { sessionStorage.setItem(CLE + '-voix', lectureActive ? '1' : '0'); } catch (e) {}
-      if (!lectureActive) synthese.cancel();
+      if (!lectureActive) arreterLecture();
       annoncer(lectureActive ? 'Lecture à voix haute activée.' : 'Lecture à voix haute désactivée.');
     });
     if (synthese.onvoiceschanged !== undefined) synthese.onvoiceschanged = function () {};
+    synthese.getVoices();
   }
 
-  var Reco = window.SpeechRecognition || window.webkitSpeechRecognition;
-  var reco = null, ecoute = false, texteAvant = '';
+  function ecouter() {
+    if (!conversation || ecoute || enCours || enLecture) return;
+    champ.value = '';
+    try { reco.lang = langue; reco.start(); } catch (e) {}
+  }
+  function demarrerConversation() {
+    conversation = true; silences = 0;
+    if (synthese) { lectureActive = true; btnVoix.setAttribute('aria-pressed', 'true'); }
+    btnMicro.setAttribute('aria-pressed', 'true'); btnMicro.classList.add('ecoute');
+    panneau.classList.add('chat-ia--conversation');
+    annoncer('Conversation vocale activée. Parlez après le signal.');
+    ecouter();
+  }
+  function arreterConversation() {
+    if (!conversation) return;
+    conversation = false;
+    btnMicro.setAttribute('aria-pressed', 'false'); btnMicro.classList.remove('ecoute');
+    panneau.classList.remove('chat-ia--conversation');
+    afficherEtat('', '');
+    if (reco && ecoute) { try { reco.abort(); } catch (e) {} }
+  }
+  /* Appelé par l'envoi d'un message une fois la réponse affichée. */
+  apresReponse = function (texte) {
+    if (texte) lire(texte, function () { if (conversation) setTimeout(ecouter, 250); });
+    else if (conversation) setTimeout(ecouter, 250);
+  };
+  modeVocal = function () { return conversation; };
+
   if (Reco) {
     reco = new Reco();
-    reco.lang = 'fr-FR'; reco.interimResults = true; reco.continuous = false; reco.maxAlternatives = 1;
+    reco.lang = langue; reco.interimResults = true; reco.continuous = false; reco.maxAlternatives = 1;
     btnMicro.hidden = false;
-    reco.onstart = function () { ecoute = true; btnMicro.setAttribute('aria-pressed', 'true'); btnMicro.classList.add('ecoute'); annoncer('Je vous écoute.'); };
+    reco.onstart = function () { ecoute = true; afficherEtat('ecoute', 'Je vous écoute… parlez maintenant.'); };
     reco.onresult = function (e) {
       var t = '';
       for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
-      champ.value = (texteAvant ? texteAvant + ' ' : '') + t;
+      champ.value = t;
     };
     reco.onerror = function (e) {
-      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') annoncer('Micro non autorisé. Vous pouvez écrire votre question.');
-      else if (e.error === 'no-speech') annoncer('Je n’ai rien entendu. Réessayez ou écrivez votre question.');
-    };
-    reco.onend = function () {
-      var avait = ecoute; ecoute = false;
-      btnMicro.setAttribute('aria-pressed', 'false'); btnMicro.classList.remove('ecoute');
-      if (avait && champ.value.trim() && champ.value.trim() !== texteAvant) {
-        if (synthese && !lectureActive) { lectureActive = true; btnVoix.setAttribute('aria-pressed', 'true'); }
-        form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true }));
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed' || e.error === 'audio-capture') {
+        arreterConversation();
+        annoncer('Micro non disponible ou non autorisé. Vous pouvez écrire votre question.');
+        bulle('assistant', 'Je n’ai pas accès à votre micro. Autorisez-le dans votre navigateur, ou écrivez votre question.', 'chat-ia-erreur');
       }
     };
+    reco.onend = function () {
+      ecoute = false;
+      if (!conversation) { afficherEtat('', ''); return; }
+      if (champ.value.trim()) {
+        silences = 0;
+        afficherEtat('reflechit', 'SudrIA réfléchit…');
+        form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true }));
+      } else if (++silences >= 3) {
+        arreterConversation();
+        annoncer('Conversation vocale en pause.');
+        afficherEtat('pause', 'Conversation en pause : touchez le micro pour reprendre.');
+      } else setTimeout(ecouter, 200);
+    };
     btnMicro.addEventListener('click', function () {
-      if (ecoute) { reco.stop(); return; }
-      if (synthese) synthese.cancel();
-      texteAvant = champ.value.trim();
-      try { reco.start(); } catch (e) {}
+      if (conversation) { arreterConversation(); arreterLecture(); annoncer('Conversation vocale arrêtée.'); }
+      else { arreterLecture(); demarrerConversation(); }
     });
   }
 

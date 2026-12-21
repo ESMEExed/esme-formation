@@ -1215,3 +1215,15 @@ dialog::backdrop { background: rgba(22, 34, 89, .55); }
   .hero-reperes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
 }
 @media (prefers-reduced-motion: reduce) { .hero--v3 .hero-fond { animation: none; } }
+/* SudrIA : conversation vocale mains libres */
+.chat-ia-form, .chat-ia-pied, .chat-ia-statut { order: 1; }
+.chat-ia-etat { margin: 0; padding: .45rem 1rem; display: flex; align-items: center; gap: .55rem; font-size: .85rem; font-weight: 700; color: var(--nuit); background: #eef2fa; border-top: 1px solid var(--trait); }
+.chat-ia-etat[hidden] { display: none; }
+.chat-ia-etat::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--gris-bleu); }
+.chat-ia[data-etat="ecoute"] .chat-ia-etat::before { background: var(--framboise); animation: sudria-pouls 1s ease-in-out infinite; }
+.chat-ia[data-etat="reflechit"] .chat-ia-etat::before { background: var(--mauve); animation: sudria-pouls 1.4s ease-in-out infinite; }
+.chat-ia[data-etat="parle"] .chat-ia-etat::before { background: var(--bleu); animation: sudria-pouls .8s ease-in-out infinite; }
+@keyframes sudria-pouls { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: .55; } }
+.chat-ia--conversation .chat-ia-micro { background: var(--framboise); border-color: var(--framboise); color: #fff; }
+.chat-ia-pied label { white-space: nowrap; }
+.chat-ia-langue { font: inherit; font-size: .8rem; color: var(--texte); border: 1px solid #b7c1d8; border-radius: 6px; padding: .1rem .2rem; background: #fff; }
