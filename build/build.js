@@ -367,8 +367,10 @@ function accueil() {
     { q: 'Je suis en situation de handicap : qui contacter ?', r: `Notre référente handicap, ${O.referenteHandicap}, étudie avec vous les adaptations possibles avant votre inscription : <a href="mailto:${O.emailHandicap}">${O.emailHandicap}</a>.` },
   ];
   const corps = `
-<section class="hero hero--accueil" aria-labelledby="titre-accueil"><div class="conteneur hero-grille">
-  <div>
+<section class="hero hero--accueil hero--v3" aria-labelledby="titre-accueil">
+  <img class="hero-fond" src="${photo('formations-labo')}" srcset="${photo('formations-labo-800')} 800w, ${photo('formations-labo')} 1600w" sizes="(max-width: 900px) 100vw, 70vw" alt="" width="1600" height="900" fetchpriority="high">
+  <div class="conteneur hero-contenu">
+  <div class="hero-texte">
     <p class="surtitre">Formation continue · Groupe IONIS</p>
     <h1 id="titre-accueil">Les compétences pour piloter <em>les transformations techniques</em></h1>
     <p class="chapo">Énergie, industrie, numérique, management : des formations courtes, en inter-entreprises, en intra-entreprise ou sur-mesure, conçues par une école d’ingénieurs fondée en 1905.</p>
@@ -379,11 +381,12 @@ function accueil() {
       <a class="btn btn--contour" href="${u('vous-etes/entreprise-rh/')}">Former mes équipes</a>
     </div>
   </div>
-  <div class="hero-visuel" data-tilt>
-    <img class="photo" src="${photo('main-robot')}" srcset="${photo('main-robot-800')} 800w, ${photo('main-robot')} 1600w" sizes="(max-width: 900px) 92vw, 46vw" alt="" width="1600" height="1066">
-    <img class="atome" src="${photo('atome')}" alt="" width="800" height="800" aria-hidden="true">
-    <p class="vignette"><span><strong>${DF.formations.length}</strong> formations courtes, ${[...new Set(DF.formations.flatMap(villes))].length} villes : ${[...new Set(DF.formations.flatMap(villes))].join(', ')}</span></p>
-  </div>
+  <ul class="hero-reperes" aria-label="En bref">
+    <li><strong>${DF.formations.length}</strong><span>formations courtes</span></li>
+    <li><strong>${DF.domaines.length}</strong><span>domaines d’expertise</span></li>
+    <li><strong>${[...new Set(DF.formations.flatMap(villes))].length}</strong><span>villes : ${[...new Set(DF.formations.flatMap(villes))].join(', ')}</span></li>
+    <li><strong>1905</strong><span>une école d’ingénieurs</span></li>
+  </ul>
 </div></section>
 
 <section class="section" aria-labelledby="titre-domaines"><div class="conteneur">
