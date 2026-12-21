@@ -438,12 +438,12 @@ function accueil() {
 <section class="section section--creme" aria-labelledby="titre-qualite"><div class="conteneur">
   <p class="surtitre">Qualité et accessibilité</p><h2 id="titre-qualite">Un organisme certifié Qualiopi, attentif à chaque participant</h2>
   <div class="qualite">
-    <div class="carte carte--illustree"><img class="photo" src="${photo('qualite-validation-800')}" alt="" width="800" height="450" loading="lazy"><h3>Certification qualité Qualiopi</h3>
+    <div class="carte carte--illustree"><img class="photo" src="${photo('financement-dossier-800')}" alt="" width="800" height="450" loading="lazy"><h3>Certification qualité Qualiopi</h3>
       
       <p>La certification qualité a été délivrée au titre de la catégorie d’action suivante : <strong>${O.qualiopi.categorie}</strong>. Elle atteste de la qualité du processus de l’organisme, et non du contenu des formations.</p>
       <p>${O.qualiopi.certificatUrl ? `<a href="${esc(O.qualiopi.certificatUrl)}">Consulter le certificat</a>` : `Certificat délivré par ${esc(O.qualiopi.certificateur)} le 20 août 2026, communiqué sur demande.`}</p>
       <a href="${u('a-propos/qualite-qualiopi/')}">Notre démarche qualité</a></div>
-    <div class="carte carte--illustree"><img class="photo" src="${photo('pratique-atelier-800')}" alt="" width="800" height="450" loading="lazy"><h3>Accessibilité aux personnes en situation de handicap</h3>
+    <div class="carte carte--illustree"><img class="photo" src="${photo('poei-tutorat-800')}" alt="" width="800" height="450" loading="lazy"><h3>Accessibilité aux personnes en situation de handicap</h3>
       <p>Vous avez un besoin particulier ? Notre référente handicap étudie avec vous, avant l’inscription, les adaptations possibles : rythme, supports, accessibilité des locaux, outils.</p>
       <p><strong>${O.referenteHandicap}</strong>, référente handicap<br><a href="mailto:${O.emailHandicap}">${O.emailHandicap}</a> · <a href="tel:${O.telephoneIntl}">${O.telephone}</a></p>
       <a href="${u('a-propos/handicap/')}">En savoir plus</a></div>
