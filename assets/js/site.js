@@ -18,10 +18,22 @@
   const nav = $('.nav-principale');
   const boutonMenu = $('.bouton-menu[aria-controls]');
   const voile = $('.voile');
-  const fermerSousMenus = sauf => $$('.nav-principale button[aria-expanded]').forEach(b => {
+  const fermerSousMenus = sauf => $$('.nav-principale .nav-lien[aria-expanded]').forEach(b => {
     if (b !== sauf) { b.setAttribute('aria-expanded', 'false'); const m = document.getElementById(b.getAttribute('aria-controls')); if (m) m.hidden = true; }
   });
-  $$('.nav-principale button[aria-controls]').forEach(b => {
+  /* Menu Formations : chaque domaine déroule ses sous-domaines (clic sur la flèche, ou survol au bureau). */
+  const deplier = (b, ouvrir) => {
+    if (ouvrir) $$('.sm-deplier[aria-expanded="true"]').forEach(x => { if (x !== b) deplier(x, false); });
+    b.setAttribute('aria-expanded', String(ouvrir));
+    document.getElementById(b.getAttribute('aria-controls')).hidden = !ouvrir;
+  };
+  $$('.sm-deplier').forEach(b => {
+    const survol = () => matchMedia('(min-width: 1121px) and (hover: hover)').matches;
+    /* Souris sur bureau : le survol ouvre déjà, le clic garde ouvert. Clavier et tactile : le clic ouvre ou ferme. */
+    b.addEventListener('click', e => { e.stopPropagation(); deplier(b, e.detail > 0 && survol() ? true : b.getAttribute('aria-expanded') !== 'true'); });
+    b.closest('.sm-domaine').addEventListener('mouseenter', () => { if (survol()) deplier(b, true); });
+  });
+  $$('.nav-principale .nav-lien[aria-controls]').forEach(b => {
     b.addEventListener('click', () => {
       const ouvert = b.getAttribute('aria-expanded') === 'true';
       fermerSousMenus(b);
@@ -32,7 +44,7 @@
   document.addEventListener('click', e => { if (nav && !nav.contains(e.target)) fermerSousMenus(); });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
-    const ouvert = $('.nav-principale button[aria-expanded="true"]');
+    const ouvert = $('.nav-principale .nav-lien[aria-expanded="true"]');
     if (ouvert) { fermerSousMenus(); ouvert.focus(); }
     else if (nav && nav.classList.contains('ouvert')) basculerMenu(false);
   });
@@ -163,6 +175,7 @@
     const cartes = $$('[data-formation]');
     const compte = $('.resultats-compte');
     const vide = $('.aucun-resultat');
+    let trier = () => false;
     const appliquer = () => {
       const v = Object.fromEntries($$('select, input', zone).map(c => [c.name, normaliser(c.value)]));
       let n = 0;
@@ -182,8 +195,35 @@
       const [un, plusieurs] = (zone.dataset.unite || 'formation|formations').split('|');
       compte.textContent = n + ' ' + (n > 1 ? plusieurs : un) + ' sur ' + cartes.length;
       vide.hidden = n !== 0;
-      $$('[data-groupe-sous]').forEach(g => { g.hidden = !$$('[data-formation]', g).some(c => !c.hidden); });
+      const trie = trier();
+      $$('[data-groupe-sous]').forEach(g => { g.hidden = trie || !$$('[data-formation]', g).some(c => !c.hidden); });
     };
+    /* Tri : hors regroupement par défaut, toutes les cartes passent dans une seule grille triée. */
+    const triSel = $('[name="tri"]', zone);
+    if (triSel) {
+      const origine = cartes.map(c => [c, c.parentNode, c.nextSibling]);
+      const groupes = $$('[data-groupe-sous]');
+      const bloc = document.createElement('section');
+      bloc.className = 'liste-triee'; bloc.hidden = true; bloc.setAttribute('aria-labelledby', 'titre-liste-triee');
+      bloc.innerHTML = '<h2 class="sr-only" id="titre-liste-triee">Formations triées</h2><div class="grille grille--3"></div>';
+      const liste = bloc.lastChild;
+      (groupes[0] || cartes[0]).parentNode.insertBefore(bloc, groupes[0] || cartes[0]);
+      const num = (c, k) => c.dataset[k] === '' ? null : Number(c.dataset[k]);
+      const cmp = {
+        titre: (a, b) => a.dataset.titre.localeCompare(b.dataset.titre, 'fr'),
+        date: (a, b) => (a.dataset.date || '9999').localeCompare(b.dataset.date || '9999'),
+        'duree-asc': (a, b) => num(a, 'heures') - num(b, 'heures'),
+        'duree-desc': (a, b) => num(b, 'heures') - num(a, 'heures'),
+        'prix-asc': (a, b) => (num(a, 'prix') ?? Infinity) - (num(b, 'prix') ?? Infinity),
+        'prix-desc': (a, b) => (num(b, 'prix') ?? -1) - (num(a, 'prix') ?? -1),
+      };
+      trier = () => {
+        const t = triSel.value;
+        if (!cmp[t]) { origine.slice().reverse().forEach(([c, p, n]) => p.insertBefore(c, n && n.parentNode === p ? n : null)); bloc.hidden = true; return false; }
+        cartes.slice().sort((a, b) => cmp[t](a, b) || a.dataset.titre.localeCompare(b.dataset.titre, 'fr')).forEach(c => liste.appendChild(c));
+        bloc.hidden = false; return true;
+      };
+    }
     // Préremplissage depuis l'URL (?q=, ?domaine=, ?ville=…)
     new URLSearchParams(location.search).forEach((val, cle) => { const c = $(`[name="${cle}"]`, zone); if (c) c.value = val; });
     $$('select, input', zone).forEach(c => c.addEventListener('input', appliquer));

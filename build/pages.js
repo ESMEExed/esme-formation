@@ -7,7 +7,7 @@ const K = require('./composants');
 
 module.exports = function (X) {
   const { C, O, DF, DA, DB, TVA, AUJ, esc, tbc, u, abs, euros, MOIS, dLong, dCourt, periode, heuresTxt, joursTxt, domaine, urlDomaine, urlFiche, urlArticle,
-    prochaines, villes, nomPdf, btnRdv, ariane, ldAriane, page, indexRecherche, carteFormation, champs, finFormulaire, formulaireContact, faqHtml, ldFaq,
+    prochaines, villes, nomPdf, btnRdv, ariane, ldAriane, page, indexRecherche, carteFormation, CHAMP_TRI, champs, finFormulaire, formulaireContact, faqHtml, ldFaq,
     OPT_PROFIL, LEGAL, NAV, setPage } = X;
   const FT = 'https://www.francetravail.fr/';
   const ext = (url, texte) => `<a href="${esc(url)}" rel="noopener">${texte}</a>`;
@@ -48,6 +48,7 @@ ${faq ? `<section class="section section--creme" aria-labelledby="titre-faq-page
     return `<div class="filtres" data-filtres role="search" aria-label="Filtrer les formations">
     ${champs(prefixe, [
       { n: 'q', l: 'Mot-clé', t: 'search' },
+      CHAMP_TRI(avecDomaine ? 'par domaine' : 'par sous-domaine'),
       ...(avecDomaine ? [{ n: 'domaine', l: 'Domaine', t: 'select', o: [['', 'Tous'], ...DF.domaines.map(d => [d.id, d.nom])] }] : []),
       { n: 'sous', l: 'Sous-domaine', t: 'select', o: [['', 'Tous'], ...sous.map(s => [s, s])] },
       { n: 'niveau', l: 'Niveau', t: 'select', o: [['', 'Tous'], ...[...new Set(liste.map(f => f.niveau).filter(Boolean))].map(n => [n, n])] },

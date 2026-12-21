@@ -118,7 +118,7 @@ const nbDomaine = id => DF.formations.filter(f => f.domaine === id).length;
 /* Menus : un groupe principal titré, et à part (colonne de droite, en gras) les accès directs */
 const NAV = [
   { libelle: 'Formations', id: 'formations', groupe: 'Domaines', apartTitre: 'Accès rapide', items: [
-    ...DF.domaines.map(d => ({ libelle: d.nom, url: urlDomaine(d.id), desc: `${nbDomaine(d.id)} formation${nbDomaine(d.id) > 1 ? 's' : ''}` })),
+    ...DF.domaines.map(d => ({ libelle: d.nom, url: urlDomaine(d.id), desc: `${nbDomaine(d.id)} formation${nbDomaine(d.id) > 1 ? 's' : ''}`, domaine: d })),
     { libelle: 'Construire mon plan de compétences', url: 'plan-de-developpement-des-competences/', apart: 1 }, { libelle: 'Toutes les formations', url: 'formations/', apart: 1 }, { libelle: 'Calendrier des sessions', url: 'formations/calendrier/', apart: 1 }, { libelle: 'Catalogue PDF', url: 'formations/catalogue-pdf/', apart: 1 }] },
   { libelle: 'Recrutement', id: 'recrutement', groupe: 'Recruter avec la POEI', apartTitre: 'Comprendre', items: [
     { libelle: 'Je recrute', url: 'recrutement/#je-recrute', desc: 'Former un candidat avant de l’embaucher' }, { libelle: 'Je cherche un emploi', url: 'recrutement/#je-cherche', desc: 'Se former pour un poste qui recrute' },
@@ -141,16 +141,30 @@ const NAV = [
 ];
 const LEGAL = [['Mentions légales', 'mentions-legales/'], ['Confidentialité', 'confidentialite/'], ['Cookies', 'cookies/'], ['CGV', 'cgv/'], ['Règlement intérieur', 'reglement-interieur/'], ['Handicap', 'a-propos/handicap/'], ['Réclamations', 'reclamations/'], ['Qualité', 'a-propos/qualite-qualiopi/'], ['Accessibilité : non conforme', 'accessibilite/'], ['Plan du site', 'plan-du-site/']];
 
+/* Menu déroulant de tri des formations (catalogue et pages domaine). */
+const CHAMP_TRI = defaut => ({ n: 'tri', l: 'Trier par', t: 'select', o: [['', 'Regroupées ' + defaut], ['titre', 'Titre (A à Z)'], ['date', 'Prochaine session'], ['duree-asc', 'Durée (la plus courte)'], ['duree-desc', 'Durée (la plus longue)'], ['prix-asc', 'Tarif (croissant)'], ['prix-desc', 'Tarif (décroissant)']] });
+
 /* ---------- Gabarit ---------- */
 const btnRdv = (cls = 'btn btn--framboise', texte = 'Réserver un temps d’échange') =>
   `<a class="${cls}" href="${esc(O.rdvUrl)}" target="_blank" rel="noopener">${texte}<span class="sr-only"> (ouvre l’agenda en ligne dans un nouvel onglet)</span></a>`;
+
+/* Ancre d'un sous-domaine sur la page domaine (même calcul que les titres h2 de la page). */
+function ancreSous(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-'); }
+/* Entrée de menu ; pour un domaine de formation : lien + bouton qui déroule ses sous-domaines. */
+function itemMenu(i) {
+  const lienItem = `<a href="${u(i.url)}"><span class="sm-libelle">${i.libelle}</span>${i.desc ? `<span class="sm-desc">${i.desc}</span>` : ''}</a>`;
+  if (!i.domaine) return `<li>${lienItem}</li>`;
+  const d = i.domaine, id = 'sm-sous-' + d.id;
+  return `<li class="sm-domaine"><div class="sm-domaine-ligne">${lienItem}<button class="sm-deplier" type="button" aria-expanded="false" aria-controls="${id}"><span class="sr-only">Sous-domaines : ${esc(d.nom)}</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <ul class="sm-sous" id="${id}" hidden>${d.sous.map(s => { const nb = DF.formations.filter(f => f.domaine === d.id && f.sousDomaine === s).length; return `<li><a href="${u(urlDomaine(d.id))}#${ancreSous(s)}">${esc(s)} <span class="sm-nb">${nb}</span></a></li>`; }).join('')}</ul></li>`;
+}
 
 function entete(section) {
   const items = NAV.map(n => {
     if (!n.items) return `<li><a class="nav-lien" href="${u(n.url)}"${section === n.id ? ' aria-current="page"' : ''}>${n.libelle}</a></li>`;
     return `<li><button class="nav-lien" type="button" aria-expanded="false" aria-controls="menu-${n.id}">${n.libelle}</button>
       <div class="sous-menu${n.items.some(i => i.apart) ? '' : ' sous-menu--seul'}" id="menu-${n.id}" hidden>
-        <div class="sm-principal"><p class="sm-titre">${n.groupe}</p><ul class="sm-liste${n.items.filter(i => !i.apart).length > 4 ? ' sm-liste--2' : ''}">${n.items.filter(i => !i.apart).map(i => `<li><a href="${u(i.url)}"><span class="sm-libelle">${i.libelle}</span>${i.desc ? `<span class="sm-desc">${i.desc}</span>` : ''}</a></li>`).join('')}</ul></div>
+        <div class="sm-principal"><p class="sm-titre">${n.groupe}</p><ul class="sm-liste${n.items.filter(i => !i.apart).length > 4 ? ' sm-liste--2' : ''}">${n.items.filter(i => !i.apart).map(itemMenu).join('')}</ul></div>
         ${n.items.some(i => i.apart) ? `<div class="sm-apart"><p class="sm-titre">${n.apartTitre}</p><ul>${n.items.filter(i => i.apart).map(i => `<li><a href="${u(i.url)}">${i.libelle}</a></li>`).join('')}</ul></div>` : ''}
       </div></li>`;
   }).join('');
@@ -277,7 +291,7 @@ function carteFormation(f, niveauTitre = 3) {
   const dom = domaine(f.domaine);
   const mois = [...new Set(prochaines(f).map(s => s.debut.slice(0, 7)))].join(' ');
   const classeDuree = f.dureeHeures <= 7 ? 'courte' : f.dureeHeures <= 21 ? 'moyenne' : 'longue';
-  return `<article class="carte carte--formation" data-formation data-domaine="${f.domaine}" data-cle="${esc(f.ref + ' ' + f.titre + ' ' + f.public + ' ' + f.sousDomaine)}" data-sous="${esc(f.sousDomaine)}" data-modalites="${esc(f.modalites.join(' '))}" data-villes="${esc(villes(f).join(' '))}" data-mois="${mois}" data-duree="${classeDuree}" data-niveau="${esc(f.niveau || '')}" data-dispositifs="${f.dispositifs.join(' ')}">
+  return `<article class="carte carte--formation" data-formation data-domaine="${f.domaine}" data-cle="${esc(f.ref + ' ' + f.titre + ' ' + f.public + ' ' + f.sousDomaine)}" data-sous="${esc(f.sousDomaine)}" data-modalites="${esc(f.modalites.join(' '))}" data-villes="${esc(villes(f).join(' '))}" data-mois="${mois}" data-duree="${classeDuree}" data-niveau="${esc(f.niveau || '')}" data-dispositifs="${f.dispositifs.join(' ')}" data-titre="${esc(f.titre)}" data-heures="${f.dureeHeures || ''}" data-prix="${f.intraSeulement || f.tarifInterHT == null ? '' : f.tarifInterHT}" data-date="${p ? p.debut : ''}">
     <span class="ref">${esc(f.ref)} · ${esc(dom.nom)}</span>
     <h${niveauTitre}><a href="${u(urlFiche(f))}">${esc(f.titre)}</a></h${niveauTitre}>
     <dl class="meta-formation">
@@ -496,6 +510,7 @@ function pageDomaine(d) {
   <div class="filtres" data-filtres role="search" aria-label="Filtrer les formations ${esc(d.nom)}">
     ${champs('f', [
       { n: 'q', l: 'Mot-clé', t: 'search' },
+      CHAMP_TRI('par sous-domaine'),
       { n: 'sous', l: 'Sous-domaine', t: 'select', o: [['', 'Tous'], ...d.sous.map(s => [s, s])] },
       { n: 'modalite', l: 'Modalité', t: 'select', o: [['', 'Toutes'], ['présentiel', 'Présentiel'], ['distanciel', 'Distanciel']] },
       { n: 'ville', l: 'Ville', t: 'select', o: [['', 'Toutes'], ...toutesVilles.map(v => [v, v])] },
@@ -777,7 +792,7 @@ function pageArticle(a) {
 
 /* ---------- Génération ---------- */
 const ctx = { PHOTO_ARTICLE, PHOTO_PAGE, styleNom, photo, articleVisible, C, O, DF, DA, DB, TVA, AUJ, esc, tbc, val, u, abs, euros, MOIS, dLong, dCourt, periode, heuresTxt, joursTxt, domaine, urlDomaine, urlFiche, urlArticle, prochaines, villes, nomPdf,
-  btnRdv, encartPlan, ariane, ldAriane, page, indexRecherche, formRecherche, prixHT, carteFormation, champs, finFormulaire, formulaireContact, faqHtml, ldFaq, OPT_PROFIL, LEGAL, NAV,
+  btnRdv, encartPlan, ariane, ldAriane, page, indexRecherche, formRecherche, prixHT, carteFormation, CHAMP_TRI, champs, finFormulaire, formulaireContact, faqHtml, ldFaq, OPT_PROFIL, LEGAL, NAV,
   setPage: p => { pageCourante = p; } };
 accueil();
 const domainesAConstruire = TOUT ? DF.domaines : DF.domaines.filter(d => d.id === C.domaineEtape2);
