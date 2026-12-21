@@ -225,11 +225,29 @@
       if (/premium|enhanced|siri/i.test(n)) s += 5;
       if (/google/i.test(n)) s += 4;
       if ((x.lang || '').replace('_', '-').toLowerCase() === lang.toLowerCase()) s += 2;
-      if (/denise|vivienne|eloise|amélie|amelie|audrey|marie|céline|celine|julie|léa|aurelie|sonia|libby|ava|elvira|katja|elsa|francisca|fenna|zariyah|xiaoxiao/i.test(n)) s += 1;
+      if (/denise|vivienne|eloise|amélie|amelie|audrey|marie|céline|celine|julie|léa|aurelie|sonia|libby|ava|elvira|katja|elsa|francisca|fenna|zariyah|xiaoxiao/i.test(n)) s += 2;
+      /* SudrIA est une voix féminine ; on écarte les voix compactes et les voix « fantaisie » de macOS. */
+      if (/thomas|henri|paul|daniel|nicolas|r[ée]my|alain|claude|jacques|guy|lucien|male|homme/i.test(n)) s -= 2;
+      if (/compact|eloquence|grandma|grandpa|bad news|bahh|bells|boing|bubbles|cellos|jester|organ|superstar|trinoids|whisper|wobble|zarvox|albert|fred|junior|ralph|kathy|rocko|shelley|sandy|reed|flo/i.test(n)) s -= 8;
+      if (x.localService === false) s += 1;
       return s;
     }
     v.sort(function (a, b) { return score(b) - score(a); });
     return v[0] || null;
+  }
+  /* Prononciation : sigles épelés, abréviations développées, nom de l'assistante lu comme un mot. */
+  var PRONONCIATION = [
+    [/([A-Za-zÀ-ÿ])\s*\/\s*(?=[A-Za-zÀ-ÿ])/g, '$1 ou '], 
+    [/\bSudrIA\b/g, 'Sudria'], [/\bOPCO\b/g, 'Opco'], [/\bCPF\b/g, 'C.P.F.'], [/\bPOEI\b/g, 'P.O.E.I.'], [/\bFNE\b/g, 'F.N.E.'],
+    [/\bIA\b/g, 'I.A.'], [/\bRH\b/g, 'R.H.'], [/\bPME\b/g, 'P.M.E.'], [/\bTPE\b/g, 'T.P.E.'], [/\bETI\b/g, 'E.T.I.'],
+    [/\bHT\b/g, 'hors taxes'], [/\bTTC\b/g, 'toutes taxes comprises'], [/\bintra\b/gi, 'intra'], [/\binter\b/gi, 'inter'],
+    [/(\d)\s?h\b/g, '$1 heures'], [/(\d)\s?€/g, '$1 euros'], [/\bn°\s?/gi, 'numéro '], [/\bex\.\s/gi, 'par exemple '],
+    [/\s[–—]\s/g, ', ']
+  ];
+  function prononcer(p) {
+    if (!/^fr/i.test(langue)) return p.replace(/\bSudrIA\b/g, 'Sudria');
+    PRONONCIATION.forEach(function (r) { p = p.replace(r[0], r[1]); });
+    return p;
   }
   function pourLecture(t) {
     return t.replace(/\*\*/g, '').replace(/https?:\/\/\S+/g, '').replace(/\s*\n\s*(?=\n|$)/g, '')
@@ -242,6 +260,7 @@
     synthese.cancel();
     var phrases = (pourLecture(t).match(/[^.!?…]+[.!?…]*/g) || []).map(function (p) { return p.trim(); }).filter(Boolean);
     var voix = choisirVoix(langue), i = 0;
+    var naturelle = voix && /natural|neural|online|premium|enhanced|siri|google/i.test(voix.name || '');
     enLecture = true; btnVoix.classList.add('parle');
     if (conversation) afficherEtat('parle', 'SudrIA vous répond…');
     function fin() { enLecture = false; btnVoix.classList.remove('parle'); if (ensuite) ensuite(); }
@@ -249,9 +268,13 @@
       if (!enLecture) return;
       if (i >= phrases.length) { fin(); return; }
       if (conversation) appelTexte.textContent = phrases[i];
-      var u = new SpeechSynthesisUtterance(phrases[i++]);
-      u.lang = langue; if (voix) u.voice = voix; u.rate = 1.02;
-      u.onend = suivante; u.onerror = function () { fin(); };
+      var phrase = phrases[i++];
+      var u = new SpeechSynthesisUtterance(prononcer(phrase));
+      /* Débit posé ; les voix de base, plus métalliques, gagnent à être un peu ralenties. */
+      u.lang = langue; if (voix) u.voice = voix; u.rate = naturelle ? 0.98 : 0.93; u.pitch = 1.03;
+      /* Courte respiration entre les phrases, un peu plus longue après une question. */
+      u.onend = function () { setTimeout(suivante, /[?]$/.test(phrase) ? 320 : 200); };
+      u.onerror = function () { fin(); };
       synthese.speak(u);
     }
     suivante();
