@@ -152,7 +152,7 @@ function pied() {
     <div><h2>Formations</h2><ul>${DF.domaines.map(d => `<li><a href="${u(urlDomaine(d.id))}">${d.nom}</a></li>`).join('')}<li><a href="${u('formations/calendrier/')}">Calendrier des sessions</a></li></ul></div>
     <div><h2>Accompagnement</h2><ul><li><a href="${u('financement/simulateur/')}">Simuler mon financement</a></li><li><a href="${u('dispositifs/comparateur/')}">Choisir un dispositif</a></li><li><a href="${u('recrutement/')}">Recrutement</a></li><li><a href="${u('contact/')}">Contact</a></li><li>${btnRdv('', 'Réserver un temps d’échange')}</li></ul></div>
     <div><h2>Qualité</h2>
-      ${q.logo && q.certificatUrl ? `<a href="${esc(q.certificatUrl)}"><img src="${u(q.logo)}" alt="Qualiopi, processus certifié, République française"></a>` : ''}
+      ${q.logo ? (q.certificatUrl ? `<a href="${esc(q.certificatUrl)}">` : `<a href="${u('a-propos/qualite-qualiopi/')}">`) + `<img class="logo-qualiopi" src="${u(q.logo)}" alt="Qualiopi, processus certifié, République française" width="190" height="101" loading="lazy"></a>` : ''}
       <p>La certification qualité a été délivrée au titre de la catégorie d’action suivante : <strong>${q.categorie}</strong>.</p>
       <p>Référente handicap : ${O.referenteHandicap}, <a href="mailto:${O.emailHandicap}">${O.emailHandicap}</a></p>
     </div>

@@ -8,7 +8,8 @@ module.exports = function (X, Y, Z) {
   const { simple, cta, btn, lien, ext, ctaStandard } = Y;
   const q = O.qualiopi;
   const MODELE = C.preview ? '<p class="encadre" role="note"><strong>Modèle à valider :</strong> ce texte est une base de travail. Il doit être relu et validé par le service juridique avant publication.</p>' : '';
-  const logoQualiopi = q.logo && q.certificatUrl ? `<a href="${esc(q.certificatUrl)}"><img src="${u(q.logo)}" alt="Qualiopi, processus certifié, République française : consulter le certificat" width="200"></a>` : '';
+  const imgQ = q.logo ? `<img class="logo-qualiopi" src="${u(q.logo)}" alt="Qualiopi, processus certifié, République française${q.certificatUrl ? ' : consulter le certificat' : ''}" width="300" height="160">` : '';
+  const logoQualiopi = q.certificatUrl && imgQ ? `<a href="${esc(q.certificatUrl)}">${imgQ}</a>` : imgQ;
   const certifTexte = `La certification qualité a été délivrée au titre de la catégorie d’action suivante : <strong>${q.categorie}</strong>.${q.certificateur ? ` Organisme certificateur : ${esc(q.certificateur)}${q.dateDelivrance ? `, certificat délivré le ${dLong(q.dateDelivrance)}` : ''}.` : ''}`;
 
   /* ===================== À PROPOS ===================== */
@@ -78,7 +79,7 @@ module.exports = function (X, Y, Z) {
     section: 'apropos', ar: arAP('qualite-qualiopi', 'Qualité et Qualiopi'),
     corps: () => `
   <div class="grille grille--2" style="align-items:center">${logoQualiopi}<p>${certifTexte}</p></div>
-  <p>${q.certificatUrl ? ext(q.certificatUrl, 'Consulter le certificat') + (q.numero ? ` · Numéro : ${esc(q.numero)}` : '') + (q.validite ? ` · Validité : ${esc(q.validite)}` : '') : `Le certificat (numéro et date de validité) est communiqué sur simple demande à ${O.email}. Voir aussi la ${ext(q.pageQualite, 'page qualité sur esme.fr')}.`}</p>
+  <p>${q.certificatUrl ? ext(q.certificatUrl, 'Consulter le certificat') + (q.numero ? ` · Numéro : ${esc(q.numero)}` : '') + (q.validite ? ` · Validité : ${esc(q.validite)}` : '') : `${q.numero ? `Certificat n° ${esc(q.numero)}` : 'Certificat'}${q.validite ? `, valable ${esc(q.validite)}` : ''}${q.numero || q.validite ? ', sous réserve des audits de surveillance' : ''}. Il est communiqué sur simple demande à ${O.email}.`}</p>
   <h2>Ce que la certification garantit</h2>
   <p>Qualiopi est la marque de certification qualité des organismes qui réalisent des actions concourant au développement des compétences. Elle s’appuie sur le référentiel national qualité et ses indicateurs : information du public, conception des prestations, adaptation aux publics, moyens pédagogiques, qualification des intervenants, inscription dans l’environnement professionnel, recueil des appréciations et amélioration continue.</p>
   <h2>Une information claire avant l’inscription</h2>

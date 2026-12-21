@@ -3,7 +3,7 @@
 14 cas saisis dans le navigateur, comme un visiteur (page /financement/simulateur/). Aucun barème OPCO 2027 n’étant publié, aucun montant de prise en charge n’est calculé : c’est le comportement attendu.
 
 Contrôles sur chaque cas : résultat affiché sans coordonnées demandées, mention légale complète, CPF / PTP / VAE jamais proposés et expliqués, aucun mot interdit, aucun montant non vérifié.
-Résultat : 14/14 cas conformes. Erreurs JavaScript : 0. Parcours en 4 écrans (profil, situation, formation, résultat) ; le test automatique met 0.4 s par cas.
+Résultat : 14/14 cas conformes. Erreurs JavaScript : 0. Parcours en 4 écrans (profil, situation, formation, résultat) ; le test automatique met 0.3 s par cas.
 
 
 ## ✅ Entreprise < 11 salariés, OPCO non connu, IA 200 × 1

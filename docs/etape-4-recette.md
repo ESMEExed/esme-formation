@@ -20,11 +20,11 @@ Générée le 2026-12-21 par `node build/recette.js` sur 110 pages. Contrôles e
 
 ## 2. Liens internes, ancres et ressources
 
-- ✅ 10571 liens et ressources internes vérifiés sur 110 pages : 0 cassé(s)
+- ✅ 10792 liens et ressources internes vérifiés sur 110 pages : 0 cassé(s)
 - ✅ Ancres (#…) : 0 cible(s) introuvable(s)
 - ✅ Sitemap : 99 URL ; 11 pages volontairement exclues (404 et articles en brouillon) ; 0 page indexable absente 
 
-Domaines externes cités (nombre de liens) : outlook.office.com (361), www.esme.fr (118), executive-education.esme.fr (110), code.travail.gouv.fr (27), www.francetravail.fr (11), www.legifrance.gouv.fr (10), www.akto.fr (7), www.fafcea.com (3), www.opco2i.fr (3), www.constructys.fr (3), www.francecompetences.fr (3), www.afdas.com (2), www.opco-atlas.fr (2), www.ocapiat.fr (2), www.opcoep.fr (2), www.opcomobilites.fr (2), www.opco-sante.fr (2), www.uniformation.fr (2), www.lopcommerce.com (2), travail-emploi.gouv.fr (2), eur-lex.europa.eu (2), www.ademe.fr (2), www.fifpl.fr (1), www.agefice.fr (1), www.fafpm.org (1), www.vivea.fr (1), www.moncompteformation.gouv.fr (1), cyber.gouv.fr (1), digital-strategy.ec.europa.eu (1), www.cnil.fr (1), www.economie.gouv.fr (1), www.ecologie.gouv.fr (1), www.rte-france.com (1)
+Domaines externes cités (nombre de liens) : outlook.office.com (361), www.esme.fr (117), executive-education.esme.fr (110), code.travail.gouv.fr (27), www.francetravail.fr (11), www.legifrance.gouv.fr (10), www.akto.fr (7), www.fafcea.com (3), www.opco2i.fr (3), www.constructys.fr (3), www.francecompetences.fr (3), www.afdas.com (2), www.opco-atlas.fr (2), www.ocapiat.fr (2), www.opcoep.fr (2), www.opcomobilites.fr (2), www.opco-sante.fr (2), www.uniformation.fr (2), www.lopcommerce.com (2), travail-emploi.gouv.fr (2), eur-lex.europa.eu (2), www.ademe.fr (2), www.fifpl.fr (1), www.agefice.fr (1), www.fafpm.org (1), www.vivea.fr (1), www.moncompteformation.gouv.fr (1), cyber.gouv.fr (1), digital-strategy.ec.europa.eu (1), www.cnil.fr (1), www.economie.gouv.fr (1), www.ecologie.gouv.fr (1), www.rte-france.com (1)
 
 ## 3. Filtres du catalogue (/formations/)
 
