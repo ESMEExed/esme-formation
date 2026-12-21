@@ -53,14 +53,21 @@
   var bouton = el('button', { type: 'button', class: 'chat-ia-bouton', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', 'aria-controls': 'chat-ia' });
   bouton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.5 8.5h7M8.5 11.5h4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Demander à SudrIA</span>';
 
+  var lanceur = el('div', { class: 'chat-ia-lanceur' });
+  var boutonParler = el('button', { type: 'button', class: 'chat-ia-bouton-voix', 'aria-controls': 'chat-ia' });
   var ICONE_MICRO = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
   var ICONE_HP = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path class="ondes" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
+  boutonParler.innerHTML = ICONE_MICRO + '<span>Parler à SudrIA</span>';
+  lanceur.appendChild(bouton); lanceur.appendChild(boutonParler);
   var panneau = el('div', { id: 'chat-ia', class: 'chat-ia', role: 'dialog', 'aria-modal': 'false', 'aria-labelledby': 'chat-ia-titre', hidden: '' });
   panneau.innerHTML =
     '<div class="chat-ia-tete"><p class="chat-ia-titre" id="chat-ia-titre">SudrIA <span class="chat-ia-sous-titre">assistante ESME Executive Education</span></p>' +
-    '<div class="chat-ia-tete-actions"><button type="button" class="chat-ia-voix" aria-pressed="false" hidden>' + ICONE_HP + '<span class="sr-only">Lire les réponses à voix haute</span></button>' +
+    '<div class="chat-ia-tete-actions"><button type="button" class="chat-ia-appeler">' + ICONE_MICRO + '<span>Parler</span></button><button type="button" class="chat-ia-voix" aria-pressed="false" hidden>' + ICONE_HP + '<span class="sr-only">Lire les réponses à voix haute</span></button>' +
     '<button type="button" class="chat-ia-fermer" aria-label="Fermer SudrIA">×</button></div></div>' +
     '<p class="chat-ia-avertissement">Vous échangez avec SudrIA, une assistante IA. Ses réponses sont indicatives et ne remplacent pas un échange avec notre équipe. Si vous souhaitez être recontacté, SudrIA peut transmettre vos coordonnées à notre équipe, avec votre accord.</p>' +
+    '<div class="chat-ia-appel" hidden><div class="chat-ia-orbe" aria-hidden="true"><span></span><span></span><span></span></div>' +
+    '<p class="chat-ia-appel-etat" aria-live="polite"></p><p class="chat-ia-appel-texte"></p>' +
+    '<div class="chat-ia-appel-actions"><button type="button" class="chat-ia-raccrocher">Raccrocher</button><button type="button" class="chat-ia-ecrire">Passer à l’écrit</button></div></div>' +
     '<div class="chat-ia-fil" role="log" aria-live="polite" aria-relevant="additions" tabindex="0" aria-label="Conversation"></div>' +
     '<form class="chat-ia-form"><label for="chat-ia-question" class="sr-only">Votre question</label>' +
     '<textarea id="chat-ia-question" rows="2" maxlength="1200" placeholder="Ex. : comment financer une formation ?" required></textarea>' +
@@ -95,7 +102,7 @@
   function ouvrir() {
     if (!fil.childNodes.length) accueil();
     panneau.hidden = false; bouton.setAttribute('aria-expanded', 'true'); document.body.classList.add('chat-ia-ouvert');
-    champ.focus();
+    if (!panneau.classList.contains('chat-ia--appel')) champ.focus();
   }
   function fermer() {
     arreterVoix();
@@ -151,6 +158,10 @@
   var btnVoix = panneau.querySelector('.chat-ia-voix');
   var btnMicro = panneau.querySelector('.chat-ia-micro');
   var choixLangue = panneau.querySelector('.chat-ia-langue');
+  var vueAppel = panneau.querySelector('.chat-ia-appel');
+  var appelEtat = panneau.querySelector('.chat-ia-appel-etat');
+  var appelTexte = panneau.querySelector('.chat-ia-appel-texte');
+  var btnAppeler = panneau.querySelector('.chat-ia-appeler');
   var synthese = window.speechSynthesis;
   var Reco = window.SpeechRecognition || window.webkitSpeechRecognition;
   var lectureActive = false, conversation = false, reco = null, ecoute = false, silences = 0, enLecture = false;
@@ -172,6 +183,7 @@
   function afficherEtat(code, texte) {
     panneau.setAttribute('data-etat', code || '');
     etat.hidden = !code; etat.textContent = texte || '';
+    if (code && appelEtat) appelEtat.textContent = texte || '';
   }
   /* Choix de la voix : la plus naturelle disponible pour la langue (voix « Natural », « Online », « Google », « Premium »…). */
   function choisirVoix(lang) {
@@ -206,6 +218,7 @@
     function suivante() {
       if (!enLecture) return;
       if (i >= phrases.length) { fin(); return; }
+      if (conversation) appelTexte.textContent = phrases[i];
       var u = new SpeechSynthesisUtterance(phrases[i++]);
       u.lang = langue; if (voix) u.voice = voix; u.rate = 1.02;
       u.onend = suivante; u.onerror = function () { fin(); };
@@ -235,22 +248,46 @@
     champ.value = '';
     try { reco.lang = langue; reco.start(); } catch (e) {}
   }
+  function montrerAppel(oui) {
+    vueAppel.hidden = !oui;
+    panneau.classList.toggle('chat-ia--appel', oui);
+    btnAppeler.setAttribute('aria-pressed', String(oui));
+  }
   function demarrerConversation() {
+    arreterLecture();
+    montrerAppel(true);
+    panneau.querySelector('.chat-ia-raccrocher').focus();
+    if (!Reco) {
+      afficherEtat('indisponible', 'Conversation vocale indisponible');
+      appelEtat.textContent = 'La conversation vocale n’est pas disponible sur ce navigateur.';
+      appelTexte.textContent = 'Utilisez Chrome, Edge ou Safari, ou écrivez votre question.';
+      return;
+    }
     conversation = true; silences = 0;
     if (synthese) { lectureActive = true; btnVoix.setAttribute('aria-pressed', 'true'); }
     btnMicro.setAttribute('aria-pressed', 'true'); btnMicro.classList.add('ecoute');
     panneau.classList.add('chat-ia--conversation');
-    annoncer('Conversation vocale activée. Parlez après le signal.');
-    ecouter();
+    appelTexte.textContent = '';
+    /* Salutation prononcée tout de suite (le clic autorise la voix, notamment sur iPhone), puis écoute. */
+    var salut = /^en/.test(langue) ? (historique.length ? 'I am listening.' : 'Hello, I am SudrIA, the ESME Executive Education assistant. How can I help you?')
+      : (historique.length ? 'Je vous écoute.' : 'Bonjour, je suis SudrIA, l’assistante d’ESME Executive Education. Que puis-je faire pour vous ?');
+    if (synthese && window.SpeechSynthesisUtterance) lire(salut, function () { if (conversation) setTimeout(ecouter, 200); });
+    else { afficherEtat('ecoute', 'Je vous écoute… parlez maintenant.'); ecouter(); }
   }
   function arreterConversation() {
-    if (!conversation) return;
+    montrerAppel(false);
+    if (!conversation) { afficherEtat('', ''); return; }
     conversation = false;
     btnMicro.setAttribute('aria-pressed', 'false'); btnMicro.classList.remove('ecoute');
     panneau.classList.remove('chat-ia--conversation');
     afficherEtat('', '');
     if (reco && ecoute) { try { reco.abort(); } catch (e) {} }
   }
+  function raccrocher() { arreterLecture(); arreterConversation(); annoncer('Conversation vocale terminée.'); champ.focus(); }
+  panneau.querySelector('.chat-ia-raccrocher').addEventListener('click', raccrocher);
+  panneau.querySelector('.chat-ia-ecrire').addEventListener('click', raccrocher);
+  btnAppeler.addEventListener('click', function () { if (panneau.classList.contains('chat-ia--appel')) raccrocher(); else demarrerConversation(); });
+  boutonParler.addEventListener('click', function () { ouvrir(); demarrerConversation(); });
   /* Appelé par l'envoi d'un message une fois la réponse affichée. */
   apresReponse = function (texte) {
     if (texte) lire(texte, function () { if (conversation) setTimeout(ecouter, 250); });
@@ -267,6 +304,7 @@
       var t = '';
       for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
       champ.value = t;
+      appelTexte.textContent = '« ' + t + ' »';
     };
     reco.onerror = function (e) {
       if (e.error === 'not-allowed' || e.error === 'service-not-allowed' || e.error === 'audio-capture') {
@@ -285,15 +323,16 @@
       } else if (++silences >= 3) {
         arreterConversation();
         annoncer('Conversation vocale en pause.');
-        afficherEtat('pause', 'Conversation en pause : touchez le micro pour reprendre.');
+        afficherEtat('pause', 'Conversation en pause : touchez « Parler » pour reprendre.');
+        appelEtat.textContent = 'Je ne vous entends plus. La conversation est en pause.';
       } else setTimeout(ecouter, 200);
     };
     btnMicro.addEventListener('click', function () {
-      if (conversation) { arreterConversation(); arreterLecture(); annoncer('Conversation vocale arrêtée.'); }
-      else { arreterLecture(); demarrerConversation(); }
+      if (conversation) raccrocher();
+      else demarrerConversation();
     });
   }
 
-  document.body.appendChild(bouton);
+  document.body.appendChild(lanceur);
   document.body.appendChild(panneau);
 })();
