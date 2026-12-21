@@ -21,18 +21,6 @@
   const fermerSousMenus = sauf => $$('.nav-principale .nav-lien[aria-expanded]').forEach(b => {
     if (b !== sauf) { b.setAttribute('aria-expanded', 'false'); const m = document.getElementById(b.getAttribute('aria-controls')); if (m) m.hidden = true; }
   });
-  /* Menu Formations : chaque domaine déroule ses sous-domaines (clic sur la flèche, ou survol au bureau). */
-  const deplier = (b, ouvrir) => {
-    if (ouvrir) $$('.sm-deplier[aria-expanded="true"]').forEach(x => { if (x !== b) deplier(x, false); });
-    b.setAttribute('aria-expanded', String(ouvrir));
-    document.getElementById(b.getAttribute('aria-controls')).hidden = !ouvrir;
-  };
-  $$('.sm-deplier').forEach(b => {
-    const survol = () => matchMedia('(min-width: 1121px) and (hover: hover)').matches;
-    /* Souris sur bureau : le survol ouvre déjà, le clic garde ouvert. Clavier et tactile : le clic ouvre ou ferme. */
-    b.addEventListener('click', e => { e.stopPropagation(); deplier(b, e.detail > 0 && survol() ? true : b.getAttribute('aria-expanded') !== 'true'); });
-    b.closest('.sm-domaine').addEventListener('mouseenter', () => { if (survol()) deplier(b, true); });
-  });
   $$('.nav-principale .nav-lien[aria-controls]').forEach(b => {
     b.addEventListener('click', () => {
       const ouvert = b.getAttribute('aria-expanded') === 'true';

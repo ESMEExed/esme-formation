@@ -150,13 +150,12 @@ const btnRdv = (cls = 'btn btn--framboise', texte = 'Réserver un temps d’éch
 
 /* Ancre d'un sous-domaine sur la page domaine (même calcul que les titres h2 de la page). */
 function ancreSous(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-'); }
-/* Entrée de menu ; pour un domaine de formation : lien + bouton qui déroule ses sous-domaines. */
+/* Entrée de menu ; pour un domaine de formation : le domaine en titre, ses sous-domaines toujours visibles dessous. */
 function itemMenu(i) {
-  const lienItem = `<a href="${u(i.url)}"><span class="sm-libelle">${i.libelle}</span>${i.desc ? `<span class="sm-desc">${i.desc}</span>` : ''}</a>`;
-  if (!i.domaine) return `<li>${lienItem}</li>`;
-  const d = i.domaine, id = 'sm-sous-' + d.id;
-  return `<li class="sm-domaine"><div class="sm-domaine-ligne">${lienItem}<button class="sm-deplier" type="button" aria-expanded="false" aria-controls="${id}"><span class="sr-only">Sous-domaines : ${esc(d.nom)}</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-    <ul class="sm-sous" id="${id}" hidden>${d.sous.map(s => { const nb = DF.formations.filter(f => f.domaine === d.id && f.sousDomaine === s).length; return `<li><a href="${u(urlDomaine(d.id))}#${ancreSous(s)}">${esc(s)} <span class="sm-nb">${nb}</span></a></li>`; }).join('')}</ul></li>`;
+  if (!i.domaine) return `<li><a href="${u(i.url)}"><span class="sm-libelle">${i.libelle}</span>${i.desc ? `<span class="sm-desc">${i.desc}</span>` : ''}</a></li>`;
+  const d = i.domaine;
+  return `<li class="sm-domaine"><a class="sm-domaine-lien" href="${u(i.url)}"><span class="sm-libelle">${i.libelle}</span><span class="sm-desc">${i.desc}</span></a>
+    <ul class="sm-sous" aria-label="Sous-domaines : ${esc(d.nom)}">${d.sous.map(s => { const nb = DF.formations.filter(f => f.domaine === d.id && f.sousDomaine === s).length; return `<li><a href="${u(urlDomaine(d.id))}#${ancreSous(s)}">${esc(s)} <span class="sm-nb">${nb}</span></a></li>`; }).join('')}</ul></li>`;
 }
 
 function entete(section) {
