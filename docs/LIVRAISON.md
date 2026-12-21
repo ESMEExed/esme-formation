@@ -144,3 +144,5 @@ Mise à jour (21/12/2026) : la photo de l'arche devient deux techniciens sur un 
 ## 16. Haut de l'accueil en pleine largeur (21/12/2026)
 
 Remplace l'arche (section 15), à la demande de la cliente, sur le modèle de la maquette C. Les éléments déjà validés sont conservés : surtitre, titre avec la brillance rose animée, phrase, deux boutons, photo des deux techniciens sur banc d'essai (`pratique-atelier`), points sur le fond. La photo occupe maintenant toute la largeur, en duotone nuit, violet et prune, plus sombre à gauche pour la lecture. À droite, des rayures roses fines, un grand cercle rose et un point framboise. Les boutons de ce bloc sont arrondis, sans flèche. Sur téléphone, le cercle passe en bas à droite. Classe `hero--plein` dans `assets/css/site.css`.
+
+Mise à jour (21/12/2026) : la photo du haut de l'accueil devient une formatrice qui anime devant un groupe (`leadership-groupe`, choisie par la cliente parmi six propositions plus « formation »), même mise en forme.

@@ -1195,7 +1195,7 @@ dialog::backdrop { background: rgba(22, 34, 89, .55); }
   -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 45%); mask-image: linear-gradient(90deg, #000 0%, transparent 45%); }
 .hero--plein::after { display: none; }
 .hero-plein-fond { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
-.hero-plein-fond img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 40%; filter: grayscale(1) contrast(1.1) brightness(1.05); display: block; }
+.hero-plein-fond img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 12%; filter: grayscale(1) contrast(1.1) brightness(1.05); display: block; }
 .hero-plein-fond::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, var(--nuit-profond) 0%, var(--nuit) 35%, var(--violet) 70%, var(--prune) 100%); mix-blend-mode: multiply; opacity: .95; }
 .hero-plein-fond::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(135deg, rgba(23, 66, 144, 0), rgba(235, 99, 160, .25)); mix-blend-mode: screen; }
 .hero-plein-bande { position: absolute; right: 0; top: 0; bottom: 0; width: 38%; z-index: 0; background: repeating-linear-gradient(115deg, transparent 0 26px, rgba(244, 171, 191, .12) 26px 28px); pointer-events: none; }
