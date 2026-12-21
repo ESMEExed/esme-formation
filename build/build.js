@@ -156,9 +156,6 @@ function entete(section) {
   }).join('');
   return `<a class="lien-evitement" href="#contenu">Aller au contenu</a>
 ${C.preview ? `<div class="bandeau-preview" role="note"><strong>Version de travail, non publiée.</strong> Les formulations neutres sont listées dans docs/formulations-neutres.md.</div>` : ''}
-<div class="barre-outils"><div class="conteneur">
-  <ul><li><a href="tel:${O.telephoneIntl}">${O.telephone}</a></li><li><a href="${u('financement/simulateur/')}">Simuler mon financement</a></li><li>${btnRdv('rdv', 'Réserver un temps d’échange')}</li></ul>
-</div></div>
 <header class="entete">
   <div class="conteneur entete-haut">
     <a class="logo" href="${u('')}"><img src="${u('assets/img/logo-blanc.svg')}" alt="ESME Executive Education, retour à l’accueil" width="104" height="142"></a>
@@ -380,6 +377,8 @@ function accueil() {
     <div class="groupe-btn">
       <a class="btn btn--blanc" href="${u('formations/')}">Voir les formations</a>
       <a class="btn btn--contour-blanc" href="${u('vous-etes/entreprise-rh/')}">Former mes équipes</a>
+      <a class="btn btn--contour-blanc" href="${u('financement/simulateur/')}">Simuler un financement</a>
+      ${btnRdv('btn btn--contour-blanc')}
     </div>
   </div>
 </section>
