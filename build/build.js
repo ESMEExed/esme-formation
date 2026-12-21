@@ -380,7 +380,7 @@ function accueil() {
   </div>
   <div class="hero-arche" aria-hidden="true">
     <span class="hero-arche-anneau"></span><span class="hero-arche-cercle"></span>
-    <div class="hero-arche-photo"><img src="${photo('expertise-robotique')}" srcset="${photo('expertise-robotique-800')} 800w, ${photo('expertise-robotique')} 1024w" sizes="(max-width: 900px) 90vw, 460px" alt="" width="1024" height="576" fetchpriority="high"></div>
+    <div class="hero-arche-photo"><img src="${photo('pratique-atelier')}" srcset="${photo('pratique-atelier-800')} 800w, ${photo('pratique-atelier')} 1600w" sizes="(max-width: 900px) 90vw, 460px" alt="" width="1600" height="1067" fetchpriority="high"></div>
     <p class="hero-arche-badge"><strong>${DF.formations.length}</strong>formations · ${[...new Set(DF.formations.flatMap(villes))].join(', ')}</p>
   </div>
 </div></section>

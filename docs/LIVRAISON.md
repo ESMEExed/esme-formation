@@ -138,3 +138,5 @@ Remplace la version précédente (section 14), sur maquette validée par la clie
 - « les transformations techniques » a la brillance animée d'origine, en rose (#F4ABBF), blanc et framboise. Elle est coupée si l'utilisateur demande moins d'animations.
 
 Sur téléphone, l'arche passe sous le texte. Classe `hero--arche` dans `assets/css/site.css`.
+
+Mise à jour (21/12/2026) : la photo de l'arche devient deux techniciens sur un banc d'essai (`pratique-atelier`, choisie par la cliente parmi six propositions), toujours avec le filtre bleu, violet et framboise. Le fond bleu nuit reçoit une grille de petits points discrets autour de l'arche et quelques points roses et framboise. Sur téléphone, la grille reste autour de l'arche et les points isolés sont retirés pour ne pas gêner la lecture.
