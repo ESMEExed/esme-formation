@@ -57,10 +57,10 @@
   var ICONE_HP = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path class="ondes" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
   var panneau = el('div', { id: 'chat-ia', class: 'chat-ia', role: 'dialog', 'aria-modal': 'false', 'aria-labelledby': 'chat-ia-titre', hidden: '' });
   panneau.innerHTML =
-    '<div class="chat-ia-tete"><p class="chat-ia-titre" id="chat-ia-titre">SudrIA <span class="chat-ia-sous-titre">assistant ESME Executive Education</span></p>' +
+    '<div class="chat-ia-tete"><p class="chat-ia-titre" id="chat-ia-titre">SudrIA <span class="chat-ia-sous-titre">assistante ESME Executive Education</span></p>' +
     '<div class="chat-ia-tete-actions"><button type="button" class="chat-ia-voix" aria-pressed="false" hidden>' + ICONE_HP + '<span class="sr-only">Lire les réponses à voix haute</span></button>' +
     '<button type="button" class="chat-ia-fermer" aria-label="Fermer SudrIA">×</button></div></div>' +
-    '<p class="chat-ia-avertissement">Vous échangez avec SudrIA, un assistant IA. Ses réponses sont indicatives et ne remplacent pas un échange avec notre équipe. Si vous souhaitez être recontacté, SudrIA peut transmettre vos coordonnées à notre équipe, avec votre accord.</p>' +
+    '<p class="chat-ia-avertissement">Vous échangez avec SudrIA, une assistante IA. Ses réponses sont indicatives et ne remplacent pas un échange avec notre équipe. Si vous souhaitez être recontacté, SudrIA peut transmettre vos coordonnées à notre équipe, avec votre accord.</p>' +
     '<div class="chat-ia-fil" role="log" aria-live="polite" aria-relevant="additions" tabindex="0" aria-label="Conversation"></div>' +
     '<form class="chat-ia-form"><label for="chat-ia-question" class="sr-only">Votre question</label>' +
     '<textarea id="chat-ia-question" rows="2" maxlength="1200" placeholder="Ex. : comment financer une formation ?" required></textarea>' +
@@ -87,7 +87,7 @@
   }
   function accueil() {
     fil.innerHTML = '';
-    bulle('assistant', 'Bonjour, je suis SudrIA, l’assistant d’ESME Executive Education. Je peux vous renseigner sur nos formations, les modalités d’inscription, le financement ou l’accessibilité. Quelle est votre question ?');
+    bulle('assistant', 'Bonjour, je suis SudrIA, l’assistante d’ESME Executive Education. Je peux vous renseigner sur nos formations, les modalités d’inscription, le financement ou l’accessibilité. Quelle est votre question ?');
     historique.forEach(function (m) { bulle(m.role, m.content); });
   }
   function sauver() { try { sessionStorage.setItem(CLE, JSON.stringify(historique.slice(-12))); } catch (e) {} }
