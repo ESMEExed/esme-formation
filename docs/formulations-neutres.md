@@ -16,7 +16,6 @@ Généré par build/build.js le 2026-12-17. Décision du 18/12/2026 : chaque [À
 | chiffre à confirmer | (mention retirée) | catalogue Formations 2027 | 2 |
 | critères de sélection et d’évaluation des formateurs (expérience, compétences pédagogiques, suivi) | Les intervenants sont choisis pour leur expérience professionnelle dans le domaine enseigné. Leurs interventions sont suivies grâce aux évaluations des participants. | catalogue Formations 2027 / neutre | 1 |
 | date d’entrée en vigueur du règlement intérieur | date de sa publication sur ce site | neutre | 1 |
-| date de mise à jour de la fiche | décembre 2026 | date de production de la fiche | 48 |
 | découpage par jour | précisée dans le déroulé remis avec la convocation | neutre | 29 |
 | délai après la formation et destinataires (participant, employeur) | adressé après la formation | neutre | 48 |
 | délai d’accès | selon les places disponibles sur la session choisie : contactez-nous pour connaître le délai. La demande de prise en charge doit être faite avant le début de la formation. | neutre | 2 |
@@ -24,7 +23,6 @@ Généré par build/build.js le 2026-12-17. Décision du 18/12/2026 : chaque [À
 | délai de réponse | dans les meilleurs délais | neutre | 1 |
 | délai et destinataires du questionnaire à froid | Un questionnaire de satisfaction est adressé après la formation. | neutre | 1 |
 | délai minimal de mise en place d’une session intra | défini avec vous selon votre projet | neutre | 1 |
-| délai minimal entre l’inscription et le début de la session | selon les places disponibles sur la session choisie : contactez-nous pour connaître le délai. La demande de prise en charge doit être faite avant le début de la formation. | neutre | 48 |
 | description du partenariat Formapelec et logo autorisé | Partenaire cité dans le catalogue Formations 2027. Détails sur demande. | catalogue Formations 2027 | 1 |
 | description du partenariat Peppermint et logo autorisé | Partenaire cité dans le catalogue Formations 2027. Détails sur demande. | catalogue Formations 2027 | 1 |
 | durée des travaux à distance | précisée dans le programme remis à l’inscription | neutre | 1 |
@@ -38,9 +36,9 @@ Généré par build/build.js le 2026-12-17. Décision du 18/12/2026 : chaque [À
 | durée séquence 8 | (mention retirée) | neutre | 1 |
 | durée séquence 9 | (mention retirée) | neutre | 1 |
 | durées de conservation par catégorie de données | Les données sont conservées pendant la durée nécessaire aux finalités décrites ci-dessus. Les cookies sont conservés 13 mois au maximum, conformément aux recommandations de la CNIL. | esme.fr, mentions légales (cookies) / neutre | 1 |
-| format (QCM, mise en situation…) | modalités présentées au début de la formation | neutre | 48 |
+| format (QCM, mise en situation…) | modalités présentées au début de la formation | neutre | 1 |
 | forme juridique et capital social de l’entité | communiqué sur demande | neutre (SIREN 852 107 648 publié sur esme.fr) | 1 |
-| forme précise de l’évaluation en cours | (mention retirée) | neutre | 48 |
+| forme précise de l’évaluation en cours | (mention retirée) | neutre | 1 |
 | guides PDF (titres, contenus) | Contactez-nous pour recevoir la documentation disponible. | neutre | 1 |
 | hébergeur : nom, adresse, téléphone | Vercel Inc. (États-Unis), pour la version actuelle du site | hébergement effectif de cette version | 1 |
 | horaires d’ouverture du standard | joignable par téléphone ou par e-mail | neutre | 1 |
@@ -67,5 +65,5 @@ Généré par build/build.js le 2026-12-17. Décision du 18/12/2026 : chaque [À
 | ressources à distance | communiquées à l’inscription | neutre | 1 |
 | salle, matériel et outils fournis | salle de formation et matériel nécessaires, indiqués dans la convocation adressée aux participants avant le début de la formation | CGV (convocation) | 48 |
 | sélection de formations par profil | (mention retirée) | note interne retirée | 5 |
-| supports remis aux participants | présentés en début de formation | neutre | 48 |
+| supports remis aux participants | présentés en début de formation | neutre | 13 |
 | validation juridique des dispositions particuliers | (mention retirée) | note interne retirée | 1 |

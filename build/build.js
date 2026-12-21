@@ -10,6 +10,8 @@ const C = require('./config');
 const RACINE = path.join(__dirname, '..');
 const lire = f => JSON.parse(fs.readFileSync(path.join(RACINE, 'data', f), 'utf8'));
 const DF = lire('formations.json'), DA = lire('articles.json'), DB = lire('baremes.json');
+/* Rubriques complémentaires reprises des fiches programmes PDF (évaluation, ressources, délai d’accès, date de la fiche) */
+const FP = lire('fiches-programmes-pdf.json');
 // Brouillons rédigés séparément (data/articles-brouillons/<slug>.json) : ils complètent l'article de même slug
 const dossierBrouillons = path.join(RACINE, 'data', 'articles-brouillons');
 if (fs.existsSync(dossierBrouillons)) for (const f of fs.readdirSync(dossierBrouillons).filter(x => x.endsWith('.json'))) {
@@ -542,6 +544,7 @@ function pageDomaine(d) {
 
 /* ---------- Fiche programme ---------- */
 function ficheProgramme(f) {
+  const fp = FP.fiches[f.ref] || null;
   const chemin = urlFiche(f);
   pageCourante = '/' + chemin;
   const d = domaine(f.domaine);
@@ -564,7 +567,7 @@ function ficheProgramme(f) {
   rub('methodes', 'Méthodes, moyens et supports pédagogiques', `<p>${esc(f.methodes.intro)}</p>${f.methodes.items.length ? `<ul>${f.methodes.items.map(m => `<li>${esc(m)}</li>`).join('')}</ul>` : ''}
     <p><strong>Les plus de la formation :</strong> ${esc(f.lesPlus)}</p>
     <p><strong>Moyens techniques :</strong> ${f.moyensTechniques ? esc(f.moyensTechniques) : tbc('salle, matériel et outils fournis ' + f.ref)}</p>
-    <p><strong>Supports remis :</strong> ${f.supports ? esc(f.supports) : tbc('supports remis aux participants ' + f.ref)}</p>`);
+    ${fp && fp.ressources ? `<p><strong>Les participants reçoivent :</strong></p><ul>${fp.ressources.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p><strong>Supports remis :</strong> ${f.supports ? esc(f.supports) : tbc('supports remis aux participants ' + f.ref)}</p>`}`);
   rub('distance', 'Formation à distance', f.distance ? `<dl>
       <dt>Ressources mises à disposition</dt><dd>${val(f.distance.ressources, 'ressources à distance ' + f.ref)}</dd>
       <dt>Mode d’accès</dt><dd>${val(f.distance.acces, 'outil et mode d’accès ' + f.ref)}</dd>
@@ -573,7 +576,10 @@ function ficheProgramme(f) {
       <dt>Assistance pédagogique</dt><dd>${val(f.distance.assistancePedagogique, 'assistance pédagogique ' + f.ref)}</dd></dl>${f.distance.noteCatalogue ? `<p>${esc(f.distance.noteCatalogue)}</p>` : ''}`
     : '<p>Non concernée : cette formation se déroule en présentiel.</p>');
   rub('formateur', 'Profil du formateur', `<p>${f.formateur ? esc(f.formateur) : tbc('profil du formateur ' + f.ref)}</p>`);
-  rub('evaluation', 'Modalités d’évaluation', `<ul>
+  rub('evaluation', 'Modalités d’évaluation', fp && fp.evaluation ? `<ul>
+    <li><strong>Évaluation des acquis :</strong> ${esc(fp.evaluation)}</li>
+    <li><strong>Satisfaction à chaud :</strong> questionnaire en fin de formation.</li>
+    <li><strong>Satisfaction à froid :</strong> questionnaire ${tbc('délai après la formation et destinataires (participant, employeur)')}</li></ul>` : `<ul>
     <li><strong>Positionnement en amont :</strong> auto-positionnement individuel initial, avant la formation.</li>
     <li><strong>Évaluation en cours de formation :</strong> exercices pratiques et ateliers réalisés pendant la formation, avec retours du formateur. ${f.evaluationEnCours ? esc(f.evaluationEnCours) : tbc('forme précise de l’évaluation en cours ' + f.ref)}</li>
     <li><strong>Évaluation des acquis :</strong> évaluation individuelle finale des acquis, en fin de formation : ${f.evaluationFinale ? esc(f.evaluationFinale) : tbc('format (QCM, mise en situation…) ' + f.ref)}</li>
@@ -583,7 +589,7 @@ function ficheProgramme(f) {
   rub('acces', 'Modalités et délais d’accès', `<ul>
     <li>Inscription en ligne avec le bouton « S’inscrire », ou par devis pour une session intra-entreprise.</li>
     <li>L’inscription devient définitive à réception de la convention de formation signée par les deux parties.</li>
-    <li>Délai d’accès : ${tbc('délai minimal entre l’inscription et le début de la session')}</li>
+    <li>Délai d’accès : ${fp ? esc(FP._meta.delaiAcces) + '.' : tbc('délai minimal entre l’inscription et le début de la session')}</li>
     <li>Une convocation précisant les dates, horaires et lieu est envoyée avant la formation.</li>
     <li>Horaires : ${tbc('horaires des journées ' + f.ref)}</li></ul>`);
   rub('tarifs', 'Tarifs et modalités de financement', `<ul>
@@ -600,7 +606,7 @@ function ficheProgramme(f) {
     : '<p>Formation nouvelle, indicateurs publiés à l’issue des premières sessions.</p>');
   rub('contact', 'Contact pédagogique et administratif', `<p>Contact pédagogique : ${tbc('nom du responsable pédagogique')}<br>Contact administratif : ${tbc('nom du contact administratif')}<br>
     <a href="mailto:${O.email}">${O.email}</a> · <a href="tel:${O.telephoneIntl}">${O.telephone}</a></p>`);
-  rub('version', 'Version et date de mise à jour', `<p>${esc(f.version)} · Mise à jour : ${f.miseAJour ? dLong(f.miseAJour) : tbc('date de mise à jour de la fiche ' + f.ref)} · Contenu établi d’après le catalogue Formations 2027 (septembre 2026).</p>`);
+  rub('version', 'Version et date de mise à jour', `<p>${esc(f.version)} · Mise à jour : ${f.miseAJour ? dLong(f.miseAJour) : fp && fp.maj ? dLong(fp.maj) : tbc('date de mise à jour de la fiche ' + f.ref)} · Contenu établi d’après le catalogue Formations 2027 (septembre 2026)${fp ? ' et la fiche programme' + (fp.maj ? ' du ' + dLong(fp.maj) : '') : ''}.</p>`);
   rub('associees', 'Formations associées et article lié', `<div class="grille grille--3">${assoc.map(x => carteFormation(x, 3)).join('')}</div>
     <p style="margin-top:1rem"><strong>À lire :</strong> ${art ? (!art.corps ? `« ${esc(art.titre)} » (article à paraître)` : `<a href="${u(urlArticle(art))}">${esc(art.titre)}</a>`) : tbc('article de blog lié ' + f.ref)}</p>`);
 

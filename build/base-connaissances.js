@@ -11,6 +11,7 @@ const path = require('path');
 const RACINE = path.join(__dirname, '..');
 const DOSSIER = path.join(RACINE, 'docs/base-connaissances');
 const DF = JSON.parse(fs.readFileSync(path.join(RACINE, 'data/formations.json'), 'utf8'));
+const FP = JSON.parse(fs.readFileSync(path.join(RACINE, 'data/fiches-programmes-pdf.json'), 'utf8'));
 const SITE = 'https://esme-formation.vercel.app/';
 const auj = new Date().toISOString().slice(0, 10);
 
@@ -39,6 +40,9 @@ function formationsMd() {
         `- Objectif : ${phrase(f.objectifGeneral || f.accroche)} [Catalogue]`,
         ...(liste(f.objectifs).length ? [`- Objectifs pédagogiques : ${liste(f.objectifs).join(' ')} [Catalogue]`] : []),
         ...(liste(f.programme).length ? [`- Programme : ${liste(f.programme).map(phrase).join(' ')} [Catalogue]`] : []),
+        ...(FP.fiches[f.ref] && FP.fiches[f.ref].evaluation ? [`- Évaluation : ${FP.fiches[f.ref].evaluation} [Fiche programme]`] : []),
+        ...(FP.fiches[f.ref] && FP.fiches[f.ref].ressources ? [`- Les participants reçoivent : ${FP.fiches[f.ref].ressources.join(' ; ')}. [Fiche programme]`] : []),
+        ...(FP.fiches[f.ref] ? [`- Délai d’accès : ${FP._meta.delaiAcces}. [Fiche programme]`] : []),
         `- Tarif inter : ${f.tarifInterHT != null ? eur(f.tarifInterHT) + ' par participant' : 'sur demande'}. Intra : sur devis. [Catalogue]`,
         `- Prochaines sessions inter : ${futures.length ? futures.map(s => `${date(s.debut)}${s.fin && s.fin !== s.debut ? ' au ' + date(s.fin) : ''} à ${s.ville}`).join(' ; ') : 'aucune programmée, possible en intra sur demande'}. [Catalogue]`,
         `- Formats : ${(f.dispositifs || []).join(', ')}. Fiche : ${urlFiche(f)}`, '');
