@@ -116,7 +116,7 @@ L'offre 2027 compte 48 formations réparties en quatre domaines. [Liste formatio
 
 - Chiffres de l'édito : enquête 2026 auprès de « plus de 400 » personnes, niveau de préparation « 6/10 en moyenne ». L'astérisque de l'édito renvoie à une note absente du texte. Confirmer la source avant que le chatbot cite ces chiffres.
 - Le nom du fichier de l'édito contient un nom de personne : non repris.
-- STRA 300 : intitulé « Gestion de Crise » dans la liste des formations référencées, « Managez en transversal pour coordonner une équipe sans lien hiérarchique » dans la programmation 011 et sur le site. Le texte d'introduction Stratégie évoque aussi « la gestion de crise ». Trancher.
+- STRA 300 : intitulé « Gestion de Crise » dans la liste des formations référencées, « Managez en transversal pour coordonner une équipe sans lien hiérarchique » dans la programmation 011 et sur le site. Le texte d'introduction Stratégie évoque aussi « la gestion de crise ». Tranché le 21/12/2026 : le site reprend la fiche programme PDF « Gestion de crise » (1 jour, 7 h) ; programme détaillé à compléter.
 - La liste « Liste modules au catalogue 2027 » est une version ancienne (titres, durées et références différents : IA 300 en webinaire de 2 h, LEAD 200 de 42 h ou 56 h, PROJ 200, modules Industrie ROB/DRON/MECA « prévus »). Ne pas l'utiliser pour répondre.
 - IA 310 apparaît deux fois dans la liste des formations référencées ; le total de 48 l'inclut une seule fois. Vérifier.
 - PV 250 était « en attente de livraison » au 10/08 selon la liste : vérifier que la fiche est finalisée.

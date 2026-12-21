@@ -16,7 +16,7 @@ Généré par build/build.js le 2026-12-17. Décision du 18/12/2026 : chaque [À
 | chiffre à confirmer | (mention retirée) | catalogue Formations 2027 | 2 |
 | critères de sélection et d’évaluation des formateurs (expérience, compétences pédagogiques, suivi) | Les intervenants sont choisis pour leur expérience professionnelle dans le domaine enseigné. Leurs interventions sont suivies grâce aux évaluations des participants. | catalogue Formations 2027 / neutre | 1 |
 | date d’entrée en vigueur du règlement intérieur | date de sa publication sur ce site | neutre | 1 |
-| découpage par jour | précisée dans le déroulé remis avec la convocation | neutre | 29 |
+| découpage par jour | précisée dans le déroulé remis avec la convocation | neutre | 28 |
 | délai après la formation et destinataires (participant, employeur) | adressé après la formation | neutre | 48 |
 | délai d’accès | selon les places disponibles sur la session choisie : contactez-nous pour connaître le délai. La demande de prise en charge doit être faite avant le début de la formation. | neutre | 2 |
 | délai d’accusé de réception | dans les meilleurs délais | neutre | 1 |
@@ -26,11 +26,11 @@ Généré par build/build.js le 2026-12-17. Décision du 18/12/2026 : chaque [À
 | description du partenariat Formapelec et logo autorisé | Partenaire cité dans le catalogue Formations 2027. Détails sur demande. | catalogue Formations 2027 | 1 |
 | description du partenariat Peppermint et logo autorisé | Partenaire cité dans le catalogue Formations 2027. Détails sur demande. | catalogue Formations 2027 | 1 |
 | durée des travaux à distance | précisée dans le programme remis à l’inscription | neutre | 1 |
-| durée séquence 1 | (mention retirée) | neutre | 48 |
-| durée séquence 2 | (mention retirée) | neutre | 48 |
-| durée séquence 3 | (mention retirée) | neutre | 35 |
-| durée séquence 4 | (mention retirée) | neutre | 23 |
-| durée séquence 5 | (mention retirée) | neutre | 13 |
+| durée séquence 1 | (mention retirée) | neutre | 47 |
+| durée séquence 2 | (mention retirée) | neutre | 47 |
+| durée séquence 3 | (mention retirée) | neutre | 34 |
+| durée séquence 4 | (mention retirée) | neutre | 22 |
+| durée séquence 5 | (mention retirée) | neutre | 12 |
 | durée séquence 6 | (mention retirée) | neutre | 9 |
 | durée séquence 7 | (mention retirée) | neutre | 4 |
 | durée séquence 8 | (mention retirée) | neutre | 1 |

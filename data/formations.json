@@ -4735,85 +4735,42 @@
     },
     {
       "ref": "STRA 300",
-      "slug": "stra-300-managez-transversal-coordonner-equipe-sans-lien",
-      "titre": "Managez en transversal pour coordonner une équipe sans lien hiérarchique",
+      "slug": "stra-300-gestion-de-crise",
+      "titre": "Gestion de crise",
       "domaine": "management-transformation",
       "sousDomaine": "Stratégie",
       "accroche": "Donner aux managers des outils conceptuels et pratiques pour faire face à des situations critiques",
-      "dureeJours": 2,
-      "dureeHeures": 14,
-      "dureeTexte": "2 jours (14 h)",
+      "dureeJours": 1,
+      "dureeHeures": 7,
+      "dureeTexte": "1 jour (7 h)",
       "consecutifs": false,
       "modalites": [
         "Présentiel"
       ],
       "niveau": null,
-      "public": "Toutes les personnes amenées à manager sans lien hiérarchique (managers de projet, experts métier, responsables ou animateurs QSE, etc.)",
+      "public": "Chefs d’entreprise, chefs d’agence, responsables de centre de profit, chefs de projets",
       "objectifGeneral": "Donner aux managers des outils conceptuels et pratiques pour faire face à des situations critiques",
       "objectifs": [
-        "Identifier et revisiter sa propre relation à l’autorité et au pouvoir.",
-        "Construire des solutions « win-win » pour mobiliser sans lien hiérarchique.",
-        "Développer son empathie et son écoute active pour mieux comprendre ses interlocuteurs.",
-        "Adapter son style d’influence en fonction de la personnalité de l’interlocuteur.",
-        "Négocier et gérer les résistances."
+        "Identifier et hiérarchiser les risques majeurs.",
+        "Construire ou améliorer un plan de gestion de crise.",
+        "Activer et piloter une cellule de crise.",
+        "Maîtriser la communication de crise (interne et externe).",
+        "Conduire un retour d’expérience structuré.",
+        "Développer la résilience opérationnelle."
       ],
       "prerequis": [
-        "Occuper une fonction de coordination ou de management transversal (ou être sur le point d’y accéder).",
-        "Aucun prérequis technique spécifique n’est nécessaire, mais une expérience en environnement collaboratif est souhaitée."
+        "Expérience managériale.",
+        "Auto-positionnement individuel initial."
       ],
       "methodes": {
         "intro": "Une pédagogie active et expérientielle combinant :",
         "items": [
-          "simulation et jeux de rôle (mise en situation)",
+          "simulation et jeux de rôle (mises en situation)",
           "cas pratiques et ateliers en sous-groupes"
         ]
       },
-      "programme": [
-        {
-          "titre": "FONDAMENTAUX DE L’INFLUENCE TRANSVERSALE",
-          "items": [
-            "Caractère incontournable (complexité des structures, générations…).",
-            "Processus d’influence éthique.",
-            "Comprendre les 5 sources de pouvoir de French & Raven."
-          ],
-          "duree": null
-        },
-        {
-          "titre": "PILOTER LA RELATION (MODÈLE DE COHEN & BRADFORD)",
-          "items": [
-            "Étapes de l’influence (allié potentiel).",
-            "Principe de la monnaie : quels échanges possibles ?"
-          ],
-          "duree": null
-        },
-        {
-          "titre": "COMMUNICATION INTERPERSONNELLE",
-          "items": [
-            "Compréhension des styles de personnalité et adaptation.",
-            "Sociodynamique : cartographier les alliés et les opposants pour adapter sa stratégie.",
-            "Utilisation de la trame narrative pour susciter l’émotion et faciliter la mémorisation."
-          ],
-          "duree": null
-        },
-        {
-          "titre": "PSYCHOLOGIE DE LA RELATION ET DES BIAIS",
-          "items": [
-            "Triangle de Karpman ou sortir des rôles conventionnels.",
-            "Biais cognitifs, la déformation du raisonnement.",
-            "Nourrir la confiance."
-          ],
-          "duree": null
-        },
-        {
-          "titre": "PRINCIPES CLÉS DU MANAGEMENT TRANSVERSAL",
-          "items": [
-            "Leviers pour booster l’engagement sans autorité hiérarchique.",
-            "Gestion relationnelle globale de l’équipe, escalade de Glasl et les 5 styles de Thomas-Kilman."
-          ],
-          "duree": null
-        }
-      ],
-      "lesPlus": "Une formation résolument orientée terrain, combinant apports ciblés, mises en situation et retours d’expérience pour une application immédiate dans le contexte professionnel.",
+      "programme": [],
+      "lesPlus": "La formation combine apports théoriques, immersion réaliste et travaux collectifs pour développer la posture, les réflexes et les compétences indispensables à la conduite d’une cellule de crise.",
       "distance": null,
       "formateur": null,
       "tarifInterHT": 1600,
@@ -4843,7 +4800,8 @@
       "version": "Version 1",
       "miseAJour": null,
       "articleLie": null,
-      "aLaUne": false
+      "aLaUne": false,
+      "sourceContenu": "Fiche programme PDF du 10/08/2026 (choix validé le 21/12/2026). Programme détaillé à compléter : la partie « Programme » du PDF reprend celle du management transversal."
     },
     {
       "ref": "SOFT 100",

@@ -671,19 +671,18 @@ Sous-domaines : Leadership, Intrapreneuriat, Management de projets complexes, St
 - Prochaines sessions inter : aucune programmée, possible en intra sur demande. [Catalogue]
 - Formats : intra, sur-mesure. Fiche : https://esme-formation.vercel.app/formations/management-transformation/stra-110-creez-plan-action-immediat-sujet-critique/
 
-### STRA 300 · Managez en transversal pour coordonner une équipe sans lien hiérarchique
+### STRA 300 · Gestion de crise
 
-- Durée : 2 jours (14 h). Modalités : Présentiel. [Catalogue]
-- Public : Toutes les personnes amenées à manager sans lien hiérarchique (managers de projet, experts métier, responsables ou animateurs QSE, etc.). [Catalogue]
-- Prérequis : Occuper une fonction de coordination ou de management transversal (ou être sur le point d’y accéder). Aucun prérequis technique spécifique n’est nécessaire, mais une expérience en environnement collaboratif est souhaitée. [Catalogue]
+- Durée : 1 jour (7 h). Modalités : Présentiel. [Catalogue]
+- Public : Chefs d’entreprise, chefs d’agence, responsables de centre de profit, chefs de projets. [Catalogue]
+- Prérequis : Expérience managériale. Auto-positionnement individuel initial. [Catalogue]
 - Objectif : Donner aux managers des outils conceptuels et pratiques pour faire face à des situations critiques. [Catalogue]
-- Objectifs pédagogiques : Identifier et revisiter sa propre relation à l’autorité et au pouvoir. Construire des solutions « win-win » pour mobiliser sans lien hiérarchique. Développer son empathie et son écoute active pour mieux comprendre ses interlocuteurs. Adapter son style d’influence en fonction de la personnalité de l’interlocuteur. Négocier et gérer les résistances. [Catalogue]
-- Programme : Fondamentaux de l’influence transversale : Caractère incontournable (complexité des structures, générations…). Processus d’influence éthique. Comprendre les 5 sources de pouvoir de French & Raven. Piloter la relation (modèle de cohen & bradford) : Étapes de l’influence (allié potentiel). Principe de la monnaie : quels échanges possibles ?. Communication interpersonnelle : Compréhension des styles de personnalité et adaptation. Sociodynamique : cartographier les alliés et les opposants pour adapter sa stratégie. Utilisation de la trame narrative pour susciter l’émotion et faciliter la mémorisation. Psychologie de la relation et des biais : Triangle de Karpman ou sortir des rôles conventionnels. Biais cognitifs, la déformation du raisonnement. Nourrir la confiance. Principes clés du management transversal : Leviers pour booster l’engagement sans autorité hiérarchique. Gestion relationnelle globale de l’équipe, escalade de Glasl et les 5 styles de Thomas-Kilman. [Catalogue]
+- Objectifs pédagogiques : Identifier et hiérarchiser les risques majeurs. Construire ou améliorer un plan de gestion de crise. Activer et piloter une cellule de crise. Maîtriser la communication de crise (interne et externe). Conduire un retour d’expérience structuré. Développer la résilience opérationnelle. [Catalogue]
 - Évaluation : L’évaluation des acquis se fait via un questionnaire avant et à la fin de la formation, intégrant des mises en situation. [Fiche programme]
 - Délai d’accès : sur demande, au minimum 2 semaines avant la date souhaitée, en fonction des disponibilités des formateurs. [Fiche programme]
 - Tarif inter : 1 600 € HT par participant. Intra : sur devis. [Catalogue]
 - Prochaines sessions inter : 2 mars 2027 au 3 mars 2027 à Lyon ; 8 novembre 2027 au 9 novembre 2027 à Paris. [Catalogue]
-- Formats : inter, intra, sur-mesure. Fiche : https://esme-formation.vercel.app/formations/management-transformation/stra-300-managez-transversal-coordonner-equipe-sans-lien/
+- Formats : inter, intra, sur-mesure. Fiche : https://esme-formation.vercel.app/formations/management-transformation/stra-300-gestion-de-crise/
 
 ### SOFT 100 · Cohésion intergénérationnelle : faire des différences générationnelles une force collective
 
