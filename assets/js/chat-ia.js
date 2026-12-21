@@ -51,13 +51,13 @@
   }
 
   var bouton = el('button', { type: 'button', class: 'chat-ia-bouton', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', 'aria-controls': 'chat-ia' });
-  bouton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.5 8.5h7M8.5 11.5h4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Une question&nbsp;?</span>';
+  bouton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.5 8.5h7M8.5 11.5h4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Demander à SudrIA</span>';
 
   var panneau = el('div', { id: 'chat-ia', class: 'chat-ia', role: 'dialog', 'aria-modal': 'false', 'aria-labelledby': 'chat-ia-titre', hidden: '' });
   panneau.innerHTML =
-    '<div class="chat-ia-tete"><p class="chat-ia-titre" id="chat-ia-titre">Assistant ESME Executive Education</p>' +
-    '<button type="button" class="chat-ia-fermer" aria-label="Fermer l’assistant">×</button></div>' +
-    '<p class="chat-ia-avertissement">Vous échangez avec un assistant IA. Ses réponses sont indicatives et ne remplacent pas un échange avec notre équipe. N’indiquez pas de données personnelles.</p>' +
+    '<div class="chat-ia-tete"><p class="chat-ia-titre" id="chat-ia-titre">SudrIA <span class="chat-ia-sous-titre">assistant ESME Executive Education</span></p>' +
+    '<button type="button" class="chat-ia-fermer" aria-label="Fermer SudrIA">×</button></div>' +
+    '<p class="chat-ia-avertissement">Vous échangez avec SudrIA, un assistant IA. Ses réponses sont indicatives et ne remplacent pas un échange avec notre équipe. N’indiquez pas de données personnelles.</p>' +
     '<div class="chat-ia-fil" role="log" aria-live="polite" aria-relevant="additions" tabindex="0" aria-label="Conversation"></div>' +
     '<form class="chat-ia-form"><label for="chat-ia-question" class="sr-only">Votre question</label>' +
     '<textarea id="chat-ia-question" rows="2" maxlength="1200" placeholder="Ex. : comment financer une formation ?" required></textarea>' +
@@ -72,7 +72,7 @@
 
   function bulle(role, texte, classe) {
     var b = el('div', { class: 'chat-ia-msg chat-ia-msg--' + role + (classe ? ' ' + classe : '') });
-    b.appendChild(el('span', { class: 'sr-only' }, role === 'user' ? 'Vous : ' : 'Assistant : '));
+    b.appendChild(el('span', { class: 'sr-only' }, role === 'user' ? 'Vous : ' : 'SudrIA : '));
     if (role === 'assistant') b.appendChild(rendu(texte)); else b.appendChild(el('p', {}, texte));
     fil.appendChild(b);
     fil.scrollTop = fil.scrollHeight;
@@ -80,7 +80,7 @@
   }
   function accueil() {
     fil.innerHTML = '';
-    bulle('assistant', 'Bonjour, je peux vous renseigner sur nos formations, les modalités d’inscription, le financement ou l’accessibilité. Quelle est votre question ?');
+    bulle('assistant', 'Bonjour, je suis SudrIA, l’assistant d’ESME Executive Education. Je peux vous renseigner sur nos formations, les modalités d’inscription, le financement ou l’accessibilité. Quelle est votre question ?');
     historique.forEach(function (m) { bulle(m.role, m.content); });
   }
   function sauver() { try { sessionStorage.setItem(CLE, JSON.stringify(historique.slice(-12))); } catch (e) {} }
@@ -121,8 +121,8 @@
         } else {
           historique.pop();
           var msg = r.statut === 503 || r.statut === 404
-            ? 'L’assistant n’est pas encore disponible. Notre équipe vous répond via le formulaire de contact : ' + location.origin + CONTACT + ' ou à executive-education@esme.fr.'
-            : (r.d.erreur || 'L’assistant ne répond pas pour le moment.') + ' Vous pouvez aussi nous écrire : executive-education@esme.fr.';
+            ? 'SudrIA n’est pas encore disponible. Notre équipe vous répond via le formulaire de contact : ' + location.origin + CONTACT + ' ou à executive-education@esme.fr.'
+            : (r.d.erreur || 'SudrIA ne répond pas pour le moment.') + ' Vous pouvez aussi nous écrire : executive-education@esme.fr.';
           bulle('assistant', msg, 'chat-ia-erreur');
         }
       })

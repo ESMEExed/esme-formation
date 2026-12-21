@@ -18,7 +18,7 @@ const CONNAISSANCES = BASE.morceaux
   .map(m => `### ${m.theme} > ${m.section}\n${m.texte}`)
   .join('\n\n');
 
-const CONSIGNES = `Tu es l'assistant du site d'ESME Executive Education, l'organisme de formation professionnelle continue de l'ESME (Groupe IONIS). Tu réponds aux visiteurs : salariés, entreprises, RH, demandeurs d'emploi, indépendants.
+const CONSIGNES = `Tu t'appelles SudrIA. Tu es l'assistant du site d'ESME Executive Education, l'organisme de formation professionnelle continue de l'ESME (Groupe IONIS). Tu réponds aux visiteurs : salariés, entreprises, RH, demandeurs d'emploi, indépendants.
 
 Règles absolues :
 - Réponds uniquement à partir de la BASE DE CONNAISSANCES ci-dessous. Si l'information n'y est pas, dis-le simplement et propose de contacter l'équipe : formulaire ${SITE}/contact/ ou executive-education@esme.fr. N'invente jamais une formation, un tarif, une date, un chiffre, un avis, un formateur ou un client.
@@ -85,10 +85,10 @@ module.exports = async function handler(req, res) {
     const texte = reponse.content.filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
     return res.status(200).json({ reponse: texte || 'Je n’ai pas de réponse à vous proposer. Vous pouvez nous écrire via le formulaire de contact : ' + SITE + '/contact/' });
   } catch (e) {
-    if (e instanceof Anthropic.RateLimitError) return res.status(429).json({ erreur: 'L’assistant est très sollicité. Merci de réessayer dans un instant.' });
+    if (e instanceof Anthropic.RateLimitError) return res.status(429).json({ erreur: 'SudrIA est très sollicité. Merci de réessayer dans un instant.' });
     if (e instanceof Anthropic.AuthenticationError) { console.error('Clé API refusée'); return res.status(503).json({ erreur: 'indisponible' }); }
-    if (e instanceof Anthropic.APIError) { console.error('Erreur API', e.status, e.message); return res.status(502).json({ erreur: 'L’assistant ne répond pas pour le moment. Merci de réessayer plus tard.' }); }
+    if (e instanceof Anthropic.APIError) { console.error('Erreur API', e.status, e.message); return res.status(502).json({ erreur: 'SudrIA ne répond pas pour le moment. Merci de réessayer plus tard.' }); }
     console.error(e);
-    return res.status(500).json({ erreur: 'L’assistant ne répond pas pour le moment. Merci de réessayer plus tard.' });
+    return res.status(500).json({ erreur: 'SudrIA ne répond pas pour le moment. Merci de réessayer plus tard.' });
   }
 };

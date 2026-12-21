@@ -1107,3 +1107,4 @@ dialog::backdrop { background: rgba(22, 34, 89, .55); }
   .chat-ia { right: 0; bottom: 0; width: 100vw; height: 100dvh; border-radius: 0; z-index: 70; }
 }
 @media print { .chat-ia-bouton, .chat-ia { display: none !important; } }
+.chat-ia-sous-titre { display: block; font-weight: 400; font-size: .78rem; color: var(--gris-bleu); }
