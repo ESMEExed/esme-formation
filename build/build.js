@@ -6,6 +6,7 @@
            node build/build.js --tout     (tout le site)                                    */
 const fs = require('fs');
 const path = require('path');
+const VERSION_ACTIFS = require('crypto').createHash('md5').update(['assets/css/site.css','assets/js/config.js','assets/js/site.js','assets/js/chat-ia.js'].map(f => require('fs').readFileSync(require('path').join(__dirname, '..', f))).join('')).digest('hex').slice(0, 8);
 const C = require('./config');
 const RACINE = path.join(__dirname, '..');
 const lire = f => JSON.parse(fs.readFileSync(path.join(RACINE, 'data', f), 'utf8'));
@@ -244,7 +245,7 @@ ${noindex || C.preview ? '<meta name="robots" content="noindex, nofollow">' : ''
 <meta property="og:title" content="${esc(titre)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${abs(chemin)}">
 <meta name="theme-color" content="#174290">
 <link rel="preload" href="${u('assets/fonts/kumbh-sans-latin.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${u('assets/css/site.css')}">
+<link rel="stylesheet" href="${u('assets/css/site.css')}?v=${VERSION_ACTIFS}">
 <link rel="icon" href="${u('assets/img/logo-bleu.svg')}" type="image/svg+xml">
 ${[ldOrganisation(), ...jsonld].map(j => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join('\n')}
 </head>
@@ -255,9 +256,9 @@ ${corps}
 </main>
 ${pied()}
 ${donnees}${donnees.includes('index-formations') ? '' : indexRecherche()}
-<script src="${u('assets/js/config.js')}"></script>
-<script src="${u('assets/js/site.js')}" defer></script>
-<script src="${u('assets/js/chat-ia.js')}" defer></script>
+<script src="${u('assets/js/config.js')}?v=${VERSION_ACTIFS}"></script>
+<script src="${u('assets/js/site.js')}?v=${VERSION_ACTIFS}" defer></script>
+<script src="${u('assets/js/chat-ia.js')}?v=${VERSION_ACTIFS}" defer></script>
 ${scripts.map(s => `<script src="${u(s)}" defer></script>`).join('\n')}
 </body>
 </html>`;
@@ -324,7 +325,6 @@ function finFormulaire(prefixe, { cgv = false } = {}) {
   ${cgv ? `<div class="case"><input type="checkbox" id="${prefixe}-cgv" name="cgv" value="oui" required><label for="${prefixe}-cgv">J’ai lu et j’accepte les <a href="${u('cgv/')}">conditions générales de vente</a> et le <a href="${u('reglement-interieur/')}">règlement intérieur</a>. <span class="obligatoire" aria-hidden="true">*</span></label></div>` : ''}
   <div class="case"><input type="checkbox" id="${prefixe}-rgpd" name="consentement_rgpd" value="oui" required><label for="${prefixe}-rgpd">J’accepte que ${O.nom} utilise ces informations pour répondre à ma demande. <span class="obligatoire" aria-hidden="true">*</span></label></div>
   <p class="aide" style="font-size:.85rem">Responsable du traitement : ESME (SIREN 852 107 648). Vos données sont conservées le temps nécessaire au traitement de votre demande. Vous pouvez accéder à vos données, les rectifier ou les supprimer en écrivant à ${O.email}. En savoir plus : <a href="${u('confidentialite/')}">politique de confidentialité</a>.</p>
-  <p class="avis-crm" role="note">Formulaire pas encore relié au CRM : en attendant, les demandes ne sont pas transmises. Pour nous joindre : ${O.email} ou ${O.telephone}.</p>
   <p class="aide">Les champs marqués d’un <span class="obligatoire">*</span> sont obligatoires.</p>`;
 }
 const OPT_PROFIL = [['', 'Choisir…'], ['entreprise', 'Entreprise ou RH'], ['manager', 'Manager'], ['salarie', 'Salarié'], ['demandeur', 'Demandeur d’emploi'], ['independant', 'Indépendant'], ['particulier', 'Particulier']];
