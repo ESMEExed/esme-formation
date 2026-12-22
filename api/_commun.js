@@ -27,7 +27,8 @@ function nettoyer(v, max) {
 
 /* Envoi d'une demande de contact recueillie par SudrIA.
    - E-mail via Resend si RESEND_API_KEY et MAIL_EXPEDITEUR sont définis (destinataire : CONTACT_DESTINATAIRE) ;
-   - et/ou envoi JSON à LEADS_WEBHOOK_URL (Make, Zapier, Power Automate ou futur CRM).
+   - et/ou envoi JSON à LEADS_WEBHOOK_URL (Make, Zapier, Power Automate) ;
+   - et/ou enregistrement dans le CRM Twenty si TWENTY_API_KEY est défini (voir _crm.js).
    Renvoie { ok, canaux } sans jamais journaliser les données personnelles. */
 async function transmettreContact(contact) {
   const canaux = [];
@@ -78,6 +79,12 @@ async function transmettreContact(contact) {
       body: JSON.stringify({ source: 'SudrIA', date: new Date().toISOString(), sujet, ...contact, texte }),
     }).then(r => { if (r.ok) canaux.push('webhook'); else console.error('Webhook refusé', r.status); })
       .catch(() => console.error('Webhook injoignable')));
+  }
+  const crm = require('./_crm');
+  if (crm.configure()) {
+    envois.push(crm.enregistrerDemande({ formulaire: 'sudria', ...contact })
+      .then(() => canaux.push('crm'))
+      .catch(e => console.error('CRM : demande SudrIA non enregistrée', e.status || '')));
   }
   await Promise.all(envois);
   return { ok: canaux.length > 0, configure: envois.length > 0, canaux };

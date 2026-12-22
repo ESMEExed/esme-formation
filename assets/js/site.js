@@ -111,8 +111,8 @@
   $$('dialog .fermer').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
 
   /* ---------- Formulaires ----------
-     Aucun formulaire n'est relié à un CRM pour l'instant (window.ESME_CRM_ENDPOINT vide).
-     Pour les relier : renseigner l'URL dans assets/js/config.js ; les données partent en JSON (POST). */
+     Les données partent en JSON (POST) vers window.ESME_CRM_ENDPOINT (assets/js/config.js),
+     soit /api/formulaire/, qui les enregistre dans le CRM Twenty. */
   $$('form[data-formulaire]').forEach(form => {
     form.setAttribute('novalidate', '');
     form.addEventListener('submit', async e => {
@@ -148,7 +148,7 @@
       try {
         const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(donnees) });
         if (!r.ok) throw new Error(r.status);
-        sortie.textContent = 'Merci, votre demande a bien été envoyée. Nous vous répondons sous [À COMPLÉTER : délai de réponse].';
+        sortie.textContent = 'Merci, votre demande a bien été envoyée. Notre équipe revient vers vous.';
         form.reset();
       } catch (err) {
         sortie.innerHTML = 'L’envoi a échoué. Écrivez-nous à <a href="mailto:executive-education@esme.fr">executive-education@esme.fr</a>.';
