@@ -1,0 +1,9 @@
+{
+  "name": "esme-formation",
+  "private": true,
+  "description": "Site ESME Executive Education : pages statiques + fonction /api/chat (assistant IA).",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0"
+  }
+}
